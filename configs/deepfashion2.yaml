@@ -6,11 +6,11 @@ source:
   original_source: https://github.com/switchablenorms/DeepFashion2
   license: Other (specified in description)
   dataframes:
-    train: /kaggle/input/deepfashion2-original-with-dataframes/DeepFashion2/img_info_dataframes/train.csv
-    validation: /kaggle/input/deepfashion2-original-with-dataframes/DeepFashion2/img_info_dataframes/validation.csv
+    train: /kaggle/input/datasets/thusharanair/deepfashion2-original-with-dataframes/DeepFashion2/img_info_dataframes/train.csv
+    validation: /kaggle/input/datasets/thusharanair/deepfashion2-original-with-dataframes/DeepFashion2/img_info_dataframes/validation.csv
   annotations:
-    train: /kaggle/input/deepfashion2-original-with-dataframes/DeepFashion2/deepfashion2_original_images/train/annos
-    validation: /kaggle/input/deepfashion2-original-with-dataframes/DeepFashion2/deepfashion2_original_images/validation/annos
+    train: /kaggle/input/datasets/thusharanair/deepfashion2-original-with-dataframes/DeepFashion2/deepfashion2_original_images/train/annos
+    validation: /kaggle/input/datasets/thusharanair/deepfashion2-original-with-dataframes/DeepFashion2/deepfashion2_original_images/validation/annos
 
 pilot:
   size: 5000
