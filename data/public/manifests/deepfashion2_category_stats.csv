@@ -1,0 +1,14 @@
+category_name,mapped_label,status,instance_rows
+long sleeve dress,dress,mapped,9384
+long sleeve outwear,outerwear,mapped,15468
+long sleeve top,upper_clothing,mapped,42030
+short sleeve dress,dress,mapped,20338
+short sleeve outwear,outerwear,mapped,685
+short sleeve top,upper_clothing,mapped,84201
+shorts,others,excluded_as_other,40783
+skirt,skirt,mapped,37357
+sling,others,excluded_as_other,2307
+sling dress,dress,mapped,7641
+trousers,trousers,mapped,64973
+vest,others,excluded_as_other,18208
+vest dress,dress,mapped,21301

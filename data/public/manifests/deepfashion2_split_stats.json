@@ -1,0 +1,128 @@
+{
+  "source": {
+    "id": "deepfashion2_kaggle",
+    "name": "DeepFashion2 Original (with Dataframes)",
+    "kaggle_ref": "thusharanair/deepfashion2-original-with-dataframes",
+    "version": 2,
+    "original_source": "https://github.com/switchablenorms/DeepFashion2",
+    "license": "Other (specified in description)"
+  },
+  "preparation": {
+    "instance_rows": 364676,
+    "images_total": 224114,
+    "images_without_mapped_labels": 12619,
+    "images_with_other_categories": 54968,
+    "category_instance_counts": {
+      "long sleeve dress": 9384,
+      "long sleeve outwear": 15468,
+      "long sleeve top": 42030,
+      "short sleeve dress": 20338,
+      "short sleeve outwear": 685,
+      "short sleeve top": 84201,
+      "shorts": 40783,
+      "skirt": 37357,
+      "sling": 2307,
+      "sling dress": 7641,
+      "trousers": 64973,
+      "vest": 18208,
+      "vest dress": 21301
+    }
+  },
+  "pilot": {
+    "requested_size": 5000,
+    "selected_images": 5000,
+    "seed": 42,
+    "min_positive_per_label": 50,
+    "label_counts_total": {
+      "dress": 1405,
+      "trousers": 1478,
+      "skirt": 914,
+      "outerwear": 336,
+      "upper_clothing": 2946
+    },
+    "images_with_other_categories": 998,
+    "pair_ids_found": 5000
+  },
+  "splits": {
+    "total_images": 5000,
+    "splits": {
+      "train": {
+        "images": 3500,
+        "groups": 3015,
+        "positive_counts": {
+          "dress": 1010,
+          "trousers": 1037,
+          "skirt": 604,
+          "outerwear": 239,
+          "upper_clothing": 2038
+        },
+        "prevalence": {
+          "dress": 0.2886,
+          "trousers": 0.2963,
+          "skirt": 0.1726,
+          "outerwear": 0.0683,
+          "upper_clothing": 0.5823
+        },
+        "label_cardinality": {
+          "1": 2093,
+          "2": 1386,
+          "3": 21
+        },
+        "images_with_other_categories": 684
+      },
+      "validation": {
+        "images": 750,
+        "groups": 647,
+        "positive_counts": {
+          "dress": 203,
+          "trousers": 211,
+          "skirt": 142,
+          "outerwear": 49,
+          "upper_clothing": 454
+        },
+        "prevalence": {
+          "dress": 0.2707,
+          "trousers": 0.2813,
+          "skirt": 0.1893,
+          "outerwear": 0.0653,
+          "upper_clothing": 0.6053
+        },
+        "label_cardinality": {
+          "1": 449,
+          "2": 293,
+          "3": 8
+        },
+        "images_with_other_categories": 163
+      },
+      "holdout": {
+        "images": 750,
+        "groups": 647,
+        "positive_counts": {
+          "dress": 192,
+          "trousers": 230,
+          "skirt": 168,
+          "outerwear": 48,
+          "upper_clothing": 454
+        },
+        "prevalence": {
+          "dress": 0.256,
+          "trousers": 0.3067,
+          "skirt": 0.224,
+          "outerwear": 0.064,
+          "upper_clothing": 0.6053
+        },
+        "label_cardinality": {
+          "1": 416,
+          "2": 326,
+          "3": 8
+        },
+        "images_with_other_categories": 151
+      }
+    },
+    "leakage_checks": {
+      "groups_in_multiple_splits": 0,
+      "duplicate_image_ids": 0,
+      "all_splits_nonempty": true
+    }
+  }
+}
