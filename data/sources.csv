@@ -1,0 +1,2 @@
+source_id,dataset_name,version,url,original_source,license_or_terms,role,notes
+deepfashion2_kaggle,DeepFashion2 Original (with Dataframes),2,https://www.kaggle.com/datasets/thusharanair/deepfashion2-original-with-dataframes,https://github.com/switchablenorms/DeepFashion2,Other (specified in description); original DeepFashion2 terms apply,primary_public_training_source,Images stay in Kaggle or cloud storage; code manifests and statistics are stored in GitHub.
