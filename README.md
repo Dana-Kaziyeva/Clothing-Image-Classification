@@ -107,9 +107,9 @@ We carefully grouped every photo into these folders by its clothing categories, 
 - [x] **3. Manual labeling — done.** We carefully grouped all photos by category into the folders above. The folder label is our ground truth for each photo.
 - [x] **4. Privacy review — done.** We manually blurred faces and checked the photos for private or identifying information.
 - [x] **5. Minimum count — done.** We have 229 own phone photos (minimum is 200) and recorded positive counts and imbalance for each label above.
-- [ ] **6. File validation — next.** Check image readability, format, dimensions and file size. We preserve the original photos and convert to RGB and resize to 224×224 only in the model input pipeline.
-- [ ] **7. Duplicate check — next.** Detect exact duplicates using SHA-256 and investigate near-duplicates. We keep related photos of the same garment/session together for leakage checks where identifiable.
-- [ ] **8. Manifest and statistics — next.** Create `test_manifest.csv` and `test_statistics.json` with `image_id`, filename/relative path, five labels, dimensions, format, file size and SHA-256.
+- [x] **6. File validation — done.** All 229 photos are readable RGB JPEG images, 1425–4000 × 2252–4000 px, 1.37–9.60 MB each (1.40 GB total); no validation issues. We preserve originals and resize only in the model input pipeline.
+- [x] **7. Duplicate check — done.** 0 exact duplicates (SHA-256) and 0 near-duplicate candidates (aHash/dHash/pHash; 26,106 pairs compared, closest pHash distance 16 vs threshold 8).
+- [x] **8. Manifest and statistics — done.** `data/test/manifests/test_manifest.csv` (229 rows) and `test_statistics.json` saved; checks notebook `notebooks/01_test_data_checks.ipynb` and report `results/test_data_checks/report.md`.
 - [ ] **9. Publish and freeze — pending approval.** Commit the test images and manifest to public GitHub, tag the commit `test-set-v1.0`, record the commit hash, and freeze the test set. We do not tune models, thresholds, preprocessing or hyperparameters on it; we evaluate it once at the end.
 
 **Our data decision.** We explicitly decided not to collect optional lighting, angle, background, occlusion and garment-count fields. We collect no per-image environment metadata; we classify failure causes manually during review.
