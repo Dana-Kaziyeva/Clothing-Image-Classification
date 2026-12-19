@@ -1,0 +1,611 @@
+{
+  "dataset": {
+    "name": "own_test_set",
+    "total_images": 229,
+    "folder_count": 22,
+    "labels_order": [
+      "dress",
+      "trousers",
+      "skirt",
+      "outerwear",
+      "upper_clothing"
+    ]
+  },
+  "class_distribution": {
+    "positive_counts": {
+      "dress": 35,
+      "trousers": 101,
+      "skirt": 29,
+      "outerwear": 66,
+      "upper_clothing": 122
+    },
+    "negative_counts": {
+      "dress": 194,
+      "trousers": 128,
+      "skirt": 200,
+      "outerwear": 163,
+      "upper_clothing": 107
+    },
+    "prevalence": {
+      "dress": 0.1528,
+      "trousers": 0.441,
+      "skirt": 0.1266,
+      "outerwear": 0.2882,
+      "upper_clothing": 0.5328
+    },
+    "imbalance_ratio_max_to_min": 4.207,
+    "positive_label_assignments_total": 353
+  },
+  "label_cardinality": {
+    "labels_per_image": {
+      "1": 143,
+      "2": 55,
+      "3": 25,
+      "4": 5,
+      "5": 1
+    },
+    "images_with_zero_labels": 0,
+    "mean_labels_per_image": 1.5415
+  },
+  "folders": {
+    "image_counts": {
+      "dre_out_trou": 1,
+      "dre_ski_upp": 1,
+      "dre_skir_trou": 1,
+      "dre_tro_out_ski_upp": 1,
+      "dre_tro_out_upp": 4,
+      "dre_trou": 3,
+      "dre_trou_upp": 5,
+      "dre_upp": 2,
+      "dress": 15,
+      "out_skir_upp": 5,
+      "out_trou_upp": 12,
+      "out_upp": 9,
+      "outwear": 26,
+      "ski_out_tro_upp": 1,
+      "ski_upp": 2,
+      "skirt": 14,
+      "skirt_dress": 2,
+      "skirt_trousers": 2,
+      "trou_out": 7,
+      "trou_upp": 28,
+      "trousers": 36,
+      "upper_clothing": 52
+    },
+    "label_mapping": {
+      "dre_out_trou": {
+        "labels": [
+          "dress",
+          "trousers",
+          "outerwear"
+        ],
+        "vector": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "vector_string": "[1,1,0,1,0]",
+        "image_count": 1
+      },
+      "dre_ski_upp": {
+        "labels": [
+          "dress",
+          "skirt",
+          "upper_clothing"
+        ],
+        "vector": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "vector_string": "[1,0,1,0,1]",
+        "image_count": 1
+      },
+      "dre_skir_trou": {
+        "labels": [
+          "dress",
+          "trousers",
+          "skirt"
+        ],
+        "vector": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "vector_string": "[1,1,1,0,0]",
+        "image_count": 1
+      },
+      "dre_tro_out_ski_upp": {
+        "labels": [
+          "dress",
+          "trousers",
+          "skirt",
+          "outerwear",
+          "upper_clothing"
+        ],
+        "vector": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vector_string": "[1,1,1,1,1]",
+        "image_count": 1
+      },
+      "dre_tro_out_upp": {
+        "labels": [
+          "dress",
+          "trousers",
+          "outerwear",
+          "upper_clothing"
+        ],
+        "vector": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "vector_string": "[1,1,0,1,1]",
+        "image_count": 4
+      },
+      "dre_trou": {
+        "labels": [
+          "dress",
+          "trousers"
+        ],
+        "vector": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "vector_string": "[1,1,0,0,0]",
+        "image_count": 3
+      },
+      "dre_trou_upp": {
+        "labels": [
+          "dress",
+          "trousers",
+          "upper_clothing"
+        ],
+        "vector": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "vector_string": "[1,1,0,0,1]",
+        "image_count": 5
+      },
+      "dre_upp": {
+        "labels": [
+          "dress",
+          "upper_clothing"
+        ],
+        "vector": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "vector_string": "[1,0,0,0,1]",
+        "image_count": 2
+      },
+      "dress": {
+        "labels": [
+          "dress"
+        ],
+        "vector": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "vector_string": "[1,0,0,0,0]",
+        "image_count": 15
+      },
+      "out_skir_upp": {
+        "labels": [
+          "skirt",
+          "outerwear",
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "vector_string": "[0,0,1,1,1]",
+        "image_count": 5
+      },
+      "out_trou_upp": {
+        "labels": [
+          "trousers",
+          "outerwear",
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "vector_string": "[0,1,0,1,1]",
+        "image_count": 12
+      },
+      "out_upp": {
+        "labels": [
+          "outerwear",
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "vector_string": "[0,0,0,1,1]",
+        "image_count": 9
+      },
+      "outwear": {
+        "labels": [
+          "outerwear"
+        ],
+        "vector": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "vector_string": "[0,0,0,1,0]",
+        "image_count": 26
+      },
+      "ski_out_tro_upp": {
+        "labels": [
+          "trousers",
+          "skirt",
+          "outerwear",
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vector_string": "[0,1,1,1,1]",
+        "image_count": 1
+      },
+      "ski_upp": {
+        "labels": [
+          "skirt",
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "vector_string": "[0,0,1,0,1]",
+        "image_count": 2
+      },
+      "skirt": {
+        "labels": [
+          "skirt"
+        ],
+        "vector": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "vector_string": "[0,0,1,0,0]",
+        "image_count": 14
+      },
+      "skirt_dress": {
+        "labels": [
+          "dress",
+          "skirt"
+        ],
+        "vector": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "vector_string": "[1,0,1,0,0]",
+        "image_count": 2
+      },
+      "skirt_trousers": {
+        "labels": [
+          "trousers",
+          "skirt"
+        ],
+        "vector": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "vector_string": "[0,1,1,0,0]",
+        "image_count": 2
+      },
+      "trou_out": {
+        "labels": [
+          "trousers",
+          "outerwear"
+        ],
+        "vector": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "vector_string": "[0,1,0,1,0]",
+        "image_count": 7
+      },
+      "trou_upp": {
+        "labels": [
+          "trousers",
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "vector_string": "[0,1,0,0,1]",
+        "image_count": 28
+      },
+      "trousers": {
+        "labels": [
+          "trousers"
+        ],
+        "vector": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "vector_string": "[0,1,0,0,0]",
+        "image_count": 36
+      },
+      "upper_clothing": {
+        "labels": [
+          "upper_clothing"
+        ],
+        "vector": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "vector_string": "[0,0,0,0,1]",
+        "image_count": 52
+      }
+    }
+  },
+  "validation": {
+    "total_files": 229,
+    "readable_files": 229,
+    "unreadable_files": 0,
+    "status_counts": {
+      "ok": 229
+    },
+    "ok_files": 229,
+    "warning_files": 0,
+    "error_files": 0,
+    "formats": {
+      "JPEG": 229
+    },
+    "modes": {
+      "RGB": 229
+    },
+    "extensions": {
+      ".jpg": 229
+    },
+    "width": {
+      "min": 1425,
+      "max": 4000,
+      "median": 4000,
+      "mean": 3676.14
+    },
+    "height": {
+      "min": 2252,
+      "max": 4000,
+      "median": 2252,
+      "mean": 2474.15
+    },
+    "file_size_bytes": {
+      "min": 1366582,
+      "max": 9596026,
+      "median": 6428337,
+      "mean": 6108413.19
+    },
+    "total_file_size_bytes": 1398826620,
+    "issue_counts": {},
+    "error_file_details": [],
+    "warning_file_details": []
+  },
+  "duplicates": {
+    "exact_duplicate_groups": 0,
+    "exact_duplicate_files_in_groups": 0,
+    "exact_duplicate_groups_detail": [],
+    "near_duplicate_candidate_pairs": 0,
+    "near_duplicate_thresholds": {
+      "phash_max": 8,
+      "ahash_max": 6,
+      "dhash_max": 6
+    },
+    "total_pairs_compared": 26106,
+    "closest_pairs_top10": [
+      {
+        "image_a": "mall_046",
+        "relative_path_a": "original_test_data/out_trou_upp/20261216_210306.jpg",
+        "folder_a": "out_trou_upp",
+        "image_b": "mall_090",
+        "relative_path_b": "original_test_data/skirt/20261216_205028.jpg",
+        "folder_b": "skirt",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 23,
+        "dhash_distance": 22,
+        "phash_distance": 16
+      },
+      {
+        "image_a": "mall_045",
+        "relative_path_a": "original_test_data/out_trou_upp/20261216_205801.jpg",
+        "folder_a": "out_trou_upp",
+        "image_b": "mall_167",
+        "relative_path_b": "original_test_data/trousers/20261216_213726.jpg",
+        "folder_b": "trousers",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 19,
+        "dhash_distance": 28,
+        "phash_distance": 16
+      },
+      {
+        "image_a": "mall_122",
+        "relative_path_a": "original_test_data/trou_upp/20261216_204729.jpg",
+        "folder_a": "trou_upp",
+        "image_b": "mall_214",
+        "relative_path_b": "original_test_data/upper_clothing/20261216_213201.jpg",
+        "folder_b": "upper_clothing",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 19,
+        "dhash_distance": 29,
+        "phash_distance": 16
+      },
+      {
+        "image_a": "mall_038",
+        "relative_path_a": "original_test_data/out_skir_upp/20261216_213537.jpg",
+        "folder_a": "out_skir_upp",
+        "image_b": "mall_108",
+        "relative_path_b": "original_test_data/trou_out/20261216_203934.jpg",
+        "folder_b": "trou_out",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 28,
+        "dhash_distance": 30,
+        "phash_distance": 16
+      },
+      {
+        "image_a": "mall_029",
+        "relative_path_a": "original_test_data/dress/20261216_211351.jpg",
+        "folder_a": "dress",
+        "image_b": "mall_223",
+        "relative_path_b": "original_test_data/upper_clothing/20261216_214050.jpg",
+        "folder_b": "upper_clothing",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 24,
+        "dhash_distance": 31,
+        "phash_distance": 16
+      },
+      {
+        "image_a": "mall_112",
+        "relative_path_a": "original_test_data/trou_out/20261216_213549.jpg",
+        "folder_a": "trou_out",
+        "image_b": "mall_217",
+        "relative_path_b": "original_test_data/upper_clothing/20261216_213731.jpg",
+        "folder_b": "upper_clothing",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 33,
+        "dhash_distance": 17,
+        "phash_distance": 18
+      },
+      {
+        "image_a": "mall_015",
+        "relative_path_a": "original_test_data/dre_trou_upp/20261216_213625.jpg",
+        "folder_a": "dre_trou_upp",
+        "image_b": "mall_161",
+        "relative_path_b": "original_test_data/trousers/20261216_212206.jpg",
+        "folder_b": "trousers",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 19,
+        "dhash_distance": 19,
+        "phash_distance": 18
+      },
+      {
+        "image_a": "mall_152",
+        "relative_path_a": "original_test_data/trousers/20261216_205521.jpg",
+        "folder_a": "trousers",
+        "image_b": "mall_204",
+        "relative_path_b": "original_test_data/upper_clothing/20261216_212254.jpg",
+        "folder_b": "upper_clothing",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 23,
+        "dhash_distance": 20,
+        "phash_distance": 18
+      },
+      {
+        "image_a": "mall_025",
+        "relative_path_a": "original_test_data/dress/20261216_210435.jpg",
+        "folder_a": "dress",
+        "image_b": "mall_169",
+        "relative_path_b": "original_test_data/trousers/20261216_213855.jpg",
+        "folder_b": "trousers",
+        "same_folder": false,
+        "exact_duplicate": false,
+        "ahash_distance": 15,
+        "dhash_distance": 24,
+        "phash_distance": 18
+      },
+      {
+        "image_a": "mall_186",
+        "relative_path_a": "original_test_data/upper_clothing/20261216_203816.jpg",
+        "folder_a": "upper_clothing",
+        "image_b": "mall_227",
+        "relative_path_b": "original_test_data/upper_clothing/20261216_214429.jpg",
+        "folder_b": "upper_clothing",
+        "same_folder": true,
+        "exact_duplicate": false,
+        "ahash_distance": 15,
+        "dhash_distance": 25,
+        "phash_distance": 18
+      }
+    ],
+    "method": "Exact duplicates: equal SHA-256 file digests. Near-duplicate candidates: 64-bit perceptual hashes (aHash, dHash, pHash); pair is flagged if exact duplicate, or pHash hamming distance <= phash_max, or (aHash <= ahash_max and dHash <= dhash_max)."
+  },
+  "artifact_paths": {
+    "manifest": "data/test/manifests/test_manifest.csv",
+    "statistics": "data/test/manifests/test_statistics.json",
+    "validation_issues": "results/test_data_checks/validation_issues.csv",
+    "duplicate_groups": "results/test_data_checks/duplicate_groups.csv",
+    "near_duplicate_candidates": "results/test_data_checks/near_duplicate_candidates.csv",
+    "report": "results/test_data_checks/report.md"
+  }
+}
