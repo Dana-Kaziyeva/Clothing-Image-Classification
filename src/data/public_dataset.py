@@ -15,6 +15,8 @@ from .common import LABELS, REPO_ROOT
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
+LETTERBOX_FILL = (124, 116, 104)
+PREPROCESS_MODES = ("crop", "letterbox")
 
 REQUIRED_MANIFEST_COLUMNS = (
     "deepfashion2_image_id",
@@ -90,6 +92,21 @@ def _random_crop_and_flip(
     return cropped
 
 
+def _letterbox(image: Image.Image, size: int) -> Image.Image:
+    width, height = image.size
+    if width <= 0 or height <= 0:
+        raise ValueError("Image has zero width or height")
+    scale = size / max(width, height)
+    new_width = max(1, min(size, int(round(width * scale))))
+    new_height = max(1, min(size, int(round(height * scale))))
+    resized = image.resize((new_width, new_height), Image.Resampling.BILINEAR)
+    canvas = Image.new("RGB", (size, size), LETTERBOX_FILL)
+    left = (size - new_width) // 2
+    top = (size - new_height) // 2
+    canvas.paste(resized, (left, top))
+    return canvas
+
+
 def prepare_image(
     image: Image.Image,
     *,
@@ -97,12 +114,21 @@ def prepare_image(
     resize_size: int,
     augment: bool,
     rng: random.Random | None = None,
+    preprocess: str = "crop",
 ) -> torch.Tensor:
-    """Resize/crop, normalize and convert an RGB PIL image to a float CHW tensor."""
-    if resize_size < image_size:
+    """Preprocess, normalize and convert an RGB PIL image to a float CHW tensor."""
+    if preprocess not in PREPROCESS_MODES:
+        raise ValueError(f"Unsupported preprocess mode: {preprocess}")
+    if preprocess == "crop" and resize_size < image_size:
         raise ValueError("resize_size must be >= image_size")
     image = image.convert("RGB")
-    if augment:
+    if preprocess == "letterbox":
+        if augment and rng is None:
+            raise ValueError("augment=True requires a random generator")
+        image = _letterbox(image, image_size)
+        if augment and rng.random() < 0.5:
+            image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    elif augment:
         if rng is None:
             raise ValueError("augment=True requires a random generator")
         image = _random_crop_and_flip(image, image_size, resize_size, rng)
@@ -129,9 +155,12 @@ class DeepFashion2Dataset(Dataset):
         resize_size: int = 256,
         augment: bool = False,
         seed: int = 42,
+        preprocess: str = "crop",
     ) -> None:
         if split not in SPLITS:
             raise ValueError(f"Unknown split: {split}")
+        if preprocess not in PREPROCESS_MODES:
+            raise ValueError(f"Unsupported preprocess mode: {preprocess}")
         subset = manifest[manifest["split"] == split].reset_index(drop=True)
         if subset.empty:
             raise ValueError(f"No images found for split: {split}")
@@ -140,6 +169,7 @@ class DeepFashion2Dataset(Dataset):
         self.split = split
         self.image_size = int(image_size)
         self.resize_size = int(resize_size)
+        self.preprocess = preprocess
         self.augment = bool(augment)
         self.seed = int(seed)
         self.epoch = 0
@@ -165,6 +195,7 @@ class DeepFashion2Dataset(Dataset):
             resize_size=self.resize_size,
             augment=self.augment,
             rng=rng,
+            preprocess=self.preprocess,
         )
         labels = torch.tensor([float(row[label]) for label in LABELS], dtype=torch.float32)
         return tensor, labels, str(row["deepfashion2_image_id"])

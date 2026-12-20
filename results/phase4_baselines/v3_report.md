@@ -89,8 +89,10 @@ Per-seed holdout macro-F1 @0.5 changes:
 
 | Planned change | Why it was decided |
 |---|---|
-| Input-context preprocessing experiment: keep more image context than the 224/256 center crop (larger input or reduced cropping) | V3 isolated the manifest cleanup at 224/256; the 224/256 center crop keeps about 70% of the median image area, and `outerwear` and `skirt` are the lowest ResNet-18 class F1 scores. |
+| Input-context preprocessing experiment (V4): full-image letterbox at 320×320 (`configs/training_v4.yaml`, `data.preprocess: letterbox`) | V3 isolated the manifest cleanup at 224/256; the 224/256 center crop keeps about 70% of the median image area, and `outerwear` and `skirt` are the lowest ResNet-18 class F1 scores. Full-image letterbox keeps 100% of each image with aspect-ratio padding and raises input resolution to 320×320; training uses horizontal flip only. |
 | Calibration: validation-fitted temperature scaling | Project hypothesis H3 tests whether validation-fitted temperature scaling improves calibration; V3 validation and holdout probabilities are saved for this step. |
 | Threshold selection and selective prediction | Project hypothesis H4 tests accepted-decision accuracy versus coverage; V3 threshold tuning showed over-prediction for the scratch CNN and low `outerwear` recall for ResNet-18. |
 | Error analysis on V3 holdout predictions | Project objective 6 requires analysis of at least 12 errors; V3 holdout predictions are saved for failure-cause analysis. |
 | Single evaluation on frozen `test-set-v1.0` | Project hypotheses H1 and H2 measure domain drop to mall photos; the test set is frozen and evaluated once at the end. |
+
+The V4 letterbox mode is implemented in `src/data/public_dataset.py` and configured in `configs/training_v4.yaml`; the V4 Kaggle run is pending.

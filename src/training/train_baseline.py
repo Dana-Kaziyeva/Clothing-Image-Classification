@@ -177,6 +177,7 @@ def run_training(
     data_cfg = config["data"]
     model_cfg = config["model"]
     train_cfg = config["training"]
+    preprocess = str(data_cfg.get("preprocess", "crop"))
     num_epochs = int(epochs if epochs is not None else train_cfg["epochs"])
     if num_epochs <= 0:
         raise ValueError("Number of epochs must be positive")
@@ -196,6 +197,7 @@ def run_training(
         resize_size=data_cfg["resize_size"],
         augment=True,
         seed=seed,
+        preprocess=preprocess,
     )
     validation_dataset = DeepFashion2Dataset(
         manifest,
@@ -205,6 +207,7 @@ def run_training(
         resize_size=data_cfg["resize_size"],
         augment=False,
         seed=seed,
+        preprocess=preprocess,
     )
     holdout_dataset = DeepFashion2Dataset(
         manifest,
@@ -214,6 +217,7 @@ def run_training(
         resize_size=data_cfg["resize_size"],
         augment=False,
         seed=seed,
+        preprocess=preprocess,
     )
 
     batch_size = int(data_cfg["batch_size"])
@@ -319,6 +323,7 @@ def run_training(
                     "epoch": epoch,
                     "image_size": int(data_cfg["image_size"]),
                     "resize_size": int(data_cfg["resize_size"]),
+                    "preprocess": preprocess,
                     "labels": list(LABELS),
                     "val_macro_f1": val_metrics["macro_f1"],
                 },
@@ -366,6 +371,7 @@ def run_training(
         "model": model_name,
         "seed": int(seed),
         "class_names": list(LABELS),
+        "preprocess": preprocess,
         "parameter_count": count_parameters(model),
         "epochs_configured": num_epochs,
         "epochs_run": len(history),
