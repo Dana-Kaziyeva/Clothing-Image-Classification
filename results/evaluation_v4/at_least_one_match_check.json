@@ -1,0 +1,190 @@
+{
+  "definition": "Image counts as matched when at least one predicted label is in the true label set (non-empty intersection, i.e. at least one true positive) at threshold 0.5. Extra false-positive labels do not disqualify an image.",
+  "threshold": 0.5,
+  "datasets": {
+    "own_test_229": {
+      "runs": [
+        {
+          "images": 229,
+          "strict_exact_matches": 42,
+          "at_least_one_matched": 109,
+          "empty_predictions": 1,
+          "strict_exact_rate": 0.1834,
+          "at_least_one_matched_rate": 0.476,
+          "model": "scratch_cnn",
+          "seed": 42,
+          "predictions_csv": "results\\test_evaluation\\predictions\\scratch_cnn_seed42_test_predictions.csv"
+        },
+        {
+          "images": 229,
+          "strict_exact_matches": 48,
+          "at_least_one_matched": 115,
+          "empty_predictions": 19,
+          "strict_exact_rate": 0.2096,
+          "at_least_one_matched_rate": 0.5022,
+          "model": "scratch_cnn",
+          "seed": 123,
+          "predictions_csv": "results\\test_evaluation\\predictions\\scratch_cnn_seed123_test_predictions.csv"
+        },
+        {
+          "images": 229,
+          "strict_exact_matches": 31,
+          "at_least_one_matched": 138,
+          "empty_predictions": 13,
+          "strict_exact_rate": 0.1354,
+          "at_least_one_matched_rate": 0.6026,
+          "model": "scratch_cnn",
+          "seed": 2026,
+          "predictions_csv": "results\\test_evaluation\\predictions\\scratch_cnn_seed2026_test_predictions.csv"
+        },
+        {
+          "images": 229,
+          "strict_exact_matches": 42,
+          "at_least_one_matched": 100,
+          "empty_predictions": 60,
+          "strict_exact_rate": 0.1834,
+          "at_least_one_matched_rate": 0.4367,
+          "model": "resnet18",
+          "seed": 42,
+          "predictions_csv": "results\\test_evaluation\\predictions\\resnet18_seed42_test_predictions.csv"
+        },
+        {
+          "images": 229,
+          "strict_exact_matches": 39,
+          "at_least_one_matched": 97,
+          "empty_predictions": 52,
+          "strict_exact_rate": 0.1703,
+          "at_least_one_matched_rate": 0.4236,
+          "model": "resnet18",
+          "seed": 123,
+          "predictions_csv": "results\\test_evaluation\\predictions\\resnet18_seed123_test_predictions.csv"
+        },
+        {
+          "images": 229,
+          "strict_exact_matches": 37,
+          "at_least_one_matched": 114,
+          "empty_predictions": 47,
+          "strict_exact_rate": 0.1616,
+          "at_least_one_matched_rate": 0.4978,
+          "model": "resnet18",
+          "seed": 2026,
+          "predictions_csv": "results\\test_evaluation\\predictions\\resnet18_seed2026_test_predictions.csv"
+        }
+      ],
+      "summary_by_model": {
+        "scratch_cnn": {
+          "strict_exact_rate": {
+            "mean": 0.1761,
+            "std": 0.0307
+          },
+          "at_least_one_matched_rate": {
+            "mean": 0.5269,
+            "std": 0.0546
+          }
+        },
+        "resnet18": {
+          "strict_exact_rate": {
+            "mean": 0.1718,
+            "std": 0.009
+          },
+          "at_least_one_matched_rate": {
+            "mean": 0.4527,
+            "std": 0.0323
+          }
+        }
+      }
+    },
+    "public_holdout_749": {
+      "runs": [
+        {
+          "images": 749,
+          "strict_exact_matches": 146,
+          "at_least_one_matched": 416,
+          "empty_predictions": 3,
+          "strict_exact_rate": 0.1949,
+          "at_least_one_matched_rate": 0.5554,
+          "model": "scratch_cnn",
+          "seed": 42,
+          "predictions_csv": "phase4_baseline_outputs_v4\\outputs\\baselines\\scratch_cnn\\seed_42\\holdout_predictions.csv"
+        },
+        {
+          "images": 749,
+          "strict_exact_matches": 180,
+          "at_least_one_matched": 429,
+          "empty_predictions": 96,
+          "strict_exact_rate": 0.2403,
+          "at_least_one_matched_rate": 0.5728,
+          "model": "scratch_cnn",
+          "seed": 123,
+          "predictions_csv": "phase4_baseline_outputs_v4\\outputs\\baselines\\scratch_cnn\\seed_123\\holdout_predictions.csv"
+        },
+        {
+          "images": 749,
+          "strict_exact_matches": 169,
+          "at_least_one_matched": 465,
+          "empty_predictions": 72,
+          "strict_exact_rate": 0.2256,
+          "at_least_one_matched_rate": 0.6208,
+          "model": "scratch_cnn",
+          "seed": 2026,
+          "predictions_csv": "phase4_baseline_outputs_v4\\outputs\\baselines\\scratch_cnn\\seed_2026\\holdout_predictions.csv"
+        },
+        {
+          "images": 749,
+          "strict_exact_matches": 411,
+          "at_least_one_matched": 602,
+          "empty_predictions": 43,
+          "strict_exact_rate": 0.5487,
+          "at_least_one_matched_rate": 0.8037,
+          "model": "resnet18",
+          "seed": 42,
+          "predictions_csv": "phase4_baseline_outputs_v4\\outputs\\baselines\\resnet18\\seed_42\\holdout_predictions.csv"
+        },
+        {
+          "images": 749,
+          "strict_exact_matches": 418,
+          "at_least_one_matched": 606,
+          "empty_predictions": 32,
+          "strict_exact_rate": 0.5581,
+          "at_least_one_matched_rate": 0.8091,
+          "model": "resnet18",
+          "seed": 123,
+          "predictions_csv": "phase4_baseline_outputs_v4\\outputs\\baselines\\resnet18\\seed_123\\holdout_predictions.csv"
+        },
+        {
+          "images": 749,
+          "strict_exact_matches": 426,
+          "at_least_one_matched": 601,
+          "empty_predictions": 35,
+          "strict_exact_rate": 0.5688,
+          "at_least_one_matched_rate": 0.8024,
+          "model": "resnet18",
+          "seed": 2026,
+          "predictions_csv": "phase4_baseline_outputs_v4\\outputs\\baselines\\resnet18\\seed_2026\\holdout_predictions.csv"
+        }
+      ],
+      "summary_by_model": {
+        "scratch_cnn": {
+          "strict_exact_rate": {
+            "mean": 0.2203,
+            "std": 0.0189
+          },
+          "at_least_one_matched_rate": {
+            "mean": 0.583,
+            "std": 0.0277
+          }
+        },
+        "resnet18": {
+          "strict_exact_rate": {
+            "mean": 0.5585,
+            "std": 0.0082
+          },
+          "at_least_one_matched_rate": {
+            "mean": 0.8051,
+            "std": 0.0029
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+image_id,relative_path,true_labels,predicted_labels,false_positives,false_negatives,error_count,max_error_confidence,cause
+mall_013,original_test_data/dre_trou_upp/20261216_212221.jpg,dress;trousers;upper_clothing,trousers;upper_clothing,,dress,1,0.9999,Hanging rack hides garment shape
+mall_196,original_test_data/upper_clothing/20261216_210504.jpg,upper_clothing,trousers,trousers,upper_clothing,2,0.9985,Hanging rack hides garment shape
+mall_163,original_test_data/trousers/20261216_212622.jpg,trousers,dress;outerwear,dress;outerwear,trousers,3,0.9995,Crowded rack or distant view
+mall_004,original_test_data/dre_tro_out_ski_upp/20261216_205728.jpg,dress;trousers;skirt;outerwear;upper_clothing,trousers;upper_clothing,,dress;skirt;outerwear,3,0.9978,Crowded rack or distant view
+mall_073,original_test_data/outwear/20261216_205427.jpg,outerwear,upper_clothing,upper_clothing,outerwear,2,0.9989,Outerwear missed or confused
+mall_041,original_test_data/out_trou_upp/20261216_203913.jpg,trousers;outerwear;upper_clothing,trousers;upper_clothing,,outerwear,1,0.9998,Outerwear missed or confused
+mall_061,original_test_data/outwear/20261216_202810.jpg,outerwear,trousers;upper_clothing,trousers;upper_clothing,outerwear,3,0.9978,Outerwear missed or confused
+mall_121,original_test_data/trou_upp/20261216_204529.jpg,trousers;upper_clothing,dress,dress,trousers;upper_clothing,3,0.9992,Dress vs separates or skirt
+mall_033,original_test_data/dress/20261216_213931.jpg,dress,skirt,skirt,dress,2,0.9977,Dress vs separates or skirt
+mall_002,original_test_data/dre_ski_upp/20261216_203210.jpg,dress;skirt;upper_clothing,trousers;upper_clothing,trousers,dress;skirt,3,0.9987,Dress vs separates or skirt
+mall_165,original_test_data/trousers/20261216_213120.jpg,trousers,upper_clothing,upper_clothing,trousers,2,0.9997,Close crop or blurred view
+mall_050,original_test_data/out_trou_upp/20261216_214108.jpg,trousers;outerwear;upper_clothing,,,trousers;outerwear;upper_clothing,3,0.9995,Close crop or blurred view

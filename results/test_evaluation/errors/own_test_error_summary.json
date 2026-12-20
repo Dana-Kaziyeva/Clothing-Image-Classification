@@ -1,0 +1,135 @@
+{
+  "model": "resnet18",
+  "seed": 123,
+  "threshold": 0.5,
+  "source_predictions": "results/test_evaluation/predictions/resnet18_seed123_test_predictions.csv",
+  "num_images": 229,
+  "images_with_error": 190,
+  "images_fully_correct": 39,
+  "percent_images_with_error": 83.0,
+  "per_label": {
+    "dress": {
+      "tp": 6,
+      "fp": 25,
+      "fn": 29,
+      "positives": 35
+    },
+    "trousers": {
+      "tp": 44,
+      "fp": 39,
+      "fn": 57,
+      "positives": 101
+    },
+    "skirt": {
+      "tp": 3,
+      "fp": 13,
+      "fn": 26,
+      "positives": 29
+    },
+    "outerwear": {
+      "tp": 2,
+      "fp": 8,
+      "fn": 64,
+      "positives": 66
+    },
+    "upper_clothing": {
+      "tp": 60,
+      "fp": 47,
+      "fn": 62,
+      "positives": 122
+    }
+  },
+  "top12_causes": {
+    "Hanging rack hides garment shape": 2,
+    "Crowded rack or distant view": 2,
+    "Outerwear missed or confused": 3,
+    "Dress vs separates or skirt": 3,
+    "Close crop or blurred view": 2
+  },
+  "top12_examples": [
+    {
+      "image_id": "mall_013",
+      "relative_path": "original_test_data/dre_trou_upp/20261216_212221.jpg",
+      "true_labels": "dress;trousers;upper_clothing",
+      "predicted_labels": "trousers;upper_clothing",
+      "cause": "Hanging rack hides garment shape"
+    },
+    {
+      "image_id": "mall_196",
+      "relative_path": "original_test_data/upper_clothing/20261216_210504.jpg",
+      "true_labels": "upper_clothing",
+      "predicted_labels": "trousers",
+      "cause": "Hanging rack hides garment shape"
+    },
+    {
+      "image_id": "mall_163",
+      "relative_path": "original_test_data/trousers/20261216_212622.jpg",
+      "true_labels": "trousers",
+      "predicted_labels": "dress;outerwear",
+      "cause": "Crowded rack or distant view"
+    },
+    {
+      "image_id": "mall_004",
+      "relative_path": "original_test_data/dre_tro_out_ski_upp/20261216_205728.jpg",
+      "true_labels": "dress;trousers;skirt;outerwear;upper_clothing",
+      "predicted_labels": "trousers;upper_clothing",
+      "cause": "Crowded rack or distant view"
+    },
+    {
+      "image_id": "mall_073",
+      "relative_path": "original_test_data/outwear/20261216_205427.jpg",
+      "true_labels": "outerwear",
+      "predicted_labels": "upper_clothing",
+      "cause": "Outerwear missed or confused"
+    },
+    {
+      "image_id": "mall_041",
+      "relative_path": "original_test_data/out_trou_upp/20261216_203913.jpg",
+      "true_labels": "trousers;outerwear;upper_clothing",
+      "predicted_labels": "trousers;upper_clothing",
+      "cause": "Outerwear missed or confused"
+    },
+    {
+      "image_id": "mall_061",
+      "relative_path": "original_test_data/outwear/20261216_202810.jpg",
+      "true_labels": "outerwear",
+      "predicted_labels": "trousers;upper_clothing",
+      "cause": "Outerwear missed or confused"
+    },
+    {
+      "image_id": "mall_121",
+      "relative_path": "original_test_data/trou_upp/20261216_204529.jpg",
+      "true_labels": "trousers;upper_clothing",
+      "predicted_labels": "dress",
+      "cause": "Dress vs separates or skirt"
+    },
+    {
+      "image_id": "mall_033",
+      "relative_path": "original_test_data/dress/20261216_213931.jpg",
+      "true_labels": "dress",
+      "predicted_labels": "skirt",
+      "cause": "Dress vs separates or skirt"
+    },
+    {
+      "image_id": "mall_002",
+      "relative_path": "original_test_data/dre_ski_upp/20261216_203210.jpg",
+      "true_labels": "dress;skirt;upper_clothing",
+      "predicted_labels": "trousers;upper_clothing",
+      "cause": "Dress vs separates or skirt"
+    },
+    {
+      "image_id": "mall_165",
+      "relative_path": "original_test_data/trousers/20261216_213120.jpg",
+      "true_labels": "trousers",
+      "predicted_labels": "upper_clothing",
+      "cause": "Close crop or blurred view"
+    },
+    {
+      "image_id": "mall_050",
+      "relative_path": "original_test_data/out_trou_upp/20261216_214108.jpg",
+      "true_labels": "trousers;outerwear;upper_clothing",
+      "predicted_labels": "",
+      "cause": "Close crop or blurred view"
+    }
+  ]
+}

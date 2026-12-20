@@ -79,7 +79,22 @@ Holdout counts for `resnet18` seed 123 (749 images, 3,745 image-label cells; `er
 
 The dominant failure family is the **dress vs separates boundary** (17 of 24 top candidates: 12 separates predicted as dress, 5 dress predicted as separates). This is consistent with the model's high error confidence (most top candidates have `max_error_confidence >= 0.98`) and with the holdout `dress`/`skirt`/`upper_clothing` confusions. Coarse visual ambiguity rather than low resolution dominates these top errors; several cases may also reflect annotation conventions in DeepFashion2 (dress label on an outfit that visually looks two-piece, or top+skirt labelled separately).
 
-## 4. Files produced
+## 4. At-least-one-label match check (public holdout, threshold 0.5)
+
+Definition: an image counts as matched when at least one predicted label is in the true label set (non-empty intersection, i.e. at least one true positive); extra false-positive labels do not disqualify it. Strict exact match means the whole predicted set equals the true set. The same check on the frozen own test is in `results/test_evaluation/report.md`; saved counts are in `results/evaluation_v4/at_least_one_match_check.json` (reproduce with `python -m tools.check_at_least_one_match`).
+
+| Model | Seed | At least one matched | Strict exact match | Empty predictions |
+|---|---:|---:|---:|---:|
+| `scratch_cnn` | 42 | 416/749 (55.5 %) | 146 (19.5 %) | 3 |
+| `scratch_cnn` | 123 | 429/749 (57.3 %) | 180 (24.0 %) | 96 |
+| `scratch_cnn` | 2026 | 465/749 (62.1 %) | 169 (22.6 %) | 72 |
+| `scratch_cnn` | mean ± std | 58.3 ± 2.8 % | 22.0 ± 1.9 % | — |
+| `resnet18` | 42 | 602/749 (80.4 %) | 411 (54.9 %) | 43 |
+| `resnet18` | 123 | 606/749 (80.9 %) | 418 (55.8 %) | 32 |
+| `resnet18` | 2026 | 601/749 (80.2 %) | 426 (56.9 %) | 35 |
+| `resnet18` | mean ± std | 80.5 ± 0.3 % | 55.9 ± 0.8 % | — |
+
+## 5. Files produced
 
 | File | Contents |
 |---|---|
@@ -89,5 +104,6 @@ The dominant failure family is the **dress vs separates boundary** (17 of 24 top
 | `gallery/candidates/errors_gallery.jpg`, `gallery/grouped/*.jpg`, `gallery/causes_summary.json` | Candidate contact sheet, five cause-grouped failure gallery sheets, cause summary |
 | `figures/*.png` | Reliability diagrams and coverage-accuracy plots for the primary model |
 | `evaluation_summary.json` | Primary model/seed, rule and artifact index |
+| `at_least_one_match_check.json` | At-least-one-label match check, strict exact matches and empty predictions for own test and public holdout |
 
 Reproduce on Kaggle GPU with `notebooks/05_evaluation_v4.ipynb` (or `python -m src.evaluation.kaggle_evaluation`); the frozen test part of the same run is documented in `results/test_evaluation/report.md`.
