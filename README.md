@@ -331,11 +331,17 @@ src/data/public_dataset.py
 src/data/audit_public_pilot.py
 src/data/organize_review_images.py
 src/models/cnn.py
+src/evaluation/calibration.py
+src/evaluation/predictions.py
+src/evaluation/selective.py
+src/evaluation/error_analysis.py
+src/evaluation/frozen_test.py
 src/training/metrics.py
 src/training/train_baseline.py
 src/training/run_baselines.py
 tests/test_training_pipeline.py
 tests/test_organize_review_images.py
+tests/test_evaluation_pipeline.py
 results/phase4_baselines/v1_report.md
 results/phase4_baselines/v2_report.md
 results/phase4_baselines/v3_report.md
@@ -363,3 +369,5 @@ tools/make_near_duplicate_sheet.py
 - [x] **26. V3 baseline run on cleaned manifest — done.** Both models × 3 seeds completed on manifest v2; results in `results/phase4_baselines/v3_report.md` and `notebooks/03_baseline_training_v3.ipynb`. Holdout macro-F1 @0.5: `scratch_cnn` `0.2497 ± 0.0044`; `resnet18` `0.6168 ± 0.0101`; ranking unchanged from V2.
 - [x] **27. V4 input-context preprocessing — done.** Added `preprocess: letterbox` mode in `src/data/public_dataset.py` and `configs/training_v4.yaml` (full-image letterbox at 320×320, aspect-ratio padding with ImageNet mean fill, horizontal flip for training only); checkpoint and metrics record the preprocess mode; tests 30 passed.
 - [ ] **28. V4 Kaggle baseline run — pending.** Not run yet.
+- [x] **29. Evaluation utilities — done.** Added validation-fitted temperature scaling and calibration metrics (`src/evaluation/calibration.py`), selective prediction curves (`src/evaluation/selective.py`), error-candidate export (`src/evaluation/error_analysis.py`) and frozen-test evaluation (`src/evaluation/frozen_test.py`), with tests in `tests/test_evaluation_pipeline.py`; tests 37 passed.
+- [ ] **30. Calibration, selective prediction and error-analysis runs — pending.** Waiting for V4 outputs.
