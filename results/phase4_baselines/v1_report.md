@@ -53,11 +53,11 @@ This report records the first Phase 4 baseline run, why its results were not acc
 - ResNet-18 validation loss spiked during training several times.
 - Tuned-threshold macro-F1 looked higher (`~0.42`) only because thresholds dropped to mostly `0.05–0.20`, predicting many extra labels: hamming loss worsened to `0.55–0.67` and subset accuracy fell near `0`. This is a symptom of weak ranking, not a successful fix.
 
-### Root cause
+### Diagnosis
 
-The training augmentation in `src/data/public_dataset.py` applied random crop `224 × 224` directly to the raw DeepFashion2 image (~500–800 px) before resizing. A crop therefore covered only a small part of the photo and often missed the garment, while the label still described the whole image. Evaluation did resize the shorter side to 256 and center-crop 224. This train/evaluation mismatch and label noise explain the near-constant loss and majority-class predictions.
+Verified from code and manifest: for 4,985 of 5,000 pilot images (both sides ≥ 224 px), `src/data/public_dataset.py` cropped `224 × 224` directly from the raw image before resizing. With median image size 640 × 702 px, the median training crop covered about 12% of the image area (as low as 4% for large images). Evaluation resized the shorter side to 256 first and center-cropped 224 (median about 57% of resized area). This train/evaluation mismatch is confirmed.
 
-Secondary stability issues: early stopping patience was short (`5`), and ResNet-18 used the same `0.001` learning rate as the small scratch CNN, which was high for a pretrained backbone.
+The next step is inference, not a directly measured fact: we did not compare crops against DeepFashion2 garment boxes or segmentations, so how often a crop missed the labelled garment and how much label noise this produced is unknown. We consider the crop mismatch the most likely explanation for the flat loss and majority-class predictions. ResNet-18 using the scratch CNN learning rate `0.001` and short early-stopping patience `5` are secondary concerns based on the observed loss spikes and early stops. Because V2 also changes patience and ResNet-18 learning rate, V2 alone will not isolate the effect of the crop fix.
 
 ## Changes made after V1
 
