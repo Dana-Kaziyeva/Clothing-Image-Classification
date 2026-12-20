@@ -29,6 +29,8 @@ dist/
 outputs/
 *.pt
 *.pth
+phase4_baseline_outputs*/
+
 
 # OS and editor files
 .DS_Store

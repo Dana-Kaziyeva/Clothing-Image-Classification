@@ -185,7 +185,7 @@ Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs ar
 | Version | Notebook | Code | Changes | Holdout macro-F1 @0.5 | Status |
 |---|---|---|---|---|---|
 | **V1** | `notebooks/03_baseline_training_v1.ipynb` | `063cc15` | Initial baseline pipeline | `scratch_cnn` 0.1639 ± 0.0112; `resnet18` 0.2216 ± 0.0164 | Failed sanity check: models predicted almost only `upper_clothing`. Training crop bug found and fixed. |
-| **V2** | Not run yet | Fix after V1 | Resize before random crop; patience 8; ResNet-18 lr 0.0003 | Not available yet | Pending rerun with same manifest, splits, models and seeds |
+| **V2** | `notebooks/03_baseline_training_v2.ipynb` | `af582a8` | Resize before random crop; patience 8; ResNet-18 lr 0.0003 | `scratch_cnn` 0.2541 ± 0.0066; `resnet18` 0.6326 ± 0.0063 | Completed. ResNet-18 much stronger; scratch CNN still weak. |
 
 ### V1 — initial results and diagnosis
 
@@ -223,9 +223,28 @@ Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
 
 Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs are RGB images with ImageNet normalization; both training and evaluation resize the shorter side to 256 and produce 224 × 224 crops. Training uses a random crop and horizontal flip; validation and holdout use center crop. Scratch CNN uses AdamW with learning rate `0.001`; ResNet-18 fine-tunes at `0.0003`. Maximum epochs is 20 and early stopping patience is 8. Model selection picks the best epoch by validation macro-F1 at threshold 0.5. Per-class thresholds are tuned on validation only and applied unchanged to holdout. Class weighting via `pos_weight` is off. The frozen own test set is not loaded by this pipeline.
 
-V2 run status: not run yet; no V2 results or notebook exist yet.
+### V2 — results and comparison
 
-**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version/status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs/`) stay outside GitHub; checkpoints are not committed. Only code, configs, notebooks and reports are committed.
+The V2 run is kept in `results/phase4_baselines/v2_report.md` and `notebooks/03_baseline_training_v2.ipynb` (code commit `af582a8`). Aggregate results over 3 seeds:
+
+| Model | Validation macro-F1 @0.5 | Holdout macro-F1 @0.5 | Holdout macro-F1 tuned | Holdout micro-F1 @0.5 | Holdout subset accuracy @0.5 | Holdout hamming loss @0.5 |
+|---|---:|---:|---:|---:|---:|---:|
+| `scratch_cnn` | 0.2590 ± 0.0105 | 0.2541 ± 0.0066 | 0.4461 ± 0.0208 | 0.5165 ± 0.0126 | 0.2427 ± 0.0057 | 0.2595 ± 0.0284 |
+| `resnet18` | 0.6451 ± 0.0113 | 0.6326 ± 0.0063 | 0.6381 ± 0.0094 | 0.7117 ± 0.0041 | 0.4951 ± 0.0113 | 0.1620 ± 0.0012 |
+
+Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
+
+| Label | `scratch_cnn` | `resnet18` |
+|---|---:|---:|
+| `dress` | 0.0932 | 0.6278 |
+| `trousers` | 0.4448 | 0.7696 |
+| `skirt` | 0.0000 | 0.5451 |
+| `outerwear` | 0.0000 | 0.4270 |
+| `upper_clothing` | 0.7326 | 0.7934 |
+
+**What we saw.** ResNet-18 improved strongly over V1 (holdout macro-F1 @0.5 `0.2216 → 0.6326`) and trained all 20 epochs for every seed, with best epochs 18–19. Scratch CNN also improved over V1 (`0.1639 → 0.2541`) but remained much weaker; at threshold 0.5 it still missed `skirt` and `outerwear` (F1 `0.0`). Scratch CNN tuned thresholds reached macro-F1 `0.4461`, but hamming loss worsened to `0.4829` and subset accuracy was `0.2427`; seed 2026 selected epoch 1 and stopped after 9 epochs. For ResNet-18, tuned thresholds changed macro-F1 only slightly (`0.6326 → 0.6381`) while hamming loss worsened (`0.1620 → 0.1742`) and subset accuracy dropped (`0.4951 → 0.4640`). `outerwear` remained the weakest ResNet-18 class (F1 `0.4270`, 48 holdout positives). Because V2 changed the crop and the patience/learning-rate settings together, it does not isolate the crop fix alone. V2 trained on the original pilot manifest.
+
+**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb` and V2 as `notebooks/03_baseline_training_v2.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version/status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, notebooks and reports are committed.
 
 **Code.**
 
@@ -238,6 +257,7 @@ src/training/train_baseline.py
 src/training/run_baselines.py
 tests/test_training_pipeline.py
 results/phase4_baselines/v1_report.md
+results/phase4_baselines/v2_report.md
 ```
 
 **Outputs (not committed; under `outputs/baselines/`).** Each run writes `metrics.json`, `history.csv`, `best_model.pt`, `validation_predictions.csv` and `holdout_predictions.csv`. The aggregate run writes `summary.csv` and `summary.json` with mean/std across seeds per model. No timestamps or private paths are written.
@@ -249,5 +269,5 @@ results/phase4_baselines/v1_report.md
 - [x] **18. Training and evaluation pipeline — done.** Deterministic seeds, checkpointing, early stopping, validation-only threshold tuning, validation/holdout metrics and per-run/aggregate summaries.
 - [x] **19. V1 Kaggle baseline run — done.** Both models × 3 seeds completed; results in `results/phase4_baselines/v1_report.md` and `notebooks/03_baseline_training_v1.ipynb`; failed sanity check due to augmentation bug.
 - [x] **20. V1 diagnosis and fixes — done.** Resize-before-crop augmentation fix, regression test, patience 8 and ResNet-18 lr `0.0003`; tests 20 passed.
-- [ ] **21. V2 Kaggle baseline run — pending.** V2 has not been run yet.
-- [ ] **22. V2 results review — pending.** V2 results are not available yet.
+- [x] **21. V2 Kaggle baseline run — done.** Both models × 3 seeds completed on the original manifest; results in `results/phase4_baselines/v2_report.md` and `notebooks/03_baseline_training_v2.ipynb`.
+- [x] **22. V2 results review — done.** ResNet-18 holdout macro-F1 @0.5 `0.6326 ± 0.0063`; scratch CNN `0.2541 ± 0.0066`.
