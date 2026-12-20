@@ -48,6 +48,19 @@ VERSIONS = [
         "early_stopping_patience": "8",
         "notes": "Same settings as V2 on cleaned manifest v2.",
     },
+    {
+        "version": "V4",
+        "status": "completed_letterbox_320",
+        "code_commit": "731d780",
+        "notebook": "notebooks/03_baseline_training_v4.ipynb",
+        "summary": "phase4_baseline_outputs_v4/outputs/baselines/summary.csv",
+        "manifest": "data/public/manifests/deepfashion2_pilot_manifest_v2.csv",
+        "preprocess": "letterbox",
+        "image_size": "320",
+        "resize_size": "320",
+        "early_stopping_patience": "8",
+        "notes": "Full-image letterbox 320x320; horizontal flip only for training; same manifest v2 and settings as V3.",
+    },
 ]
 
 METRIC_COLUMNS = [
