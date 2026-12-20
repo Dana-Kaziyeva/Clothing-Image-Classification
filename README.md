@@ -113,3 +113,56 @@ We carefully grouped every photo into these folders by its clothing categories, 
 - [x] **9. Publish and freeze - done.** We committed the test images, manifest and statistics to public GitHub, tagged the frozen test set `test-set-v1.0` (commit `2c85596f2e93605b0a134152630b837912f8cae4`), and froze it. We do not tune models, thresholds, preprocessing or hyperparameters on it; we evaluate it once at the end.
 
 **Our data decision.** We explicitly decided not to collect optional lighting, angle, background, occlusion and garment-count fields. We collect no per-image environment metadata; we classify failure causes manually during review.
+
+## 3. Public training dataset: DeepFashion2 pilot
+
+We use a deterministic 5,000-image pilot from DeepFashion2 for training and validation. The public images stay in Kaggle storage and are not committed to GitHub; only our code, manifests, category/split statistics and the executed preparation notebook are stored in the repository.
+
+**Source.** Kaggle mirror `thusharanair/deepfashion2-original-with-dataframes` version 2 (`DeepFashion2 Original (with Dataframes)`), original source `https://github.com/switchablenorms/DeepFashion2`. License/terms are recorded in `data/sources.csv`. We use the labelled `train.csv` and `validation.csv` DataFrames and the raw JSON annotations for grouping. The unlabelled DeepFashion2 test set is not used.
+
+**Category mapping.** We map the 13 DeepFashion2 garment categories to our five labels and three excluded out-of-taxonomy categories:
+
+| DeepFashion2 category | Mapped label | Status |
+|---|---|---|
+| short sleeve top, long sleeve top | `upper_clothing` | mapped |
+| short sleeve outwear, long sleeve outwear | `outerwear` | mapped |
+| trousers | `trousers` | mapped |
+| skirt | `skirt` | mapped |
+| short sleeve dress, long sleeve dress, vest dress, sling dress | `dress` | mapped |
+| shorts, vest, sling | `others` | excluded as other |
+
+**Exclusion rules.** Images that contain only excluded categories (`shorts`, `vest`, `sling`) are dropped. Images that contain at least one mapped category and also an excluded category are kept and marked `other_present=1` with the excluded names in `other_categories`. We do not add a sixth training label; uncertainty from these other garments is handled later through validation-tuned thresholds and selective prediction.
+
+### Pilot selection and grouped split
+
+- **Pilot:** 5,000 images sampled deterministically with seed `42` from the 211,495 images that have at least one mapped label (from 224,114 images and 364,676 instance rows). The sample must contain at least 50 positives per label.
+- **Grouping:** each image gets a `group_id` from `pair_id` and `source` in the raw DeepFashion2 JSON annotations; when missing, the image id is the group. This keeps photos of the same item or photo shoot in one split.
+- **Split:** group-aware 70% train / 15% validation / 15% holdout with seed `42`.
+- **Leakage checks:** 0 groups appear in more than one split, 0 duplicate image ids, all three splits are non-empty.
+
+| Split | Images | Groups | Other-category images | Labels per image (1 / 2 / 3) |
+|---|---:|---:|---:|---|
+| train | 3,500 | 3,015 | 684 | 2,093 / 1,386 / 21 |
+| validation | 750 | 647 | 163 | 449 / 293 / 8 |
+| holdout | 750 | 647 | 151 | 416 / 326 / 8 |
+
+**Class positives and prevalence by split:**
+
+| Label | Pilot positives | Train | Validation | Holdout |
+|---|---:|---:|---:|---:|
+| `dress` | 1,405 | 1,010 (28.9%) | 203 (27.1%) | 192 (25.6%) |
+| `trousers` | 1,478 | 1,037 (29.6%) | 211 (28.1%) | 230 (30.7%) |
+| `skirt` | 914 | 604 (17.3%) | 142 (18.9%) | 168 (22.4%) |
+| `outerwear` | 336 | 239 (6.8%) | 49 (6.5%) | 48 (6.4%) |
+| `upper_clothing` | 2,946 | 2,038 (58.2%) | 454 (60.5%) | 454 (60.5%) |
+
+**Pilot properties we carry into modelling.** 998 pilot images include excluded categories; all 5,000 images have a `pair_id` and form 4,309 groups; 4,265 images come from the DeepFashion2 train frame and 735 from the validation frame; sources are `shop` (3,431) and `user` (1,569). `outerwear` is the rarest label (~8.8:1 imbalance vs `upper_clothing`), so per-class F1 and validation-tuned thresholds matter more than accuracy alone. Our mall test photos differ in label cardinality (up to 5 labels, mean 1.54) and environment, which is the domain shift we evaluate.
+
+### Public data processing plan and sequence
+
+- [x] **10. Source and terms — done.** We selected the Kaggle DeepFashion2 mirror, recorded version/terms in `data/sources.csv`, and confirmed that public images stay outside GitHub.
+- [x] **11. Category mapping and exclusions — done.** We defined and tested the mapping from 13 DeepFashion2 categories to our five labels; `shorts`, `vest` and `sling` are tracked as `others`.
+- [x] **12. Pilot selection — done.** We sampled 5,000 images with seed `42` and minimum 50 positives per label; `outerwear` has 336 positives, so imbalance is reported per class.
+- [x] **13. Grouped split and leakage checks — done.** We grouped by raw JSON `pair_id`/`source` and split 70/15/15 with 0 group overlap and 0 duplicate ids.
+- [x] **14. Manifest and statistics — done.** `data/public/manifests/deepfashion2_pilot_manifest.csv` (5,000 rows, 20 columns), `deepfashion2_split_stats.json` and `deepfashion2_category_stats.csv`.
+- [x] **15. Documentation and reproduction — done.** Pipeline in `src/data/deepfashion2_prepare.py` with tests in `tests/test_deepfashion2_pipeline.py`; Kaggle command `python -m src.data.deepfashion2_prepare`. Report in `results/public_data_checks/report.md`. Executed notebook with saved outputs: `notebooks/02_deepfashion2_prepare.ipynb`.
