@@ -102,6 +102,34 @@ def select_confidence_threshold(curve: list[dict], *, min_coverage: float) -> di
     return max(eligible, key=lambda row: row["confidence_threshold"])
 
 
+def select_operating_point(result: dict, branch: str, min_coverage: float) -> dict:
+    """Map the validation-selected confidence threshold to the matching holdout curve row."""
+    validation_curve = result[f"validation_at_{branch}"]
+    holdout_curve = result[f"holdout_at_{branch}"]
+    try:
+        selected = select_confidence_threshold(validation_curve, min_coverage=min_coverage)
+    except ValueError as exc:
+        return {
+            "min_validation_coverage": float(min_coverage),
+            "selected_confidence_threshold": None,
+            "validation": None,
+            "holdout": None,
+            "reason": str(exc),
+        }
+    threshold = float(selected["confidence_threshold"])
+    holdout = next(
+        (row for row in holdout_curve if abs(float(row["confidence_threshold"]) - threshold) < 1e-9),
+        None,
+    )
+    return {
+        "min_validation_coverage": float(min_coverage),
+        "selected_confidence_threshold": threshold,
+        "validation": selected,
+        "holdout": holdout,
+        "reason": None,
+    }
+
+
 def evaluate_selective_prediction_csv(
     validation_predictions: Path | str,
     holdout_predictions: Path | str,

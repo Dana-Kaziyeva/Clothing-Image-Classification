@@ -92,6 +92,7 @@ def plot_coverage_accuracy(
     output_path: Path | str,
     *,
     title: str = "Selective prediction",
+    markers: dict[str, tuple[float, float]] | None = None,
 ) -> Path:
     """Plot accepted accuracy against coverage for one or more selective curves."""
     if not curves:
@@ -112,6 +113,19 @@ def plot_coverage_accuracy(
                 linewidth=1.5,
                 label=label,
             )
+    for label, point in (markers or {}).items():
+        coverage, accuracy = float(point[0]), float(point[1])
+        if not (0.0 <= coverage <= 1.0 and 0.0 <= accuracy <= 1.0):
+            raise ValueError("marker points must be in [0, 1]")
+        axis.scatter(
+            [coverage],
+            [accuracy],
+            marker="*",
+            s=160,
+            color="black",
+            zorder=5,
+            label=label,
+        )
     axis.set_xlim(0.0, 1.0)
     axis.set_ylim(0.0, 1.0)
     axis.set_xlabel("Coverage")

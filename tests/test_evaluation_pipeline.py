@@ -14,6 +14,7 @@ from src.evaluation.bootstrap import (
     bootstrap_domain_drop,
     macro_f1_score,
     paired_bootstrap_macro_f1_difference,
+    paired_bootstrap_seed_mean_macro_f1_difference,
 )
 from src.evaluation.calibration import (
     binary_cross_entropy_with_logits,
@@ -26,8 +27,10 @@ from src.evaluation.calibration import (
 )
 from src.evaluation.error_analysis import error_rows_from_csv, write_error_rows
 from src.evaluation.error_gallery import make_error_gallery
+from src.evaluation.frozen_suite import evaluate_frozen_suite
 from src.evaluation.frozen_test import evaluate_frozen_test
 from src.evaluation.inference import predict_image
+from src.evaluation.kaggle_evaluation import evaluate_official_v4
 from src.evaluation.plots import plot_coverage_accuracy, plot_reliability_diagram, reliability_bins
 from src.evaluation.predictions import load_prediction_csv
 from src.evaluation.selective import (
@@ -398,6 +401,27 @@ def test_bootstrap_paired_and_domain_drop_intervals():
     assert perfect_phone["observed_drop"] == 0.0
     assert perfect_phone["ci_lower"] <= perfect_phone["ci_upper"]
     assert perfect_phone["ci_lower"] <= 0.0 <= perfect_phone["ci_upper"]
+    averaged = paired_bootstrap_seed_mean_macro_f1_difference(
+        targets,
+        [good, good],
+        [good, good],
+        n_resamples=50,
+        labels=labels,
+    )
+    assert averaged["num_seeds"] == 2
+    assert averaged["observed_difference"] == 0.0
+    assert averaged["ci_lower"] == 0.0 and averaged["ci_upper"] == 0.0
+    averaged_bad = paired_bootstrap_seed_mean_macro_f1_difference(
+        targets,
+        [good, good],
+        [bad, bad],
+        n_resamples=100,
+        labels=labels,
+    )
+    assert averaged_bad["observed_difference"] > 0.0
+    assert averaged_bad["ci_lower"] <= averaged_bad["ci_upper"]
+    with pytest.raises(ValueError):
+        paired_bootstrap_seed_mean_macro_f1_difference(targets, [good], [bad, bad], labels=labels)
 
 
 def test_plots_and_selective_threshold_rule(tmp_path):
@@ -421,8 +445,11 @@ def test_plots_and_selective_threshold_rule(tmp_path):
     coverage_path = plot_coverage_accuracy(
         {"holdout @0.5": curve, "holdout tuned": curve[:2]},
         tmp_path / "coverage_accuracy.png",
+        markers={"validation rule": (0.6, 0.9)},
     )
     assert coverage_path.is_file() and coverage_path.stat().st_size > 0
+    with pytest.raises(ValueError):
+        plot_coverage_accuracy({"holdout": curve}, tmp_path / "bad.png", markers={"bad": (1.5, 0.5)})
 
 
 def test_error_gallery_groups_by_cause(tmp_path):
@@ -500,3 +527,212 @@ def test_predict_image_one_image_inference(tmp_path):
     bad_config["data"]["resize_size"] = 16
     with pytest.raises(ValueError, match="preprocess"):
         predict_image(bad_config, checkpoint_path, image_path, device="cpu")
+
+
+def test_frozen_evaluation_suite_with_synthetic_checkpoints(tmp_path):
+    outputs_root = tmp_path / "outputs"
+    config = load_training_config(REPO_ROOT / "configs" / "training_v4.yaml")
+    config["data"].update(
+        {
+            "image_size": 16,
+            "resize_size": 16,
+            "preprocess": "letterbox",
+            "batch_size": 2,
+            "num_workers": 0,
+        }
+    )
+    images_root = tmp_path / "test_images"
+    manifest_rows = []
+    for index in range(4):
+        relative = f"original_test_data/dress/{index:03d}.jpg"
+        _make_tiny_image(images_root / relative)
+        vector = [0] * len(LABELS)
+        vector[index % len(LABELS)] = 1
+        row = {"image_id": f"mall_{index:03d}", "relative_path": relative}
+        row.update({label: bit for label, bit in zip(LABELS, vector)})
+        manifest_rows.append(row)
+    manifest_path = tmp_path / "test_manifest.csv"
+    with manifest_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(manifest_rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(manifest_rows)
+    validation_rows = [
+        _prediction_row("v1", "validation", [1, 0, 0, 0, 0], [0.9, 0.1, 0.1, 0.1, 0.1]),
+        _prediction_row("v2", "validation", [0, 1, 0, 0, 0], [0.1, 0.8, 0.1, 0.1, 0.1]),
+        _prediction_row("v3", "validation", [0, 0, 1, 0, 0], [0.1, 0.1, 0.7, 0.1, 0.1]),
+        _prediction_row("v4", "validation", [0, 0, 0, 1, 0], [0.1, 0.1, 0.1, 0.8, 0.1]),
+    ]
+    calibration_runs = []
+    selective_runs = []
+    for model_name in ("scratch_cnn", "resnet18"):
+        run_dir = outputs_root / model_name / "seed_42"
+        run_dir.mkdir(parents=True)
+        _write_tiny_checkpoint(run_dir / "best_model.pt", model_name=model_name)
+        tuned = {label: (0.4 if label == "dress" else 0.5) for label in LABELS}
+        (run_dir / "metrics.json").write_text(json.dumps({"tuned_thresholds": tuned}), encoding="utf-8")
+        _write_predictions_csv(run_dir / "validation_predictions.csv", validation_rows)
+        calibration_runs.append({"model": model_name, "seed": 42, "temperature": 1.5})
+        selective_runs.append(
+            {
+                "model": model_name,
+                "seed": 42,
+                "operating_points": {
+                    "default_thresholds": {"selected_confidence_threshold": 0.5}
+                },
+            }
+        )
+    calibration_path = tmp_path / "calibration.json"
+    selective_path = tmp_path / "selective.json"
+    calibration_path.write_text(json.dumps({"runs": calibration_runs}), encoding="utf-8")
+    selective_path.write_text(json.dumps({"runs": selective_runs}), encoding="utf-8")
+    results_dir = tmp_path / "test_results"
+    kwargs = {
+        "models": ("scratch_cnn", "resnet18"),
+        "seeds": (42,),
+        "primary_model": "resnet18",
+        "primary_seed": 42,
+        "manifest_path": manifest_path,
+        "images_root": images_root,
+        "batch_size": 2,
+        "num_workers": 0,
+        "device": "cpu",
+        "n_resamples": 20,
+        "bootstrap_seed": 7,
+    }
+    payload = evaluate_frozen_suite(
+        config,
+        outputs_root,
+        calibration_path,
+        selective_path,
+        results_dir,
+        **kwargs,
+    )
+    assert len(payload["runs"]) == 2
+    assert payload["protocol"]["num_test_images"] == 4
+    assert "seed_mean_at_0_5" in payload["paired_bootstrap_resnet18_minus_scratch_cnn"]
+    for entry in payload["runs"]:
+        assert (results_dir / entry["predictions_csv"]).is_file()
+        assert entry["test_metrics_at_0_5"]["num_samples"] == 4
+        assert entry["test_calibration"]["temperature"] == 1.5
+        assert entry["test_calibration"]["before"]["num_values"] == 4 * len(LABELS)
+        assert entry["domain_drop"]["at_0_5"]["phone_samples"] == 4
+    assert (results_dir / "test_metrics.json").is_file()
+    with pytest.raises(FileExistsError):
+        evaluate_frozen_suite(
+            config,
+            outputs_root,
+            calibration_path,
+            selective_path,
+            results_dir,
+            **kwargs,
+        )
+
+
+def test_official_kaggle_evaluation_pipeline_with_synthetic_data(tmp_path):
+    config = load_training_config(REPO_ROOT / "configs" / "training_v4.yaml")
+    config["data"].update(
+        {
+            "image_size": 16,
+            "resize_size": 16,
+            "preprocess": "letterbox",
+            "batch_size": 2,
+            "num_workers": 0,
+        }
+    )
+    public_images = tmp_path / "public_images"
+    manifest_rows = []
+    for split in ("validation", "holdout"):
+        for index in range(2):
+            image_id = f"{split}/00010{index}.jpg"
+            relative = f"deepfashion2_original_images/{split}/image/00010{index}.jpg"
+            _make_tiny_image(public_images / relative)
+            vector = [0] * len(LABELS)
+            vector[index % len(LABELS)] = 1
+            row = {
+                "deepfashion2_image_id": image_id,
+                "image_rel_path": relative,
+                "split": split,
+            }
+            row.update({label: bit for label, bit in zip(LABELS, vector)})
+            manifest_rows.append(row)
+    public_manifest = tmp_path / "public_manifest.csv"
+    with public_manifest.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(manifest_rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(manifest_rows)
+
+    validation_rows = [
+        _prediction_row("validation/000100.jpg", "validation", [1, 0, 0, 0, 0], [0.9, 0.1, 0.1, 0.1, 0.1]),
+        _prediction_row("validation/000101.jpg", "validation", [0, 1, 0, 0, 0], [0.1, 0.8, 0.1, 0.1, 0.1]),
+    ]
+    holdout_rows = [
+        _prediction_row("holdout/000100.jpg", "holdout", [1, 0, 0, 0, 0], [0.9, 0.1, 0.1, 0.1, 0.1]),
+        _prediction_row("holdout/000101.jpg", "holdout", [0, 1, 0, 0, 0], [0.8, 0.2, 0.1, 0.1, 0.1]),
+    ]
+    outputs_root = tmp_path / "outputs"
+    for model_name in ("scratch_cnn", "resnet18"):
+        run_dir = outputs_root / model_name / "seed_42"
+        run_dir.mkdir(parents=True)
+        _write_tiny_checkpoint(run_dir / "best_model.pt", model_name=model_name)
+        tuned = {label: 0.5 for label in LABELS}
+        (run_dir / "metrics.json").write_text(json.dumps({"tuned_thresholds": tuned}), encoding="utf-8")
+        _write_predictions_csv(run_dir / "validation_predictions.csv", validation_rows)
+        _write_predictions_csv(run_dir / "holdout_predictions.csv", holdout_rows)
+
+    test_images = tmp_path / "test_images"
+    test_manifest_rows = []
+    for index in range(2):
+        relative = f"original_test_data/dress/00010{index}.jpg"
+        _make_tiny_image(test_images / relative)
+        vector = [0] * len(LABELS)
+        vector[index % len(LABELS)] = 1
+        row = {"image_id": f"mall_10{index}", "relative_path": relative}
+        row.update({label: bit for label, bit in zip(LABELS, vector)})
+        test_manifest_rows.append(row)
+    test_manifest = tmp_path / "test_manifest.csv"
+    with test_manifest.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(test_manifest_rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(test_manifest_rows)
+
+    results_dir = tmp_path / "results"
+    test_results_dir = tmp_path / "test_results"
+    payload = evaluate_official_v4(
+        config,
+        outputs_root,
+        public_images,
+        results_dir,
+        test_results_dir,
+        models=("scratch_cnn", "resnet18"),
+        seeds=(42,),
+        primary_model="resnet18",
+        primary_seed=42,
+        manifest_path=public_manifest,
+        batch_size=2,
+        num_workers=0,
+        device="cpu",
+        n_resamples=10,
+        bootstrap_seed=7,
+        test_manifest_path=test_manifest,
+        test_images_root=test_images,
+    )
+    for name in (
+        "calibration.json",
+        "selective_prediction.json",
+        "error_summary.json",
+        "evaluation_summary.json",
+    ):
+        assert (results_dir / name).is_file()
+    calibration_payload = payload["calibration"]
+    assert len(calibration_payload["runs"]) == 2
+    assert {run["logit_source"]["method"] for run in calibration_payload["runs"]} == {"checkpoint_images"}
+    sheets = payload["errors"]["candidate_gallery_sheets"]
+    assert len(sheets) == 1
+    assert (results_dir / sheets[0]["path"]).is_file()
+    assert (test_results_dir / "test_metrics.json").is_file()
+    assert len(payload["frozen_test"]["runs"]) == 2
+    for figure in [
+        *payload["summary"]["reliability_figures"].values(),
+        *payload["summary"]["coverage_accuracy_figures"].values(),
+    ]:
+        assert (results_dir / figure).is_file()

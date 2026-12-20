@@ -112,6 +112,89 @@ def paired_bootstrap_macro_f1_difference(
     }
 
 
+def paired_bootstrap_seed_mean_macro_f1_difference(
+    targets,
+    probabilities_a_list,
+    probabilities_b_list,
+    *,
+    thresholds_a=0.5,
+    thresholds_b=0.5,
+    n_resamples: int = 2000,
+    seed: int = 42,
+    confidence_level: float = 0.95,
+    labels: tuple[str, ...] = LABELS,
+) -> dict:
+    """Paired bootstrap CI for the seed-mean macro-F1(A) - macro-F1(B) over the same samples."""
+    targets = np.asarray(targets, dtype=np.int64)
+    if targets.ndim != 2 or targets.shape[0] == 0:
+        raise ValueError("targets must be a non-empty 2D array")
+    if targets.shape[1] != len(labels):
+        raise ValueError("label count does not match number of columns")
+    probabilities_a_list = list(probabilities_a_list)
+    probabilities_b_list = list(probabilities_b_list)
+    if not probabilities_a_list or not probabilities_b_list:
+        raise ValueError("probability lists must not be empty")
+    if len(probabilities_a_list) != len(probabilities_b_list):
+        raise ValueError("probability lists must have the same length")
+    if n_resamples <= 0:
+        raise ValueError("n_resamples must be positive")
+    if not (0.0 < confidence_level < 1.0):
+        raise ValueError("confidence_level must be between 0 and 1")
+    validated_a = [
+        _validate_arrays(targets, probabilities, labels=labels)[1] for probabilities in probabilities_a_list
+    ]
+    validated_b = [
+        _validate_arrays(targets, probabilities, labels=labels)[1] for probabilities in probabilities_b_list
+    ]
+    threshold_a = _threshold_vector(thresholds_a, targets.shape[1])
+    threshold_b = _threshold_vector(thresholds_b, targets.shape[1])
+    observed_a = float(
+        np.mean([macro_f1_score(targets, p, thresholds=threshold_a, labels=labels) for p in validated_a])
+    )
+    observed_b = float(
+        np.mean([macro_f1_score(targets, p, thresholds=threshold_b, labels=labels) for p in validated_b])
+    )
+    observed_difference = observed_a - observed_b
+    rng = np.random.default_rng(seed)
+    differences = np.empty(int(n_resamples), dtype=np.float64)
+    for index in range(int(n_resamples)):
+        sample = rng.integers(0, targets.shape[0], size=targets.shape[0])
+        sample_targets = targets[sample]
+        score_a = float(
+            np.mean(
+                [
+                    macro_f1_score(sample_targets, p[sample], thresholds=threshold_a, labels=labels)
+                    for p in validated_a
+                ]
+            )
+        )
+        score_b = float(
+            np.mean(
+                [
+                    macro_f1_score(sample_targets, p[sample], thresholds=threshold_b, labels=labels)
+                    for p in validated_b
+                ]
+            )
+        )
+        differences[index] = score_a - score_b
+    alpha = (1.0 - confidence_level) / 2.0
+    return {
+        "comparison": "A_minus_B_seed_mean",
+        "n_samples": int(targets.shape[0]),
+        "num_seeds": int(len(validated_a)),
+        "n_resamples": int(n_resamples),
+        "seed": int(seed),
+        "confidence_level": float(confidence_level),
+        "macro_f1_a": round(observed_a, 6),
+        "macro_f1_b": round(observed_b, 6),
+        "observed_difference": round(observed_difference, 6),
+        "ci_lower": round(float(np.percentile(differences, 100.0 * alpha)), 6),
+        "ci_upper": round(float(np.percentile(differences, 100.0 * (1.0 - alpha))), 6),
+        "bootstrap_mean": round(float(differences.mean()), 6),
+        "bootstrap_std": round(float(differences.std(ddof=0)), 6),
+    }
+
+
 def bootstrap_domain_drop(
     validation_targets,
     validation_probabilities,
