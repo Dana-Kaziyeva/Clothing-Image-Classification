@@ -186,6 +186,7 @@ Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs ar
 |---|---|---|---|---|---|
 | **V1** | `notebooks/03_baseline_training_v1.ipynb` | `063cc15` | Initial baseline pipeline | `scratch_cnn` 0.1639 ± 0.0112; `resnet18` 0.2216 ± 0.0164 | Failed sanity check: models predicted almost only `upper_clothing`. Training crop bug found and fixed. |
 | **V2** | `notebooks/03_baseline_training_v2.ipynb` | `af582a8` | Resize before random crop; patience 8; ResNet-18 lr 0.0003 | `scratch_cnn` 0.2541 ± 0.0066; `resnet18` 0.6326 ± 0.0063 | Completed. ResNet-18 much stronger; scratch CNN still weak. |
+| **V3** | `notebooks/03_baseline_training_v3.ipynb` | `9d936a4` | Cleaned manifest v2; same 224/256 input and settings as V2 | `scratch_cnn` 0.2497 ± 0.0044; `resnet18` 0.6168 ± 0.0101 | Completed. Ranking unchanged; cleanup isolates manifest effect. |
 
 ### V1 — initial results and diagnosis
 
@@ -210,7 +211,7 @@ Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
 
 **Why the tuned score was not a success.** Tuned-threshold macro-F1 rose to about `0.42`, but thresholds dropped mostly to `0.05–0.20`; hamming loss worsened to `0.55–0.67` and subset accuracy fell near `0`. Threshold tuning was exposing weak class ranking, not fixing learning.
 
-**Diagnosis.** Verified from code and manifest: for 4,985 of 5,000 pilot images (both sides ≥ 224 px), V1 training cropped `224 × 224` directly from the raw image before resizing. With median image size 640 × 702 px, the median training crop covered about 12% of the image area (as low as 4% for large images), while validation resized the shorter side to 256 first and center-cropped (median about 57% of resized area). This train/evaluation mismatch is confirmed. Whether specific crops missed garments and how much label noise this created was not measured directly; the crop mismatch is our most likely explanation for the flat loss and majority-class predictions. ResNet-18 using the scratch CNN learning rate `0.001` and short patience `5` are secondary concerns based on the loss spikes and early stops. V2 tests the applied fix, but because patience and ResNet-18 learning rate also changed, V2 alone will not isolate the augmentation change from the other changes.
+**Diagnosis.** Verified from code and manifest: for 4,985 of 5,000 pilot images (both sides ≥ 224 px), V1 training cropped `224 × 224` directly from the raw image before resizing. With median image size 640 × 702 px, the median training crop covered about 12% of the image area (as low as 4% for large images), while validation resized the shorter side to 256 first and center-cropped (median about 57% of resized area). This train/evaluation mismatch is confirmed. We did not compare crops against DeepFashion2 garment boxes or segmentations, so the number of crops that missed a labelled garment and the resulting label noise were not measured. V1 showed flat loss and majority-class predictions. ResNet-18 used the scratch CNN learning rate `0.001` and early stopping patience `5`; its validation loss spiked during training. V2 changed the crop fix, patience and ResNet-18 learning rate together, so V2 does not isolate the augmentation change alone.
 
 **Changes made after V1.** We kept the same manifest, splits, models, seeds, metrics and threshold-tuning rule, so the next run isolates the effect of these changes:
 
@@ -296,7 +297,30 @@ All 7 candidate pairs flagged by the v2 audit (4 cross-split and 3 same-split) a
 
 `results/public_data_audit_v2/closest_cross_split_pairs.csv` lists the 20 cross-split pairs with the smallest pHash distances (3 at pHash 8 and 17 at pHash 10); all 20 are non-exact pairs, and their splits, labels and distances match manifest v2 and the uploaded images. The fourth cross-split near-duplicate candidate, `validation/015702.jpg` ↔ `validation/025640.jpg`, was flagged by the aHash/dHash rule (pHash 28, aHash 3, dHash 6) and is listed in `near_duplicate_candidates.csv`, not in the pHash-closest table.
 
-**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb` and V2 as `notebooks/03_baseline_training_v2.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed.
+### V3 — cleaned manifest results and V2 comparison
+
+The V3 run is kept in `results/phase4_baselines/v3_report.md` and `notebooks/03_baseline_training_v3.ipynb` (code commit `9d936a4`). V3 used the same models, seeds, 224/256 crop, optimizer and early-stopping settings as V2, trained on cleaned manifest v2 (4,985 images: 3,488 train / 748 validation / 749 holdout). Aggregate results over 3 seeds:
+
+| Model | Validation macro-F1 @0.5 | Holdout macro-F1 @0.5 | Holdout macro-F1 tuned | Holdout micro-F1 @0.5 | Holdout subset accuracy @0.5 | Holdout hamming loss @0.5 |
+|---|---:|---:|---:|---:|---:|---:|
+| `scratch_cnn` | 0.2541 ± 0.0097 | 0.2497 ± 0.0044 | 0.4614 ± 0.0097 | 0.5143 ± 0.0109 | 0.2297 ± 0.0038 | 0.2415 ± 0.0080 |
+| `resnet18` | 0.6256 ± 0.0124 | 0.6168 ± 0.0101 | 0.6315 ± 0.0098 | 0.6922 ± 0.0067 | 0.4700 ± 0.0029 | 0.1714 ± 0.0027 |
+
+Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
+
+| Label | `scratch_cnn` | `resnet18` |
+|---|---:|---:|
+| `dress` | 0.0833 | 0.6226 |
+| `trousers` | 0.4331 | 0.7401 |
+| `skirt` | 0.0000 | 0.5315 |
+| `outerwear` | 0.0000 | 0.4168 |
+| `upper_clothing` | 0.7322 | 0.7727 |
+
+**What we saw.** The model ranking is unchanged: ResNet-18 is stronger than the scratch CNN. Relative to V2, ResNet-18 is lower at threshold 0.5 (holdout macro-F1 `0.6326 → 0.6168`, `-0.0158`; micro-F1 `-0.0195`; subset accuracy `-0.0251`; hamming loss `+0.0094`) and lower with tuned thresholds (`0.6381 → 0.6315`, `-0.0066`). Seed 42 matched V2 (`0.6302` vs `0.6256`), while seeds 123 and 2026 selected epoch 8 and stopped at 16 (`-0.0253` and `-0.0267`). Cleanup changed 8 validation labels and removed 2 validation rows, so V2 and V3 used different validation targets for early stopping. Scratch CNN was flat at threshold 0.5 (`-0.0044` macro-F1), improved with tuned thresholds (`0.4461 → 0.4614`) and trained all 20 epochs for every seed (V2 seed 2026 selected epoch 1 and stopped after 9); seed 2026 tuned macro-F1 rose from `0.4187` to `0.4709`. Scratch CNN has zero F1 for `skirt` and `outerwear` at 0.5. `outerwear` has the lowest ResNet-18 class F1 (`0.4168` @0.5, `0.4202` tuned). Cleanup changed the evaluation targets: holdout positives moved `dress` 192→191, `outerwear` 48→49 and `upper_clothing` 454→457. Full comparison tables and per-run results are in `results/phase4_baselines/v3_report.md`.
+
+**Changes planned after V3.** The next experiment changes input-context preprocessing to keep more context than the 224/256 center crop (larger input or reduced cropping), decided because V3 isolated the manifest cleanup and the 224/256 center crop keeps about 70% of the median image area while `outerwear` and `skirt` have the lowest ResNet-18 class F1 scores. After that, the planned steps are validation-fitted temperature scaling (H3), threshold selection and selective prediction (H4), error analysis on V3 holdout predictions (objective 6), and one evaluation on frozen `test-set-v1.0` (H1/H2). Full details are in `results/phase4_baselines/v3_report.md`.
+
+**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`, V2 as `notebooks/03_baseline_training_v2.ipynb` and V3 as `notebooks/03_baseline_training_v3.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed.
 
 **Code.**
 
@@ -313,9 +337,11 @@ tests/test_training_pipeline.py
 tests/test_organize_review_images.py
 results/phase4_baselines/v1_report.md
 results/phase4_baselines/v2_report.md
+results/phase4_baselines/v3_report.md
 results/public_data_audit_v2/
 notebooks/04_image_review_organizer.ipynb
 notebooks/04_public_pilot_audit_v2.ipynb
+notebooks/03_baseline_training_v3.ipynb
 tools/make_near_duplicate_sheet.py
 ```
 
@@ -333,4 +359,4 @@ tools/make_near_duplicate_sheet.py
 - [x] **23. Audit public train dataset: file validation and duplicate check — done.** Audit found 3 cross-split near-duplicate pairs and one label inconsistency in the manifest used for V2. Results are in `results/public_data_audit/audit_report.md`.
 - [x] **24. Manual pilot manifest cleanup — done.** Removed 15 duplicate/manual-review rows and corrected 73 labels; outputs are `data/public/manifests/deepfashion2_pilot_manifest_v2.csv` and `data/public/manifests/deepfashion2_pilot_cleanup_log.csv`.
 - [x] **25. Re-audit cleaned manifest — done.** Re-audit of manifest v2 found 4,985 readable RGB JPEG images, 0 exact duplicates, 0 pHash-0 cross-split pairs and 7 near-duplicate candidate pairs (4 cross-split); manual review confirmed all 7 are false positives and no further rows were removed. Results are in `results/public_data_audit_v2/audit_report.md` and `notebooks/04_public_pilot_audit_v2.ipynb`.
-- [ ] **26. V3 baseline run on cleaned manifest — pending.** Not run yet.
+- [x] **26. V3 baseline run on cleaned manifest — done.** Both models × 3 seeds completed on manifest v2; results in `results/phase4_baselines/v3_report.md` and `notebooks/03_baseline_training_v3.ipynb`. Holdout macro-F1 @0.5: `scratch_cnn` `0.2497 ± 0.0044`; `resnet18` `0.6168 ± 0.0101`; ranking unchanged from V2.
