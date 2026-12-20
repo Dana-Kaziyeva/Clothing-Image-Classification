@@ -359,6 +359,8 @@ The official evaluation ran on Kaggle GPU in `notebooks/05_evaluation_v4.ipynb` 
 
 **What the test showed.** *H1 (domain drop):* primary ResNet-18 seed 123 validation minus phone macro-F1 @0.5 is `0.6809 - 0.2740 = +0.4069`, 95 % CI `[0.3443, 0.4626]` (independent validation/phone bootstrap resamples); all ResNet-18 seeds drop `0.389–0.407` with CIs excluding zero; scratch CNN drops `0.0569`, `0.0843` and `0.0136` (seed 2026 CI includes zero). *H2 (fine-tuned beats scratch):* at 0.5, ResNet-18 mean macro-F1 `0.2690` vs scratch `0.1852`; paired seed-mean difference over the same 229 photos `+0.0838 [0.0479, 0.1179]` (seeds 42/123 CIs exclude zero, seed 2026 includes zero). With validation-tuned thresholds, scratch CNN has higher mean macro-F1 (`0.3742` vs `0.3157`) but severe over-prediction (subset accuracy `0.0000`, hamming loss `~0.57`). *H3 (calibration):* ResNet-18 test ECE improves from `0.203–0.223` to `0.095–0.110` (NLL `0.963–1.005` to `0.637–0.644`) but stays worse than holdout; scratch changes are small/mixed. *H4 (selective prediction):* accepted accuracy improves on test for every run while coverage drops more than on holdout; primary ResNet-18 coverage `0.6507` with accepted accuracy `0.7315` vs full-coverage `0.6769`. Predicted probabilities, targets and predictions for all six runs are saved in `results/test_evaluation/predictions/`.
 
+**At-least-one-label match check (threshold 0.5).** Counting an image as matched when at least one predicted label is in the true label set: primary ResNet-18 seed 123 matches 97/229 own-test photos (42.4 %) vs 606/749 public holdout photos (80.9 %); strict all-label matches are 39/229 (17.0 %) vs 418/749 (55.8 %). For all seeds, ResNet-18 means are 45.3 ± 3.2 % own test vs 80.5 ± 0.3 % holdout; scratch CNN means are 52.7 ± 5.5 % own test vs 58.3 ± 2.8 % holdout. Full tables are in `results/test_evaluation/report.md`; saved counts in `results/evaluation_v4/at_least_one_match_check.json`.
+
 **Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`, V2 as `notebooks/03_baseline_training_v2.ipynb`, V3 as `notebooks/03_baseline_training_v3.ipynb` and V4 as `notebooks/03_baseline_training_v4.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed. `results/experiment_log.csv` contains one row per model and seed for V1–V4 (24 rows) and is rebuilt from the downloaded summaries by `tools/build_experiment_log.py`. The executed evaluation notebook is `notebooks/05_evaluation_v4.ipynb`; evaluation outputs are committed under `results/evaluation_v4/` and `results/test_evaluation/`.
 
 **Environment and reproducibility.** Kaggle training runs V1–V3 ran with Python 3.13.18, torch 2.11.0+cu130, torchvision 0.26.0+cu130 and NVIDIA Tesla T4; V4 ran on Kaggle with torch 2.11.0+cu130, torchvision 0.26.0+cu130 and a Tesla T4. Versions and commit hashes are printed in the executed notebooks. The evaluation notebook (`notebooks/05_evaluation_v4.ipynb`) also ran on Kaggle with torch 2.11.0+cu130, torchvision 0.26.0+cu130 and NVIDIA Tesla T4 (code commit `ccc3af5`; 43 tests passed). The local test environment uses Python 3.13.1, torch 2.6.0+cpu, torchvision 0.21.0+cpu, numpy 2.2.4, pandas 2.2.3, Pillow 12.0.0, PyYAML 6.0.2, matplotlib 3.10.7 and pytest 9.2.0. `requirements.txt` pins dependencies.
@@ -404,11 +406,84 @@ notebooks/04_public_pilot_audit_v2.ipynb
 notebooks/03_baseline_training_v3.ipynb
 notebooks/03_baseline_training_v4.ipynb
 notebooks/05_evaluation_v4.ipynb
+notebooks/06_inference_demo.ipynb
 tools/make_near_duplicate_sheet.py
 tools/build_experiment_log.py
+tools/build_own_test_error_analysis.py
+tools/check_at_least_one_match.py
+tools/build_final_report.py
+tools/build_final_slides.py
+deliverables/report.pdf
+deliverables/slides.pdf
+deliverables/AI_USE_STATEMENT.md
 ```
 
 **Outputs (not committed; under `outputs/baselines/`).** Each run writes `metrics.json`, `history.csv`, `best_model.pt`, `validation_predictions.csv` and `holdout_predictions.csv`. The aggregate run writes `summary.csv` and `summary.json` with mean/std across seeds per model. No timestamps or private paths are written.
+
+### Final deliverables
+
+| Deliverable | Location |
+|---|---|
+| Trained V4 weights and baseline outputs | Kaggle dataset: https://www.kaggle.com/datasets/danakaziyeva25md0204/phase4-baseline-outputs-v4 (not committed; checkpoints are excluded from Git) |
+| Short visual report (2 pages, PDF, ends with AI-use statement) | `deliverables/report.pdf` |
+| Presentation (5 slides, 16:9 PDF) | `deliverables/slides.pdf` |
+| AI-use statement | `deliverables/AI_USE_STATEMENT.md` (also at the end of `README.md` and `deliverables/report.pdf`) |
+| Own-test error analysis (12 reviewed errors with photos, true labels, predicted labels and causes) | `results/test_evaluation/errors/own_test_error_gallery_12.jpg`, `results/test_evaluation/errors/resnet18_seed123_test_top12_causes.csv`, `results/test_evaluation/report.md` |
+
+**One-command inference demo.** Download the weights archive from the Kaggle link above and unpack it so the primary checkpoint is at `phase4_baseline_outputs_v4/outputs/baselines/resnet18/seed_123/best_model.pt`, then run from the repository root:
+
+```bash
+python -m src.evaluation.inference \
+  --config configs/training_v4.yaml \
+  --checkpoint phase4_baseline_outputs_v4/outputs/baselines/resnet18/seed_123/best_model.pt \
+  --image original_test_data/upper_clothing/20261216_214015.jpg \
+  --device cpu
+```
+
+Verified output for that image (threshold 0.5, letterbox 320×320):
+
+```json
+{
+  "image": "20261216_214015.jpg",
+  "model": "resnet18",
+  "seed": 123,
+  "preprocess": "letterbox",
+  "image_size": 320,
+  "temperature": null,
+  "probabilities": {
+    "dress": 0.10367,
+    "trousers": 0.295456,
+    "skirt": 0.000358,
+    "outerwear": 0.000689,
+    "upper_clothing": 0.999564
+  },
+  "predicted": {
+    "dress": 0,
+    "trousers": 0,
+    "skirt": 0,
+    "outerwear": 0,
+    "upper_clothing": 1
+  }
+}
+```
+
+The command uses threshold `0.5` by default. Pass `--thresholds-json` with a `metrics.json` file to use its `tuned_thresholds`, or `--calibration-json` with a JSON file containing `{"temperature": 2.372255}` to apply validation-fitted temperature scaling. For a defence-ready one-cell version, run `notebooks/06_inference_demo.ipynb` from the repository root; it runs the same checkpoint and preprocessing and prints the same probabilities and predictions.
+
+**Reproduce generated outputs locally.** From the repository root, with no GPU needed for the analysis scripts:
+
+```bash
+python -m tools.build_own_test_error_analysis
+python -m tools.check_at_least_one_match
+python -m tools.build_final_report
+python -m tools.build_final_slides
+```
+
+- `build_own_test_error_analysis` reads the committed `data/test/manifests/test_manifest.csv`, `results/test_evaluation/predictions/resnet18_seed123_test_predictions.csv` and `original_test_data/` photos; it writes `results/test_evaluation/errors/` (190 error rows, top-12 causes CSV, summary JSON and 12-photo gallery).
+- `check_at_least_one_match` reads the committed own-test predictions and the public holdout prediction CSVs unpacked from the weights/baseline outputs archive at `phase4_baseline_outputs_v4/outputs/baselines/{model}/seed_{seed}/holdout_predictions.csv`; it writes `results/evaluation_v4/at_least_one_match_check.json`. Pass `--holdout-outputs-root` if you unpacked the archive elsewhere.
+- `build_final_report` and `build_final_slides` read the committed figures, reports and own-test photos, and write `deliverables/report.pdf` and `deliverables/slides.pdf`.
+- Re-running these commands locally gave byte-identical PDFs, JSON, CSV and gallery files.
+
+**AI-use statement.** Claude (Anthropic) and ChatGPT (OpenAI) were used as AI assistant tools for text generation and spelling correction, documentation preparation, code generation, output analysis, debugging and planning. All suggested code and text were reviewed by us, and all pipeline runs were done by us.
 
 ### Phase 4 sequence
 
@@ -431,4 +506,5 @@ tools/build_experiment_log.py
 - [x] **32. V4 results review and final configuration decision — done.** V4 improves ResNet-18 holdout macro-F1 @0.5 by +0.0564 over V3 on every seed (paired bootstrap 95 % CIs exclude zero); scratch CNN is lower (-0.0161). V4 letterbox 320×320 selected as final configuration; analysis updated in `results/analysis/optimization_review.md` and experiment log extended to 24 rows.
 - [x] **33. Failure gallery and cause grouping — done.** 331 holdout error images extracted for primary ResNet-18 seed 123; top 24 candidates grouped into five causes (12 separates read as dress, 5 dress read as separates, 3 garment out of frame/close crop, 2 skirt vs trousers silhouette, 2 low-contrast white layers) in `results/evaluation_v4/gallery/grouped/`.
 - [x] **34. Single frozen test evaluation and hypothesis checks — done.** Both V4 models × 3 seeds evaluated once on `test-set-v1.0` on Kaggle GPU (commit `ccc3af5`); results, paired bootstrap CIs, domain-drop CIs and saved test predictions in `results/test_evaluation/`; see `results/test_evaluation/report.md`.
-- [ ] **35. Final deliverables — pending.** Trained weights link, one-command inference demo with final checkpoint, 1–2 page PDF report, ≤5 slides and AI-use statement.
+- [x] **35. Final deliverables - done.** Trained weights are shared through the Kaggle dataset `phase4-baseline-outputs-v4`; the one-command inference demo and `notebooks/06_inference_demo.ipynb` were verified with the final ResNet-18 seed 123 checkpoint; short report in `deliverables/report.pdf` (ends with the AI-use statement), 5-slide deck in `deliverables/slides.pdf` and AI-use statement in `deliverables/AI_USE_STATEMENT.md`. The report and slides include own-test photos and 12 reviewed own-test errors with true and predicted labels; artifacts are in `results/test_evaluation/errors/`.
+- [x] **36. Own-test error analysis - done.** Primary ResNet-18 seed 123 at threshold 0.5 has at least one wrong label on 190 of 229 own-test photos (83.0%); 12 errors were reviewed, grouped into five causes and saved with photos and true/predicted labels in `results/test_evaluation/errors/`; full description in `results/test_evaluation/report.md`.
