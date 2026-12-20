@@ -1,0 +1,8 @@
+image_a,split_a,image_b,split_b,cross_split,exact_duplicate,ahash_distance,dhash_distance,phash_distance,same_labels,labels_a,labels_b
+validation/007761.jpg,train,train/093368.jpg,holdout,True,False,9,17,8,False,dress,skirt
+train/090463.jpg,train,train/147536.jpg,holdout,True,False,24,23,8,False,dress,trousers;upper_clothing
+train/135580.jpg,validation,train/056087.jpg,holdout,True,False,24,33,8,True,upper_clothing,upper_clothing
+validation/015702.jpg,train,validation/025640.jpg,validation,True,False,3,6,28,False,skirt,skirt;upper_clothing
+train/050654.jpg,train,train/061054.jpg,train,False,False,13,14,8,False,skirt;upper_clothing,upper_clothing
+train/047932.jpg,train,train/092464.jpg,train,False,False,1,5,24,False,trousers,dress
+train/078992.jpg,train,train/151240.jpg,train,False,False,4,3,36,False,skirt;upper_clothing,trousers

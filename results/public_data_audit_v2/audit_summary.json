@@ -1,0 +1,368 @@
+{
+  "manifest": {
+    "rows": 4985,
+    "duplicate_image_ids": 0,
+    "groups_in_multiple_splits": 0,
+    "images_without_labels": 0,
+    "manifest_consistency_issues": [],
+    "split_counts": {
+      "holdout": 749,
+      "train": 3488,
+      "validation": 748
+    },
+    "per_split": {
+      "holdout": {
+        "images": 749,
+        "positive_counts": {
+          "dress": 191,
+          "trousers": 230,
+          "skirt": 168,
+          "outerwear": 49,
+          "upper_clothing": 457
+        },
+        "label_cardinality": {
+          "1": 413,
+          "2": 326,
+          "3": 10
+        }
+      },
+      "train": {
+        "images": 3488,
+        "positive_counts": {
+          "dress": 1006,
+          "trousers": 1035,
+          "skirt": 606,
+          "outerwear": 245,
+          "upper_clothing": 2057
+        },
+        "label_cardinality": {
+          "1": 2065,
+          "2": 1385,
+          "3": 38
+        }
+      },
+      "validation": {
+        "images": 748,
+        "positive_counts": {
+          "dress": 202,
+          "trousers": 209,
+          "skirt": 143,
+          "outerwear": 52,
+          "upper_clothing": 454
+        },
+        "label_cardinality": {
+          "1": 446,
+          "2": 292,
+          "3": 10
+        }
+      }
+    },
+    "label_combinations": {
+      "dress": 1172,
+      "upper_clothing": 1140,
+      "trousers;upper_clothing": 991,
+      "skirt;upper_clothing": 626,
+      "trousers": 257,
+      "skirt": 218,
+      "dress;upper_clothing": 139,
+      "outerwear": 137,
+      "trousers;outerwear": 116,
+      "dress;trousers": 55,
+      "trousers;skirt;upper_clothing": 31,
+      "dress;outerwear": 28,
+      "skirt;outerwear": 23,
+      "outerwear;upper_clothing": 17,
+      "trousers;outerwear;upper_clothing": 15,
+      "skirt;outerwear;upper_clothing": 7,
+      "trousers;skirt": 5,
+      "dress;skirt": 3,
+      "trousers;skirt;outerwear": 3,
+      "dress;skirt;upper_clothing": 1,
+      "dress;trousers;upper_clothing": 1
+    },
+    "images_with_other_categories": 992
+  },
+  "images": {
+    "checked": 4985,
+    "readable": 4985,
+    "errors": 0,
+    "warnings": 0,
+    "formats": {
+      "JPEG": 4985
+    },
+    "modes": {
+      "RGB": 4985
+    },
+    "width_min": 100,
+    "width_median": 640.0,
+    "width_max": 880,
+    "height_min": 100,
+    "height_median": 702.0,
+    "height_max": 1557
+  },
+  "duplicates": {
+    "exact_group_count": 0,
+    "exact_cross_split_group_count": 0,
+    "near_candidate_count": 7,
+    "near_cross_split_count": 4,
+    "pairs_compared": 12422620,
+    "thresholds": {
+      "phash_max": 8,
+      "ahash_max": 6,
+      "dhash_max": 6
+    },
+    "closest_cross_split": [
+      {
+        "image_a": "validation/007761.jpg",
+        "split_a": "train",
+        "image_b": "train/093368.jpg",
+        "split_b": "holdout",
+        "phash_distance": 8,
+        "ahash_distance": 9,
+        "dhash_distance": 17,
+        "exact_duplicate": false,
+        "labels_a": "dress",
+        "labels_b": "skirt"
+      },
+      {
+        "image_a": "train/090463.jpg",
+        "split_a": "train",
+        "image_b": "train/147536.jpg",
+        "split_b": "holdout",
+        "phash_distance": 8,
+        "ahash_distance": 24,
+        "dhash_distance": 23,
+        "exact_duplicate": false,
+        "labels_a": "dress",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/135580.jpg",
+        "split_a": "validation",
+        "image_b": "train/056087.jpg",
+        "split_b": "holdout",
+        "phash_distance": 8,
+        "ahash_distance": 24,
+        "dhash_distance": 33,
+        "exact_duplicate": false,
+        "labels_a": "upper_clothing",
+        "labels_b": "upper_clothing"
+      },
+      {
+        "image_a": "train/002892.jpg",
+        "split_a": "train",
+        "image_b": "train/023177.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 4,
+        "dhash_distance": 17,
+        "exact_duplicate": false,
+        "labels_a": "dress",
+        "labels_b": "trousers;outerwear;upper_clothing"
+      },
+      {
+        "image_a": "train/045900.jpg",
+        "split_a": "train",
+        "image_b": "train/111188.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 5,
+        "dhash_distance": 27,
+        "exact_duplicate": false,
+        "labels_a": "dress",
+        "labels_b": "upper_clothing"
+      },
+      {
+        "image_a": "train/153527.jpg",
+        "split_a": "train",
+        "image_b": "train/124322.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 9,
+        "dhash_distance": 20,
+        "exact_duplicate": false,
+        "labels_a": "skirt;upper_clothing",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/062345.jpg",
+        "split_a": "train",
+        "image_b": "train/015070.jpg",
+        "split_b": "validation",
+        "phash_distance": 10,
+        "ahash_distance": 9,
+        "dhash_distance": 29,
+        "exact_duplicate": false,
+        "labels_a": "outerwear",
+        "labels_b": "dress"
+      },
+      {
+        "image_a": "validation/023390.jpg",
+        "split_a": "train",
+        "image_b": "train/134645.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 13,
+        "dhash_distance": 21,
+        "exact_duplicate": false,
+        "labels_a": "trousers;outerwear",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/135640.jpg",
+        "split_a": "train",
+        "image_b": "train/056087.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 17,
+        "dhash_distance": 21,
+        "exact_duplicate": false,
+        "labels_a": "upper_clothing",
+        "labels_b": "upper_clothing"
+      },
+      {
+        "image_a": "validation/023138.jpg",
+        "split_a": "train",
+        "image_b": "train/064653.jpg",
+        "split_b": "validation",
+        "phash_distance": 10,
+        "ahash_distance": 19,
+        "dhash_distance": 20,
+        "exact_duplicate": false,
+        "labels_a": "skirt",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/109798.jpg",
+        "split_a": "train",
+        "image_b": "train/066591.jpg",
+        "split_b": "validation",
+        "phash_distance": 10,
+        "ahash_distance": 21,
+        "dhash_distance": 19,
+        "exact_duplicate": false,
+        "labels_a": "dress;upper_clothing",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/025787.jpg",
+        "split_a": "train",
+        "image_b": "train/093924.jpg",
+        "split_b": "validation",
+        "phash_distance": 10,
+        "ahash_distance": 21,
+        "dhash_distance": 28,
+        "exact_duplicate": false,
+        "labels_a": "upper_clothing",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/164588.jpg",
+        "split_a": "train",
+        "image_b": "train/144584.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 23,
+        "dhash_distance": 28,
+        "exact_duplicate": false,
+        "labels_a": "trousers;upper_clothing",
+        "labels_b": "skirt;upper_clothing"
+      },
+      {
+        "image_a": "train/106483.jpg",
+        "split_a": "train",
+        "image_b": "train/093924.jpg",
+        "split_b": "validation",
+        "phash_distance": 10,
+        "ahash_distance": 24,
+        "dhash_distance": 31,
+        "exact_duplicate": false,
+        "labels_a": "upper_clothing",
+        "labels_b": "trousers;upper_clothing"
+      },
+      {
+        "image_a": "train/148167.jpg",
+        "split_a": "train",
+        "image_b": "train/164116.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 26,
+        "dhash_distance": 22,
+        "exact_duplicate": false,
+        "labels_a": "upper_clothing",
+        "labels_b": "upper_clothing"
+      },
+      {
+        "image_a": "train/047603.jpg",
+        "split_a": "validation",
+        "image_b": "train/042521.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 27,
+        "dhash_distance": 23,
+        "exact_duplicate": false,
+        "labels_a": "skirt;outerwear;upper_clothing",
+        "labels_b": "upper_clothing"
+      },
+      {
+        "image_a": "train/071973.jpg",
+        "split_a": "train",
+        "image_b": "train/056087.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 29,
+        "dhash_distance": 24,
+        "exact_duplicate": false,
+        "labels_a": "dress",
+        "labels_b": "upper_clothing"
+      },
+      {
+        "image_a": "train/013774.jpg",
+        "split_a": "train",
+        "image_b": "train/090106.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 30,
+        "dhash_distance": 32,
+        "exact_duplicate": false,
+        "labels_a": "trousers;upper_clothing",
+        "labels_b": "trousers;skirt;upper_clothing"
+      },
+      {
+        "image_a": "train/157920.jpg",
+        "split_a": "train",
+        "image_b": "train/138313.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 34,
+        "dhash_distance": 32,
+        "exact_duplicate": false,
+        "labels_a": "upper_clothing",
+        "labels_b": "dress"
+      },
+      {
+        "image_a": "train/033420.jpg",
+        "split_a": "train",
+        "image_b": "train/143166.jpg",
+        "split_b": "holdout",
+        "phash_distance": 10,
+        "ahash_distance": 35,
+        "dhash_distance": 20,
+        "exact_duplicate": false,
+        "labels_a": "dress",
+        "labels_b": "trousers;upper_clothing"
+      }
+    ]
+  },
+  "contact_sheets": [
+    "contact_sheets/label_dress.jpg",
+    "contact_sheets/label_trousers.jpg",
+    "contact_sheets/label_skirt.jpg",
+    "contact_sheets/label_outerwear.jpg",
+    "contact_sheets/label_upper_clothing.jpg",
+    "contact_sheets/multi_label.jpg",
+    "contact_sheets/other_present.jpg",
+    "contact_sheets/random_sample.jpg",
+    "contact_sheets/near_duplicate_pairs.jpg"
+  ]
+}

@@ -32,7 +32,7 @@ outputs/
 phase4_baseline_outputs*/
 
 # Downloaded Kaggle archives and local audit workspace
-pilot_audit/
+pilot_audit*/
 deepfashion2_manifests/
 
 # OS and editor files
