@@ -167,16 +167,65 @@ We use a deterministic 5,000-image pilot from DeepFashion2 for training and vali
 - [x] **14. Manifest and statistics — done.** `data/public/manifests/deepfashion2_pilot_manifest.csv` (5,000 rows, 20 columns), `deepfashion2_split_stats.json` and `deepfashion2_category_stats.csv`.
 - [x] **15. Documentation and reproduction — done.** Pipeline in `src/data/deepfashion2_prepare.py` with tests in `tests/test_deepfashion2_pipeline.py`; Kaggle command `python -m src.data.deepfashion2_prepare`. Report in `results/public_data_checks/report.md`. Executed notebook with saved outputs: `notebooks/02_deepfashion2_prepare.ipynb`.
 
-## 4. Baseline models and training pipeline (Phase 4)
+## 4. Baseline models, training pipeline and iteration log
 
-We compare two backbones on the same pilot manifest, seeds `42`, `123` and `2026`:
+We compare two backbones on the same pilot manifest, with seeds `42`, `123` and `2026`:
 
 | Model | Key | What it is |
 |---|---|---|
 | Scratch CNN | `scratch_cnn` | Four-block convolutional network trained from random initialization; 5 sigmoid logits. |
 | Fine-tuned ResNet-18 | `resnet18` | torchvision ResNet-18 initialized with ImageNet weights; final layer replaced by a 5-logit head. |
 
-**Setup.** Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs are RGB images resized to 224 × 224 with ImageNet normalization; training uses random crop and horizontal flip, validation and holdout use resize-short-side/center crop. Model selection picks the best epoch by validation macro-F1 at threshold 0.5; per-class thresholds are tuned on validation only, then applied unchanged to holdout. Optional class weighting via `pos_weight` is available in `configs/training.yaml` (off by default; clipped at 10.0). The frozen own test set is never loaded by this pipeline.
+### Initial Setup (V1)
+
+Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs are RGB images with ImageNet normalization. Training uses random crop and horizontal flip; validation and holdout resize the shorter side to 256 and center-crop 224. Both models use AdamW with learning rate `0.001`; maximum epochs is 20 and early stopping patience is 5. Model selection picks the best epoch by validation macro-F1 at threshold 0.5. Per-class thresholds are tuned on validation only and applied unchanged to holdout. Class weighting via `pos_weight` is off.
+
+**Training iteration log.** Every experiment version is kept as an executed notebook and summarized here, including failed runs and what we changed:
+
+| Version | Notebook | Code | Changes | Holdout macro-F1 @0.5 | Status |
+|---|---|---|---|---|---|
+| **V1** | `notebooks/03_baseline_training_v1.ipynb` | `063cc15` | Initial baseline pipeline | `scratch_cnn` 0.1639 ± 0.0112; `resnet18` 0.2216 ± 0.0164 | Failed sanity check: models predicted almost only `upper_clothing`. Training crop bug found and fixed. |
+| **V2** | Not run yet | Fix after V1 | Resize before random crop; patience 8; ResNet-18 lr 0.0003 | Not available yet | Pending rerun with same manifest, splits, models and seeds |
+
+### V1 — initial results and diagnosis
+
+The V1 run is kept in `results/phase4_baselines/v1_report.md` and `notebooks/03_baseline_training_v1.ipynb`. Aggregate results over 3 seeds:
+
+| Model | Validation macro-F1 @0.5 | Holdout macro-F1 @0.5 | Holdout macro-F1 tuned | Holdout micro-F1 @0.5 | Holdout subset accuracy @0.5 | Holdout hamming loss @0.5 |
+|---|---:|---:|---:|---:|---:|---:|
+| `scratch_cnn` | 0.1619 ± 0.0086 | 0.1639 ± 0.0112 | 0.4233 ± 0.0013 | 0.4946 ± 0.0020 | 0.2000 ± 0.0055 | 0.2505 ± 0.0010 |
+| `resnet18` | 0.2247 ± 0.0146 | 0.2216 ± 0.0164 | 0.4168 ± 0.0076 | 0.5058 ± 0.0214 | 0.2031 ± 0.0196 | 0.2870 ± 0.0195 |
+
+Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
+
+| Label | `scratch_cnn` | `resnet18` |
+|---|---:|---:|
+| `dress` | 0.0000 | 0.0000 |
+| `trousers` | 0.0672 | 0.2532 |
+| `skirt` | 0.0000 | 0.0929 |
+| `outerwear` | 0.0000 | 0.0095 |
+| `upper_clothing` | 0.7526 | 0.7526 |
+
+**What we saw.** Validation loss stayed near `0.52` and early stopping triggered between epochs 6 and 12. At threshold 0.5 both models mostly predicted the majority label `upper_clothing`, giving zero or near-zero F1 for the other classes. ResNet-18 validation loss spiked several times.
+
+**Why the tuned score was not a success.** Tuned-threshold macro-F1 rose to about `0.42`, but thresholds dropped mostly to `0.05–0.20`; hamming loss worsened to `0.55–0.67` and subset accuracy fell near `0`. Threshold tuning was exposing weak class ranking, not fixing learning.
+
+**Root cause.** Training augmentation cropped `224 × 224` directly from raw `~500–800 px` DeepFashion2 images before resizing. The crop often contained only a small patch without the labelled garment, while validation resized the shorter side to 256 first. This train/evaluation mismatch and label noise explain the near-constant loss. ResNet-18 also used the scratch CNN learning rate `0.001`, and patience `5` was short.
+
+**Changes made after V1.** We kept the same manifest, splits, models, seeds, metrics and threshold-tuning rule, so the next run isolates the effect of these changes:
+
+1. **Training augmentation fixed.** Resize the shorter side to 256 first, then random-crop `224 × 224` and flip, matching evaluation scale.
+2. **Regression test added.** A split-colour large image must keep both halves visible after augmentation.
+3. **Training settings adjusted.** Early stopping patience `5 → 8`; ResNet-18 gets its own learning rate `0.0003`; scratch CNN keeps `0.001`.
+4. **V1 preserved as evidence.** V1 scores and notebook are kept as debugging evidence, not as final baseline results.
+
+### Setup after V1 fix (V2)
+
+Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs are RGB images with ImageNet normalization; both training and evaluation resize the shorter side to 256 and produce 224 × 224 crops. Training uses a random crop and horizontal flip; validation and holdout use center crop. Scratch CNN uses AdamW with learning rate `0.001`; ResNet-18 fine-tunes at `0.0003`. Maximum epochs is 20 and early stopping patience is 8. Model selection picks the best epoch by validation macro-F1 at threshold 0.5. Per-class thresholds are tuned on validation only and applied unchanged to holdout. Class weighting via `pos_weight` is off. The frozen own test set is not loaded by this pipeline.
+
+V2 run status: not run yet; no V2 results or notebook exist yet.
+
+**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version/status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs/`) stay outside GitHub; checkpoints are not committed. Only code, configs, notebooks and reports are committed.
 
 **Code.**
 
@@ -188,6 +237,7 @@ src/training/metrics.py
 src/training/train_baseline.py
 src/training/run_baselines.py
 tests/test_training_pipeline.py
+results/phase4_baselines/v1_report.md
 ```
 
 **Outputs (not committed; under `outputs/baselines/`).** Each run writes `metrics.json`, `history.csv`, `best_model.pt`, `validation_predictions.csv` and `holdout_predictions.csv`. The aggregate run writes `summary.csv` and `summary.json` with mean/std across seeds per model. No timestamps or private paths are written.
@@ -197,15 +247,7 @@ tests/test_training_pipeline.py
 - [x] **16. Public manifest loader and image transforms — done.** `DeepFashion2Dataset` splits only into train/validation/holdout, resolves `image_rel_path` under the configured DeepFashion2 root, and returns image tensors, five-label targets and ids.
 - [x] **17. Baseline models — done.** Scratch CNN and ResNet-18 with a five-logit multi-label head; parameter counts are stored in each `metrics.json`.
 - [x] **18. Training and evaluation pipeline — done.** Deterministic seeds, checkpointing, early stopping, validation-only threshold tuning, validation/holdout metrics and per-run/aggregate summaries.
-- [ ] **19. Kaggle baseline runs — pending.** Run scratch CNN and ResNet-18 for seeds 42, 123 and 2026 on the public pilot.
-- [ ] **20. Results review — pending.** Compare macro-F1, per-class F1 (especially `outerwear`), subset accuracy and hamming loss; decide on class weighting and next experiments.
-
-**Run on Kaggle (GPU, Internet on, DeepFashion2 attached):**
-
-```bash
-%cd /kaggle/working/Clothing-Image-Classification
-!python -m src.training.train_baseline --model scratch_cnn --seed 42
-!python -m src.training.run_baselines
-```
-
-`run_baselines` runs both models for all three seeds from `configs/training.yaml` and writes `outputs/baselines/summary.csv` / `summary.json`. Override with `--models scratch_cnn` or `--seeds 42 123` for a shorter run. ResNet-18 downloads ImageNet weights on first use, so Internet must stay on.
+- [x] **19. V1 Kaggle baseline run — done.** Both models × 3 seeds completed; results in `results/phase4_baselines/v1_report.md` and `notebooks/03_baseline_training_v1.ipynb`; failed sanity check due to augmentation bug.
+- [x] **20. V1 diagnosis and fixes — done.** Resize-before-crop augmentation fix, regression test, patience 8 and ResNet-18 lr `0.0003`; tests 20 passed.
+- [ ] **21. V2 Kaggle baseline run — pending.** V2 has not been run yet.
+- [ ] **22. V2 results review — pending.** V2 results are not available yet.

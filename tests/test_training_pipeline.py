@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import json
+import random
 from pathlib import Path
 
 import numpy as np
@@ -98,6 +99,24 @@ def test_prepare_image_and_dataset_outputs_expected_shapes(tmp_path):
     assert tuple(eval_tensor.shape) == (3, 32, 32)
     with pytest.raises(ValueError):
         prepare_image(pil_image, image_size=36, resize_size=32, augment=False)
+
+
+def test_training_crop_resizes_large_image_before_cropping():
+    # Left half red, right half blue. A direct 224px crop from the raw 800px
+    # image can miss one half entirely; resizing first keeps both halves visible.
+    image = Image.new("RGB", (800, 600), (0, 0, 255))
+    image.paste((255, 0, 0), (0, 0, 400, 600))
+    for seed in (9, 10):
+        tensor = prepare_image(
+            image,
+            image_size=224,
+            resize_size=256,
+            augment=True,
+            rng=random.Random(seed),
+        )
+        red_pixels = tensor[0] > tensor[2]
+        red_fraction = float(red_pixels.float().mean())
+        assert 0.1 < red_fraction < 0.9
 
 
 def test_load_manifest_rejects_bad_labels_and_duplicates(tmp_path):

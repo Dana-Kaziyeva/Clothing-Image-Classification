@@ -255,9 +255,10 @@ def run_training(
     optimizer_name = str(train_cfg.get("optimizer", "adamw")).lower()
     if optimizer_name != "adamw":
         raise ValueError(f"Unsupported optimizer: {optimizer_name}")
+    learning_rate = float(train_cfg.get(f"{model_name}_lr", train_cfg["lr"]))
     optimizer = torch.optim.AdamW(
         model.parameters(),
-        lr=float(train_cfg["lr"]),
+        lr=learning_rate,
         weight_decay=float(train_cfg.get("weight_decay", 0.0)),
     )
     scheduler = None

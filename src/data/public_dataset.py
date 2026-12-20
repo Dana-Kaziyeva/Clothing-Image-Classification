@@ -75,13 +75,13 @@ def _center_crop(image: Image.Image, size: int) -> Image.Image:
     return image.crop((left, top, left + size, top + size))
 
 
-def _random_crop_and_flip(image: Image.Image, size: int, rng: random.Random) -> Image.Image:
+def _random_crop_and_flip(
+    image: Image.Image, size: int, resize_size: int, rng: random.Random
+) -> Image.Image:
+    image = _pil_resize_shorter(image, resize_size)
     width, height = image.size
-    if width < size or height < size:
-        image = _pil_resize_shorter(image, size)
-        width, height = image.size
-    max_left = width - size
-    max_top = height - size
+    max_left = max(0, width - size)
+    max_top = max(0, height - size)
     left = rng.randint(0, max_left) if max_left > 0 else 0
     top = rng.randint(0, max_top) if max_top > 0 else 0
     cropped = image.crop((left, top, left + size, top + size))
@@ -105,7 +105,7 @@ def prepare_image(
     if augment:
         if rng is None:
             raise ValueError("augment=True requires a random generator")
-        image = _random_crop_and_flip(image, image_size, rng)
+        image = _random_crop_and_flip(image, image_size, resize_size, rng)
     else:
         image = _center_crop(_pil_resize_shorter(image, resize_size), image_size)
 
