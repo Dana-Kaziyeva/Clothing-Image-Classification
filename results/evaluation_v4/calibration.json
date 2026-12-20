@@ -1,0 +1,241 @@
+{
+  "primary_model": "resnet18",
+  "primary_seed": 123,
+  "n_bins": 10,
+  "runs": [
+    {
+      "model": "scratch_cnn",
+      "seed": 42,
+      "logit_source": {
+        "method": "checkpoint_images",
+        "preprocess": "letterbox",
+        "image_size": 320,
+        "resize_size": 320
+      },
+      "temperature": 1.253364,
+      "validation_before": {
+        "nll": 0.534002,
+        "brier": 0.177354,
+        "ece": 0.05136,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "validation_after": {
+        "nll": 0.528172,
+        "brier": 0.176529,
+        "ece": 0.033947,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "holdout_before": {
+        "nll": 0.555225,
+        "brier": 0.186349,
+        "ece": 0.056123,
+        "n_bins": 10,
+        "num_values": 3745
+      },
+      "holdout_after": {
+        "nll": 0.54541,
+        "brier": 0.184185,
+        "ece": 0.028985,
+        "n_bins": 10,
+        "num_values": 3745
+      }
+    },
+    {
+      "model": "scratch_cnn",
+      "seed": 123,
+      "logit_source": {
+        "method": "checkpoint_images",
+        "preprocess": "letterbox",
+        "image_size": 320,
+        "resize_size": 320
+      },
+      "temperature": 1.046108,
+      "validation_before": {
+        "nll": 0.502215,
+        "brier": 0.165185,
+        "ece": 0.021812,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "validation_after": {
+        "nll": 0.501961,
+        "brier": 0.165154,
+        "ece": 0.019271,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "holdout_before": {
+        "nll": 0.508217,
+        "brier": 0.168017,
+        "ece": 0.017999,
+        "n_bins": 10,
+        "num_values": 3745
+      },
+      "holdout_after": {
+        "nll": 0.507885,
+        "brier": 0.167933,
+        "ece": 0.022075,
+        "n_bins": 10,
+        "num_values": 3745
+      }
+    },
+    {
+      "model": "scratch_cnn",
+      "seed": 2026,
+      "logit_source": {
+        "method": "checkpoint_images",
+        "preprocess": "letterbox",
+        "image_size": 320,
+        "resize_size": 320
+      },
+      "temperature": 1.63876,
+      "validation_before": {
+        "nll": 0.613965,
+        "brier": 0.201189,
+        "ece": 0.086394,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "validation_after": {
+        "nll": 0.584616,
+        "brier": 0.196918,
+        "ece": 0.097772,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "holdout_before": {
+        "nll": 0.624361,
+        "brier": 0.20298,
+        "ece": 0.090791,
+        "n_bins": 10,
+        "num_values": 3745
+      },
+      "holdout_after": {
+        "nll": 0.588594,
+        "brier": 0.198132,
+        "ece": 0.089912,
+        "n_bins": 10,
+        "num_values": 3745
+      }
+    },
+    {
+      "model": "resnet18",
+      "seed": 42,
+      "logit_source": {
+        "method": "checkpoint_images",
+        "preprocess": "letterbox",
+        "image_size": 320,
+        "resize_size": 320
+      },
+      "temperature": 2.263298,
+      "validation_before": {
+        "nll": 0.492996,
+        "brier": 0.12394,
+        "ece": 0.094711,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "validation_after": {
+        "nll": 0.368523,
+        "brier": 0.113677,
+        "ece": 0.035871,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "holdout_before": {
+        "nll": 0.426763,
+        "brier": 0.109311,
+        "ece": 0.07588,
+        "n_bins": 10,
+        "num_values": 3745
+      },
+      "holdout_after": {
+        "nll": 0.339163,
+        "brier": 0.102844,
+        "ece": 0.034154,
+        "n_bins": 10,
+        "num_values": 3745
+      }
+    },
+    {
+      "model": "resnet18",
+      "seed": 123,
+      "logit_source": {
+        "method": "checkpoint_images",
+        "preprocess": "letterbox",
+        "image_size": 320,
+        "resize_size": 320
+      },
+      "temperature": 2.372255,
+      "validation_before": {
+        "nll": 0.471868,
+        "brier": 0.111874,
+        "ece": 0.083085,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "validation_after": {
+        "nll": 0.334099,
+        "brier": 0.101771,
+        "ece": 0.02201,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "holdout_before": {
+        "nll": 0.472537,
+        "brier": 0.112788,
+        "ece": 0.088578,
+        "n_bins": 10,
+        "num_values": 3745
+      },
+      "holdout_after": {
+        "nll": 0.330749,
+        "brier": 0.100793,
+        "ece": 0.019577,
+        "n_bins": 10,
+        "num_values": 3745
+      }
+    },
+    {
+      "model": "resnet18",
+      "seed": 2026,
+      "logit_source": {
+        "method": "checkpoint_images",
+        "preprocess": "letterbox",
+        "image_size": 320,
+        "resize_size": 320
+      },
+      "temperature": 2.268839,
+      "validation_before": {
+        "nll": 0.479932,
+        "brier": 0.116894,
+        "ece": 0.08925,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "validation_after": {
+        "nll": 0.354014,
+        "brier": 0.107481,
+        "ece": 0.036397,
+        "n_bins": 10,
+        "num_values": 3740
+      },
+      "holdout_before": {
+        "nll": 0.45077,
+        "brier": 0.111877,
+        "ece": 0.079792,
+        "n_bins": 10,
+        "num_values": 3745
+      },
+      "holdout_after": {
+        "nll": 0.340683,
+        "brier": 0.103107,
+        "ece": 0.028544,
+        "n_bins": 10,
+        "num_values": 3745
+      }
+    }
+  ]
+}

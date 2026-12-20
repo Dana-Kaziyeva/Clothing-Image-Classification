@@ -1,0 +1,2360 @@
+{
+  "primary_model": "resnet18",
+  "primary_seed": 123,
+  "min_validation_coverage": 0.8,
+  "min_coverage_rule": "highest validation confidence threshold with validation coverage >= min_validation_coverage",
+  "confidence_thresholds": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "runs": [
+    {
+      "model": "scratch_cnn",
+      "seed": 42,
+      "confidence_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tuned_thresholds": {
+        "dress": 0.2,
+        "trousers": 0.15,
+        "skirt": 0.1,
+        "outerwear": 0.5,
+        "upper_clothing": 0.35
+      },
+      "curves": {
+        "validation_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3740,
+            "total_decisions": 3740,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.7447,
+            "accepted_errors": 955
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3352,
+            "total_decisions": 3740,
+            "coverage": 0.8963,
+            "accepted_accuracy": 0.7673,
+            "accepted_errors": 780
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 2949,
+            "total_decisions": 3740,
+            "coverage": 0.7885,
+            "accepted_accuracy": 0.785,
+            "accepted_errors": 634
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 2579,
+            "total_decisions": 3740,
+            "coverage": 0.6896,
+            "accepted_accuracy": 0.8046,
+            "accepted_errors": 504
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 2380,
+            "total_decisions": 3740,
+            "coverage": 0.6364,
+            "accepted_accuracy": 0.8139,
+            "accepted_errors": 443
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 2070,
+            "total_decisions": 3740,
+            "coverage": 0.5535,
+            "accepted_accuracy": 0.8343,
+            "accepted_errors": 343
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1793,
+            "total_decisions": 3740,
+            "coverage": 0.4794,
+            "accepted_accuracy": 0.8555,
+            "accepted_errors": 259
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1180,
+            "total_decisions": 3740,
+            "coverage": 0.3155,
+            "accepted_accuracy": 0.8924,
+            "accepted_errors": 127
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 771,
+            "total_decisions": 3740,
+            "coverage": 0.2061,
+            "accepted_accuracy": 0.9261,
+            "accepted_errors": 57
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 705,
+            "total_decisions": 3740,
+            "coverage": 0.1885,
+            "accepted_accuracy": 0.9262,
+            "accepted_errors": 52
+          }
+        ],
+        "validation_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 1644,
+            "total_decisions": 3740,
+            "coverage": 0.4396,
+            "accepted_accuracy": 0.7512,
+            "accepted_errors": 409
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 1423,
+            "total_decisions": 3740,
+            "coverage": 0.3805,
+            "accepted_accuracy": 0.7871,
+            "accepted_errors": 303
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 1135,
+            "total_decisions": 3740,
+            "coverage": 0.3035,
+            "accepted_accuracy": 0.8282,
+            "accepted_errors": 195
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 911,
+            "total_decisions": 3740,
+            "coverage": 0.2436,
+            "accepted_accuracy": 0.8913,
+            "accepted_errors": 99
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 891,
+            "total_decisions": 3740,
+            "coverage": 0.2382,
+            "accepted_accuracy": 0.9024,
+            "accepted_errors": 87
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 875,
+            "total_decisions": 3740,
+            "coverage": 0.234,
+            "accepted_accuracy": 0.9109,
+            "accepted_errors": 78
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 871,
+            "total_decisions": 3740,
+            "coverage": 0.2329,
+            "accepted_accuracy": 0.9139,
+            "accepted_errors": 75
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 871,
+            "total_decisions": 3740,
+            "coverage": 0.2329,
+            "accepted_accuracy": 0.9139,
+            "accepted_errors": 75
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 771,
+            "total_decisions": 3740,
+            "coverage": 0.2061,
+            "accepted_accuracy": 0.9261,
+            "accepted_errors": 57
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 705,
+            "total_decisions": 3740,
+            "coverage": 0.1885,
+            "accepted_accuracy": 0.9262,
+            "accepted_errors": 52
+          }
+        ],
+        "holdout_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3745,
+            "total_decisions": 3745,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.7263,
+            "accepted_errors": 1025
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3387,
+            "total_decisions": 3745,
+            "coverage": 0.9044,
+            "accepted_accuracy": 0.7411,
+            "accepted_errors": 877
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 2946,
+            "total_decisions": 3745,
+            "coverage": 0.7866,
+            "accepted_accuracy": 0.7678,
+            "accepted_errors": 684
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 2568,
+            "total_decisions": 3745,
+            "coverage": 0.6857,
+            "accepted_accuracy": 0.7866,
+            "accepted_errors": 548
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 2370,
+            "total_decisions": 3745,
+            "coverage": 0.6328,
+            "accepted_accuracy": 0.7979,
+            "accepted_errors": 479
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 2055,
+            "total_decisions": 3745,
+            "coverage": 0.5487,
+            "accepted_accuracy": 0.819,
+            "accepted_errors": 372
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1786,
+            "total_decisions": 3745,
+            "coverage": 0.4769,
+            "accepted_accuracy": 0.8337,
+            "accepted_errors": 297
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1168,
+            "total_decisions": 3745,
+            "coverage": 0.3119,
+            "accepted_accuracy": 0.8733,
+            "accepted_errors": 148
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 769,
+            "total_decisions": 3745,
+            "coverage": 0.2053,
+            "accepted_accuracy": 0.9285,
+            "accepted_errors": 55
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 695,
+            "total_decisions": 3745,
+            "coverage": 0.1856,
+            "accepted_accuracy": 0.9324,
+            "accepted_errors": 47
+          }
+        ],
+        "holdout_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 1622,
+            "total_decisions": 3745,
+            "coverage": 0.4331,
+            "accepted_accuracy": 0.738,
+            "accepted_errors": 425
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 1418,
+            "total_decisions": 3745,
+            "coverage": 0.3786,
+            "accepted_accuracy": 0.7623,
+            "accepted_errors": 337
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 1132,
+            "total_decisions": 3745,
+            "coverage": 0.3023,
+            "accepted_accuracy": 0.8224,
+            "accepted_errors": 201
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 896,
+            "total_decisions": 3745,
+            "coverage": 0.2393,
+            "accepted_accuracy": 0.8828,
+            "accepted_errors": 105
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 872,
+            "total_decisions": 3745,
+            "coverage": 0.2328,
+            "accepted_accuracy": 0.9002,
+            "accepted_errors": 87
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 863,
+            "total_decisions": 3745,
+            "coverage": 0.2304,
+            "accepted_accuracy": 0.9061,
+            "accepted_errors": 81
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 860,
+            "total_decisions": 3745,
+            "coverage": 0.2296,
+            "accepted_accuracy": 0.907,
+            "accepted_errors": 80
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 858,
+            "total_decisions": 3745,
+            "coverage": 0.2291,
+            "accepted_accuracy": 0.9091,
+            "accepted_errors": 78
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 769,
+            "total_decisions": 3745,
+            "coverage": 0.2053,
+            "accepted_accuracy": 0.9285,
+            "accepted_errors": 55
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 695,
+            "total_decisions": 3745,
+            "coverage": 0.1856,
+            "accepted_accuracy": 0.9324,
+            "accepted_errors": 47
+          }
+        ]
+      },
+      "operating_points": {
+        "default_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.55,
+          "validation": {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3352,
+            "total_decisions": 3740,
+            "coverage": 0.8963,
+            "accepted_accuracy": 0.7673,
+            "accepted_errors": 780
+          },
+          "holdout": {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3387,
+            "total_decisions": 3745,
+            "coverage": 0.9044,
+            "accepted_accuracy": 0.7411,
+            "accepted_errors": 877
+          },
+          "reason": null
+        },
+        "tuned_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": null,
+          "validation": null,
+          "holdout": null,
+          "reason": "No confidence threshold meets the requested minimum coverage"
+        }
+      }
+    },
+    {
+      "model": "scratch_cnn",
+      "seed": 123,
+      "confidence_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tuned_thresholds": {
+        "dress": 0.25,
+        "trousers": 0.25,
+        "skirt": 0.1,
+        "outerwear": 0.1,
+        "upper_clothing": 0.05
+      },
+      "curves": {
+        "validation_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3740,
+            "total_decisions": 3740,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.7658,
+            "accepted_errors": 876
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3544,
+            "total_decisions": 3740,
+            "coverage": 0.9476,
+            "accepted_accuracy": 0.7768,
+            "accepted_errors": 791
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3254,
+            "total_decisions": 3740,
+            "coverage": 0.8701,
+            "accepted_accuracy": 0.795,
+            "accepted_errors": 667
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 2884,
+            "total_decisions": 3740,
+            "coverage": 0.7711,
+            "accepted_accuracy": 0.8145,
+            "accepted_errors": 535
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 2517,
+            "total_decisions": 3740,
+            "coverage": 0.673,
+            "accepted_accuracy": 0.8367,
+            "accepted_errors": 411
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 2150,
+            "total_decisions": 3740,
+            "coverage": 0.5749,
+            "accepted_accuracy": 0.8558,
+            "accepted_errors": 310
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1710,
+            "total_decisions": 3740,
+            "coverage": 0.4572,
+            "accepted_accuracy": 0.8713,
+            "accepted_errors": 220
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1219,
+            "total_decisions": 3740,
+            "coverage": 0.3259,
+            "accepted_accuracy": 0.8942,
+            "accepted_errors": 129
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 744,
+            "total_decisions": 3740,
+            "coverage": 0.1989,
+            "accepted_accuracy": 0.9247,
+            "accepted_errors": 56
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 222,
+            "total_decisions": 3740,
+            "coverage": 0.0594,
+            "accepted_accuracy": 0.964,
+            "accepted_errors": 8
+          }
+        ],
+        "validation_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 2099,
+            "total_decisions": 3740,
+            "coverage": 0.5612,
+            "accepted_accuracy": 0.7808,
+            "accepted_errors": 460
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 1984,
+            "total_decisions": 3740,
+            "coverage": 0.5305,
+            "accepted_accuracy": 0.7959,
+            "accepted_errors": 405
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 1803,
+            "total_decisions": 3740,
+            "coverage": 0.4821,
+            "accepted_accuracy": 0.8214,
+            "accepted_errors": 322
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 1591,
+            "total_decisions": 3740,
+            "coverage": 0.4254,
+            "accepted_accuracy": 0.8441,
+            "accepted_errors": 248
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 1439,
+            "total_decisions": 3740,
+            "coverage": 0.3848,
+            "accepted_accuracy": 0.8707,
+            "accepted_errors": 186
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 1356,
+            "total_decisions": 3740,
+            "coverage": 0.3626,
+            "accepted_accuracy": 0.882,
+            "accepted_errors": 160
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1082,
+            "total_decisions": 3740,
+            "coverage": 0.2893,
+            "accepted_accuracy": 0.9057,
+            "accepted_errors": 102
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 886,
+            "total_decisions": 3740,
+            "coverage": 0.2369,
+            "accepted_accuracy": 0.9187,
+            "accepted_errors": 72
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 743,
+            "total_decisions": 3740,
+            "coverage": 0.1987,
+            "accepted_accuracy": 0.926,
+            "accepted_errors": 55
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 222,
+            "total_decisions": 3740,
+            "coverage": 0.0594,
+            "accepted_accuracy": 0.964,
+            "accepted_errors": 8
+          }
+        ],
+        "holdout_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3745,
+            "total_decisions": 3745,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.7554,
+            "accepted_errors": 916
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3499,
+            "total_decisions": 3745,
+            "coverage": 0.9343,
+            "accepted_accuracy": 0.7725,
+            "accepted_errors": 796
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3218,
+            "total_decisions": 3745,
+            "coverage": 0.8593,
+            "accepted_accuracy": 0.7927,
+            "accepted_errors": 667
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 2844,
+            "total_decisions": 3745,
+            "coverage": 0.7594,
+            "accepted_accuracy": 0.8112,
+            "accepted_errors": 537
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 2476,
+            "total_decisions": 3745,
+            "coverage": 0.6611,
+            "accepted_accuracy": 0.8344,
+            "accepted_errors": 410
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 2111,
+            "total_decisions": 3745,
+            "coverage": 0.5637,
+            "accepted_accuracy": 0.8503,
+            "accepted_errors": 316
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1710,
+            "total_decisions": 3745,
+            "coverage": 0.4566,
+            "accepted_accuracy": 0.8684,
+            "accepted_errors": 225
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1203,
+            "total_decisions": 3745,
+            "coverage": 0.3212,
+            "accepted_accuracy": 0.9011,
+            "accepted_errors": 119
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 708,
+            "total_decisions": 3745,
+            "coverage": 0.1891,
+            "accepted_accuracy": 0.928,
+            "accepted_errors": 51
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 201,
+            "total_decisions": 3745,
+            "coverage": 0.0537,
+            "accepted_accuracy": 0.9602,
+            "accepted_errors": 8
+          }
+        ],
+        "holdout_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 2029,
+            "total_decisions": 3745,
+            "coverage": 0.5418,
+            "accepted_accuracy": 0.7753,
+            "accepted_errors": 456
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 1901,
+            "total_decisions": 3745,
+            "coverage": 0.5076,
+            "accepted_accuracy": 0.7938,
+            "accepted_errors": 392
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 1729,
+            "total_decisions": 3745,
+            "coverage": 0.4617,
+            "accepted_accuracy": 0.8224,
+            "accepted_errors": 307
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 1530,
+            "total_decisions": 3745,
+            "coverage": 0.4085,
+            "accepted_accuracy": 0.8431,
+            "accepted_errors": 240
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 1380,
+            "total_decisions": 3745,
+            "coverage": 0.3685,
+            "accepted_accuracy": 0.8674,
+            "accepted_errors": 183
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 1292,
+            "total_decisions": 3745,
+            "coverage": 0.345,
+            "accepted_accuracy": 0.88,
+            "accepted_errors": 155
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1035,
+            "total_decisions": 3745,
+            "coverage": 0.2764,
+            "accepted_accuracy": 0.9034,
+            "accepted_errors": 100
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 836,
+            "total_decisions": 3745,
+            "coverage": 0.2232,
+            "accepted_accuracy": 0.9175,
+            "accepted_errors": 69
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 707,
+            "total_decisions": 3745,
+            "coverage": 0.1888,
+            "accepted_accuracy": 0.9279,
+            "accepted_errors": 51
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 201,
+            "total_decisions": 3745,
+            "coverage": 0.0537,
+            "accepted_accuracy": 0.9602,
+            "accepted_errors": 8
+          }
+        ]
+      },
+      "operating_points": {
+        "default_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.6,
+          "validation": {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3254,
+            "total_decisions": 3740,
+            "coverage": 0.8701,
+            "accepted_accuracy": 0.795,
+            "accepted_errors": 667
+          },
+          "holdout": {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3218,
+            "total_decisions": 3745,
+            "coverage": 0.8593,
+            "accepted_accuracy": 0.7927,
+            "accepted_errors": 667
+          },
+          "reason": null
+        },
+        "tuned_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": null,
+          "validation": null,
+          "holdout": null,
+          "reason": "No confidence threshold meets the requested minimum coverage"
+        }
+      }
+    },
+    {
+      "model": "scratch_cnn",
+      "seed": 2026,
+      "confidence_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tuned_thresholds": {
+        "dress": 0.15,
+        "trousers": 0.65,
+        "skirt": 0.1,
+        "outerwear": 0.1,
+        "upper_clothing": 0.4
+      },
+      "curves": {
+        "validation_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3740,
+            "total_decisions": 3740,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.7142,
+            "accepted_errors": 1069
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3417,
+            "total_decisions": 3740,
+            "coverage": 0.9136,
+            "accepted_accuracy": 0.7275,
+            "accepted_errors": 931
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3115,
+            "total_decisions": 3740,
+            "coverage": 0.8329,
+            "accepted_accuracy": 0.7429,
+            "accepted_errors": 801
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 2847,
+            "total_decisions": 3740,
+            "coverage": 0.7612,
+            "accepted_accuracy": 0.7545,
+            "accepted_errors": 699
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 2580,
+            "total_decisions": 3740,
+            "coverage": 0.6898,
+            "accepted_accuracy": 0.7717,
+            "accepted_errors": 589
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 2334,
+            "total_decisions": 3740,
+            "coverage": 0.6241,
+            "accepted_accuracy": 0.7883,
+            "accepted_errors": 494
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 2037,
+            "total_decisions": 3740,
+            "coverage": 0.5447,
+            "accepted_accuracy": 0.7987,
+            "accepted_errors": 410
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1487,
+            "total_decisions": 3740,
+            "coverage": 0.3976,
+            "accepted_accuracy": 0.8124,
+            "accepted_errors": 279
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 774,
+            "total_decisions": 3740,
+            "coverage": 0.207,
+            "accepted_accuracy": 0.8062,
+            "accepted_errors": 150
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 205,
+            "total_decisions": 3740,
+            "coverage": 0.0548,
+            "accepted_accuracy": 0.722,
+            "accepted_errors": 57
+          }
+        ],
+        "validation_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 2026,
+            "total_decisions": 3740,
+            "coverage": 0.5417,
+            "accepted_accuracy": 0.6989,
+            "accepted_errors": 610
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 1825,
+            "total_decisions": 3740,
+            "coverage": 0.488,
+            "accepted_accuracy": 0.7052,
+            "accepted_errors": 538
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 1593,
+            "total_decisions": 3740,
+            "coverage": 0.4259,
+            "accepted_accuracy": 0.71,
+            "accepted_errors": 462
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 1404,
+            "total_decisions": 3740,
+            "coverage": 0.3754,
+            "accepted_accuracy": 0.7094,
+            "accepted_errors": 408
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 1207,
+            "total_decisions": 3740,
+            "coverage": 0.3227,
+            "accepted_accuracy": 0.7332,
+            "accepted_errors": 322
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 1102,
+            "total_decisions": 3740,
+            "coverage": 0.2947,
+            "accepted_accuracy": 0.7559,
+            "accepted_errors": 269
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1024,
+            "total_decisions": 3740,
+            "coverage": 0.2738,
+            "accepted_accuracy": 0.7764,
+            "accepted_errors": 229
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 951,
+            "total_decisions": 3740,
+            "coverage": 0.2543,
+            "accepted_accuracy": 0.7939,
+            "accepted_errors": 196
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 774,
+            "total_decisions": 3740,
+            "coverage": 0.207,
+            "accepted_accuracy": 0.8062,
+            "accepted_errors": 150
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 205,
+            "total_decisions": 3740,
+            "coverage": 0.0548,
+            "accepted_accuracy": 0.722,
+            "accepted_errors": 57
+          }
+        ],
+        "holdout_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3745,
+            "total_decisions": 3745,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.7156,
+            "accepted_errors": 1065
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3445,
+            "total_decisions": 3745,
+            "coverage": 0.9199,
+            "accepted_accuracy": 0.7327,
+            "accepted_errors": 921
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3156,
+            "total_decisions": 3745,
+            "coverage": 0.8427,
+            "accepted_accuracy": 0.7443,
+            "accepted_errors": 807
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 2906,
+            "total_decisions": 3745,
+            "coverage": 0.776,
+            "accepted_accuracy": 0.7543,
+            "accepted_errors": 714
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 2624,
+            "total_decisions": 3745,
+            "coverage": 0.7007,
+            "accepted_accuracy": 0.7637,
+            "accepted_errors": 620
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 2368,
+            "total_decisions": 3745,
+            "coverage": 0.6323,
+            "accepted_accuracy": 0.7779,
+            "accepted_errors": 526
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 2070,
+            "total_decisions": 3745,
+            "coverage": 0.5527,
+            "accepted_accuracy": 0.7855,
+            "accepted_errors": 444
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1556,
+            "total_decisions": 3745,
+            "coverage": 0.4155,
+            "accepted_accuracy": 0.8053,
+            "accepted_errors": 303
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 836,
+            "total_decisions": 3745,
+            "coverage": 0.2232,
+            "accepted_accuracy": 0.7871,
+            "accepted_errors": 178
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 255,
+            "total_decisions": 3745,
+            "coverage": 0.0681,
+            "accepted_accuracy": 0.7176,
+            "accepted_errors": 72
+          }
+        ],
+        "holdout_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 2118,
+            "total_decisions": 3745,
+            "coverage": 0.5656,
+            "accepted_accuracy": 0.6936,
+            "accepted_errors": 649
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 1941,
+            "total_decisions": 3745,
+            "coverage": 0.5183,
+            "accepted_accuracy": 0.7012,
+            "accepted_errors": 580
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 1713,
+            "total_decisions": 3745,
+            "coverage": 0.4574,
+            "accepted_accuracy": 0.7075,
+            "accepted_errors": 501
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 1532,
+            "total_decisions": 3745,
+            "coverage": 0.4091,
+            "accepted_accuracy": 0.7121,
+            "accepted_errors": 441
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 1340,
+            "total_decisions": 3745,
+            "coverage": 0.3578,
+            "accepted_accuracy": 0.7209,
+            "accepted_errors": 374
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 1206,
+            "total_decisions": 3745,
+            "coverage": 0.322,
+            "accepted_accuracy": 0.738,
+            "accepted_errors": 316
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 1114,
+            "total_decisions": 3745,
+            "coverage": 0.2975,
+            "accepted_accuracy": 0.7522,
+            "accepted_errors": 276
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 1044,
+            "total_decisions": 3745,
+            "coverage": 0.2788,
+            "accepted_accuracy": 0.7701,
+            "accepted_errors": 240
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 836,
+            "total_decisions": 3745,
+            "coverage": 0.2232,
+            "accepted_accuracy": 0.7871,
+            "accepted_errors": 178
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 255,
+            "total_decisions": 3745,
+            "coverage": 0.0681,
+            "accepted_accuracy": 0.7176,
+            "accepted_errors": 72
+          }
+        ]
+      },
+      "operating_points": {
+        "default_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.6,
+          "validation": {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3115,
+            "total_decisions": 3740,
+            "coverage": 0.8329,
+            "accepted_accuracy": 0.7429,
+            "accepted_errors": 801
+          },
+          "holdout": {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3156,
+            "total_decisions": 3745,
+            "coverage": 0.8427,
+            "accepted_accuracy": 0.7443,
+            "accepted_errors": 807
+          },
+          "reason": null
+        },
+        "tuned_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": null,
+          "validation": null,
+          "holdout": null,
+          "reason": "No confidence threshold meets the requested minimum coverage"
+        }
+      }
+    },
+    {
+      "model": "resnet18",
+      "seed": 42,
+      "confidence_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tuned_thresholds": {
+        "dress": 0.3,
+        "trousers": 0.5,
+        "skirt": 0.25,
+        "outerwear": 0.55,
+        "upper_clothing": 0.2
+      },
+      "curves": {
+        "validation_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3740,
+            "total_decisions": 3740,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.8452,
+            "accepted_errors": 579
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3680,
+            "total_decisions": 3740,
+            "coverage": 0.984,
+            "accepted_accuracy": 0.8492,
+            "accepted_errors": 555
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3608,
+            "total_decisions": 3740,
+            "coverage": 0.9647,
+            "accepted_accuracy": 0.855,
+            "accepted_errors": 523
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3528,
+            "total_decisions": 3740,
+            "coverage": 0.9433,
+            "accepted_accuracy": 0.8617,
+            "accepted_errors": 488
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3439,
+            "total_decisions": 3740,
+            "coverage": 0.9195,
+            "accepted_accuracy": 0.8691,
+            "accepted_errors": 450
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3339,
+            "total_decisions": 3740,
+            "coverage": 0.8928,
+            "accepted_accuracy": 0.8787,
+            "accepted_errors": 405
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3224,
+            "total_decisions": 3740,
+            "coverage": 0.862,
+            "accepted_accuracy": 0.8883,
+            "accepted_errors": 360
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3127,
+            "total_decisions": 3740,
+            "coverage": 0.8361,
+            "accepted_accuracy": 0.8925,
+            "accepted_errors": 336
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 2956,
+            "total_decisions": 3740,
+            "coverage": 0.7904,
+            "accepted_accuracy": 0.9036,
+            "accepted_errors": 285
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2685,
+            "total_decisions": 3740,
+            "coverage": 0.7179,
+            "accepted_accuracy": 0.9207,
+            "accepted_errors": 213
+          }
+        ],
+        "validation_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3579,
+            "total_decisions": 3740,
+            "coverage": 0.957,
+            "accepted_accuracy": 0.86,
+            "accepted_errors": 501
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3543,
+            "total_decisions": 3740,
+            "coverage": 0.9473,
+            "accepted_accuracy": 0.8631,
+            "accepted_errors": 485
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3491,
+            "total_decisions": 3740,
+            "coverage": 0.9334,
+            "accepted_accuracy": 0.8674,
+            "accepted_errors": 463
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3446,
+            "total_decisions": 3740,
+            "coverage": 0.9214,
+            "accepted_accuracy": 0.8714,
+            "accepted_errors": 443
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3395,
+            "total_decisions": 3740,
+            "coverage": 0.9078,
+            "accepted_accuracy": 0.8751,
+            "accepted_errors": 424
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3321,
+            "total_decisions": 3740,
+            "coverage": 0.888,
+            "accepted_accuracy": 0.8811,
+            "accepted_errors": 395
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3224,
+            "total_decisions": 3740,
+            "coverage": 0.862,
+            "accepted_accuracy": 0.8883,
+            "accepted_errors": 360
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3127,
+            "total_decisions": 3740,
+            "coverage": 0.8361,
+            "accepted_accuracy": 0.8925,
+            "accepted_errors": 336
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 2956,
+            "total_decisions": 3740,
+            "coverage": 0.7904,
+            "accepted_accuracy": 0.9036,
+            "accepted_errors": 285
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2685,
+            "total_decisions": 3740,
+            "coverage": 0.7179,
+            "accepted_accuracy": 0.9207,
+            "accepted_errors": 213
+          }
+        ],
+        "holdout_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3745,
+            "total_decisions": 3745,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.859,
+            "accepted_errors": 528
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3681,
+            "total_decisions": 3745,
+            "coverage": 0.9829,
+            "accepted_accuracy": 0.8655,
+            "accepted_errors": 495
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3619,
+            "total_decisions": 3745,
+            "coverage": 0.9664,
+            "accepted_accuracy": 0.8729,
+            "accepted_errors": 460
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3554,
+            "total_decisions": 3745,
+            "coverage": 0.949,
+            "accepted_accuracy": 0.8801,
+            "accepted_errors": 426
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3463,
+            "total_decisions": 3745,
+            "coverage": 0.9247,
+            "accepted_accuracy": 0.8897,
+            "accepted_errors": 382
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3371,
+            "total_decisions": 3745,
+            "coverage": 0.9001,
+            "accepted_accuracy": 0.8962,
+            "accepted_errors": 350
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3272,
+            "total_decisions": 3745,
+            "coverage": 0.8737,
+            "accepted_accuracy": 0.9034,
+            "accepted_errors": 316
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3150,
+            "total_decisions": 3745,
+            "coverage": 0.8411,
+            "accepted_accuracy": 0.9089,
+            "accepted_errors": 287
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 2984,
+            "total_decisions": 3745,
+            "coverage": 0.7968,
+            "accepted_accuracy": 0.9186,
+            "accepted_errors": 243
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2687,
+            "total_decisions": 3745,
+            "coverage": 0.7175,
+            "accepted_accuracy": 0.9341,
+            "accepted_errors": 177
+          }
+        ],
+        "holdout_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3594,
+            "total_decisions": 3745,
+            "coverage": 0.9597,
+            "accepted_accuracy": 0.8734,
+            "accepted_errors": 455
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3556,
+            "total_decisions": 3745,
+            "coverage": 0.9495,
+            "accepted_accuracy": 0.8774,
+            "accepted_errors": 436
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3516,
+            "total_decisions": 3745,
+            "coverage": 0.9389,
+            "accepted_accuracy": 0.8811,
+            "accepted_errors": 418
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3475,
+            "total_decisions": 3745,
+            "coverage": 0.9279,
+            "accepted_accuracy": 0.8863,
+            "accepted_errors": 395
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3426,
+            "total_decisions": 3745,
+            "coverage": 0.9148,
+            "accepted_accuracy": 0.8923,
+            "accepted_errors": 369
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3359,
+            "total_decisions": 3745,
+            "coverage": 0.8969,
+            "accepted_accuracy": 0.897,
+            "accepted_errors": 346
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3272,
+            "total_decisions": 3745,
+            "coverage": 0.8737,
+            "accepted_accuracy": 0.9034,
+            "accepted_errors": 316
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3150,
+            "total_decisions": 3745,
+            "coverage": 0.8411,
+            "accepted_accuracy": 0.9089,
+            "accepted_errors": 287
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 2984,
+            "total_decisions": 3745,
+            "coverage": 0.7968,
+            "accepted_accuracy": 0.9186,
+            "accepted_errors": 243
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2687,
+            "total_decisions": 3745,
+            "coverage": 0.7175,
+            "accepted_accuracy": 0.9341,
+            "accepted_errors": 177
+          }
+        ]
+      },
+      "operating_points": {
+        "default_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.85,
+          "validation": {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3127,
+            "total_decisions": 3740,
+            "coverage": 0.8361,
+            "accepted_accuracy": 0.8925,
+            "accepted_errors": 336
+          },
+          "holdout": {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3150,
+            "total_decisions": 3745,
+            "coverage": 0.8411,
+            "accepted_accuracy": 0.9089,
+            "accepted_errors": 287
+          },
+          "reason": null
+        },
+        "tuned_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.85,
+          "validation": {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3127,
+            "total_decisions": 3740,
+            "coverage": 0.8361,
+            "accepted_accuracy": 0.8925,
+            "accepted_errors": 336
+          },
+          "holdout": {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3150,
+            "total_decisions": 3745,
+            "coverage": 0.8411,
+            "accepted_accuracy": 0.9089,
+            "accepted_errors": 287
+          },
+          "reason": null
+        }
+      }
+    },
+    {
+      "model": "resnet18",
+      "seed": 123,
+      "confidence_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tuned_thresholds": {
+        "dress": 0.35,
+        "trousers": 0.25,
+        "skirt": 0.25,
+        "outerwear": 0.25,
+        "upper_clothing": 0.4
+      },
+      "curves": {
+        "validation_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3740,
+            "total_decisions": 3740,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.865,
+            "accepted_errors": 505
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3674,
+            "total_decisions": 3740,
+            "coverage": 0.9824,
+            "accepted_accuracy": 0.8699,
+            "accepted_errors": 478
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3636,
+            "total_decisions": 3740,
+            "coverage": 0.9722,
+            "accepted_accuracy": 0.8746,
+            "accepted_errors": 456
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3581,
+            "total_decisions": 3740,
+            "coverage": 0.9575,
+            "accepted_accuracy": 0.8788,
+            "accepted_errors": 434
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3504,
+            "total_decisions": 3740,
+            "coverage": 0.9369,
+            "accepted_accuracy": 0.8844,
+            "accepted_errors": 405
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3446,
+            "total_decisions": 3740,
+            "coverage": 0.9214,
+            "accepted_accuracy": 0.8883,
+            "accepted_errors": 385
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3361,
+            "total_decisions": 3740,
+            "coverage": 0.8987,
+            "accepted_accuracy": 0.8944,
+            "accepted_errors": 355
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3247,
+            "total_decisions": 3740,
+            "coverage": 0.8682,
+            "accepted_accuracy": 0.8999,
+            "accepted_errors": 325
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3108,
+            "total_decisions": 3740,
+            "coverage": 0.831,
+            "accepted_accuracy": 0.9115,
+            "accepted_errors": 275
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2897,
+            "total_decisions": 3740,
+            "coverage": 0.7746,
+            "accepted_accuracy": 0.923,
+            "accepted_errors": 223
+          }
+        ],
+        "validation_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3639,
+            "total_decisions": 3740,
+            "coverage": 0.973,
+            "accepted_accuracy": 0.8741,
+            "accepted_errors": 458
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3608,
+            "total_decisions": 3740,
+            "coverage": 0.9647,
+            "accepted_accuracy": 0.8767,
+            "accepted_errors": 445
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3582,
+            "total_decisions": 3740,
+            "coverage": 0.9578,
+            "accepted_accuracy": 0.8802,
+            "accepted_errors": 429
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3547,
+            "total_decisions": 3740,
+            "coverage": 0.9484,
+            "accepted_accuracy": 0.8827,
+            "accepted_errors": 416
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3488,
+            "total_decisions": 3740,
+            "coverage": 0.9326,
+            "accepted_accuracy": 0.887,
+            "accepted_errors": 394
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3446,
+            "total_decisions": 3740,
+            "coverage": 0.9214,
+            "accepted_accuracy": 0.8883,
+            "accepted_errors": 385
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3361,
+            "total_decisions": 3740,
+            "coverage": 0.8987,
+            "accepted_accuracy": 0.8944,
+            "accepted_errors": 355
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3247,
+            "total_decisions": 3740,
+            "coverage": 0.8682,
+            "accepted_accuracy": 0.8999,
+            "accepted_errors": 325
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3108,
+            "total_decisions": 3740,
+            "coverage": 0.831,
+            "accepted_accuracy": 0.9115,
+            "accepted_errors": 275
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2897,
+            "total_decisions": 3740,
+            "coverage": 0.7746,
+            "accepted_accuracy": 0.923,
+            "accepted_errors": 223
+          }
+        ],
+        "holdout_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3745,
+            "total_decisions": 3745,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.8609,
+            "accepted_errors": 521
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3699,
+            "total_decisions": 3745,
+            "coverage": 0.9877,
+            "accepted_accuracy": 0.8648,
+            "accepted_errors": 500
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3648,
+            "total_decisions": 3745,
+            "coverage": 0.9741,
+            "accepted_accuracy": 0.8706,
+            "accepted_errors": 472
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3596,
+            "total_decisions": 3745,
+            "coverage": 0.9602,
+            "accepted_accuracy": 0.8749,
+            "accepted_errors": 450
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3516,
+            "total_decisions": 3745,
+            "coverage": 0.9389,
+            "accepted_accuracy": 0.8831,
+            "accepted_errors": 411
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3451,
+            "total_decisions": 3745,
+            "coverage": 0.9215,
+            "accepted_accuracy": 0.8884,
+            "accepted_errors": 385
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3384,
+            "total_decisions": 3745,
+            "coverage": 0.9036,
+            "accepted_accuracy": 0.8936,
+            "accepted_errors": 360
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3284,
+            "total_decisions": 3745,
+            "coverage": 0.8769,
+            "accepted_accuracy": 0.9004,
+            "accepted_errors": 327
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3142,
+            "total_decisions": 3745,
+            "coverage": 0.839,
+            "accepted_accuracy": 0.9102,
+            "accepted_errors": 282
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2917,
+            "total_decisions": 3745,
+            "coverage": 0.7789,
+            "accepted_accuracy": 0.926,
+            "accepted_errors": 216
+          }
+        ],
+        "holdout_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3642,
+            "total_decisions": 3745,
+            "coverage": 0.9725,
+            "accepted_accuracy": 0.8696,
+            "accepted_errors": 475
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3618,
+            "total_decisions": 3745,
+            "coverage": 0.9661,
+            "accepted_accuracy": 0.8715,
+            "accepted_errors": 465
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3594,
+            "total_decisions": 3745,
+            "coverage": 0.9597,
+            "accepted_accuracy": 0.8745,
+            "accepted_errors": 451
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3559,
+            "total_decisions": 3745,
+            "coverage": 0.9503,
+            "accepted_accuracy": 0.8778,
+            "accepted_errors": 435
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3495,
+            "total_decisions": 3745,
+            "coverage": 0.9332,
+            "accepted_accuracy": 0.885,
+            "accepted_errors": 402
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3451,
+            "total_decisions": 3745,
+            "coverage": 0.9215,
+            "accepted_accuracy": 0.8884,
+            "accepted_errors": 385
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3384,
+            "total_decisions": 3745,
+            "coverage": 0.9036,
+            "accepted_accuracy": 0.8936,
+            "accepted_errors": 360
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3284,
+            "total_decisions": 3745,
+            "coverage": 0.8769,
+            "accepted_accuracy": 0.9004,
+            "accepted_errors": 327
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3142,
+            "total_decisions": 3745,
+            "coverage": 0.839,
+            "accepted_accuracy": 0.9102,
+            "accepted_errors": 282
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2917,
+            "total_decisions": 3745,
+            "coverage": 0.7789,
+            "accepted_accuracy": 0.926,
+            "accepted_errors": 216
+          }
+        ]
+      },
+      "operating_points": {
+        "default_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.9,
+          "validation": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3108,
+            "total_decisions": 3740,
+            "coverage": 0.831,
+            "accepted_accuracy": 0.9115,
+            "accepted_errors": 275
+          },
+          "holdout": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3142,
+            "total_decisions": 3745,
+            "coverage": 0.839,
+            "accepted_accuracy": 0.9102,
+            "accepted_errors": 282
+          },
+          "reason": null
+        },
+        "tuned_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.9,
+          "validation": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3108,
+            "total_decisions": 3740,
+            "coverage": 0.831,
+            "accepted_accuracy": 0.9115,
+            "accepted_errors": 275
+          },
+          "holdout": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3142,
+            "total_decisions": 3745,
+            "coverage": 0.839,
+            "accepted_accuracy": 0.9102,
+            "accepted_errors": 282
+          },
+          "reason": null
+        }
+      }
+    },
+    {
+      "model": "resnet18",
+      "seed": 2026,
+      "confidence_thresholds": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tuned_thresholds": {
+        "dress": 0.2,
+        "trousers": 0.5,
+        "skirt": 0.1,
+        "outerwear": 0.45,
+        "upper_clothing": 0.45
+      },
+      "curves": {
+        "validation_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3740,
+            "total_decisions": 3740,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.8553,
+            "accepted_errors": 541
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3677,
+            "total_decisions": 3740,
+            "coverage": 0.9832,
+            "accepted_accuracy": 0.8616,
+            "accepted_errors": 509
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3615,
+            "total_decisions": 3740,
+            "coverage": 0.9666,
+            "accepted_accuracy": 0.8683,
+            "accepted_errors": 476
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3556,
+            "total_decisions": 3740,
+            "coverage": 0.9508,
+            "accepted_accuracy": 0.8732,
+            "accepted_errors": 451
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3490,
+            "total_decisions": 3740,
+            "coverage": 0.9332,
+            "accepted_accuracy": 0.8768,
+            "accepted_errors": 430
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3416,
+            "total_decisions": 3740,
+            "coverage": 0.9134,
+            "accepted_accuracy": 0.8814,
+            "accepted_errors": 405
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3311,
+            "total_decisions": 3740,
+            "coverage": 0.8853,
+            "accepted_accuracy": 0.8901,
+            "accepted_errors": 364
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3191,
+            "total_decisions": 3740,
+            "coverage": 0.8532,
+            "accepted_accuracy": 0.8978,
+            "accepted_errors": 326
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3040,
+            "total_decisions": 3740,
+            "coverage": 0.8128,
+            "accepted_accuracy": 0.9095,
+            "accepted_errors": 275
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2790,
+            "total_decisions": 3740,
+            "coverage": 0.746,
+            "accepted_accuracy": 0.9197,
+            "accepted_errors": 224
+          }
+        ],
+        "validation_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3595,
+            "total_decisions": 3740,
+            "coverage": 0.9612,
+            "accepted_accuracy": 0.8662,
+            "accepted_errors": 481
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3560,
+            "total_decisions": 3740,
+            "coverage": 0.9519,
+            "accepted_accuracy": 0.8699,
+            "accepted_errors": 463
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3510,
+            "total_decisions": 3740,
+            "coverage": 0.9385,
+            "accepted_accuracy": 0.8761,
+            "accepted_errors": 435
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3463,
+            "total_decisions": 3740,
+            "coverage": 0.9259,
+            "accepted_accuracy": 0.8805,
+            "accepted_errors": 414
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3413,
+            "total_decisions": 3740,
+            "coverage": 0.9126,
+            "accepted_accuracy": 0.8834,
+            "accepted_errors": 398
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3352,
+            "total_decisions": 3740,
+            "coverage": 0.8963,
+            "accepted_accuracy": 0.8869,
+            "accepted_errors": 379
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3271,
+            "total_decisions": 3740,
+            "coverage": 0.8746,
+            "accepted_accuracy": 0.8939,
+            "accepted_errors": 347
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3167,
+            "total_decisions": 3740,
+            "coverage": 0.8468,
+            "accepted_accuracy": 0.9009,
+            "accepted_errors": 314
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3040,
+            "total_decisions": 3740,
+            "coverage": 0.8128,
+            "accepted_accuracy": 0.9095,
+            "accepted_errors": 275
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2790,
+            "total_decisions": 3740,
+            "coverage": 0.746,
+            "accepted_accuracy": 0.9197,
+            "accepted_errors": 224
+          }
+        ],
+        "holdout_at_0.5": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3745,
+            "total_decisions": 3745,
+            "coverage": 1.0,
+            "accepted_accuracy": 0.8603,
+            "accepted_errors": 523
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3684,
+            "total_decisions": 3745,
+            "coverage": 0.9837,
+            "accepted_accuracy": 0.8651,
+            "accepted_errors": 497
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3615,
+            "total_decisions": 3745,
+            "coverage": 0.9653,
+            "accepted_accuracy": 0.8719,
+            "accepted_errors": 463
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3550,
+            "total_decisions": 3745,
+            "coverage": 0.9479,
+            "accepted_accuracy": 0.8766,
+            "accepted_errors": 438
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3478,
+            "total_decisions": 3745,
+            "coverage": 0.9287,
+            "accepted_accuracy": 0.8841,
+            "accepted_errors": 403
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3407,
+            "total_decisions": 3745,
+            "coverage": 0.9097,
+            "accepted_accuracy": 0.8926,
+            "accepted_errors": 366
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3311,
+            "total_decisions": 3745,
+            "coverage": 0.8841,
+            "accepted_accuracy": 0.8973,
+            "accepted_errors": 340
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3203,
+            "total_decisions": 3745,
+            "coverage": 0.8553,
+            "accepted_accuracy": 0.9038,
+            "accepted_errors": 308
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3028,
+            "total_decisions": 3745,
+            "coverage": 0.8085,
+            "accepted_accuracy": 0.9135,
+            "accepted_errors": 262
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2778,
+            "total_decisions": 3745,
+            "coverage": 0.7418,
+            "accepted_accuracy": 0.9298,
+            "accepted_errors": 195
+          }
+        ],
+        "holdout_at_tuned": [
+          {
+            "confidence_threshold": 0.5,
+            "accepted_decisions": 3590,
+            "total_decisions": 3745,
+            "coverage": 0.9586,
+            "accepted_accuracy": 0.8727,
+            "accepted_errors": 457
+          },
+          {
+            "confidence_threshold": 0.55,
+            "accepted_decisions": 3563,
+            "total_decisions": 3745,
+            "coverage": 0.9514,
+            "accepted_accuracy": 0.8748,
+            "accepted_errors": 446
+          },
+          {
+            "confidence_threshold": 0.6,
+            "accepted_decisions": 3509,
+            "total_decisions": 3745,
+            "coverage": 0.937,
+            "accepted_accuracy": 0.8803,
+            "accepted_errors": 420
+          },
+          {
+            "confidence_threshold": 0.65,
+            "accepted_decisions": 3455,
+            "total_decisions": 3745,
+            "coverage": 0.9226,
+            "accepted_accuracy": 0.8842,
+            "accepted_errors": 400
+          },
+          {
+            "confidence_threshold": 0.7,
+            "accepted_decisions": 3403,
+            "total_decisions": 3745,
+            "coverage": 0.9087,
+            "accepted_accuracy": 0.8898,
+            "accepted_errors": 375
+          },
+          {
+            "confidence_threshold": 0.75,
+            "accepted_decisions": 3350,
+            "total_decisions": 3745,
+            "coverage": 0.8945,
+            "accepted_accuracy": 0.8967,
+            "accepted_errors": 346
+          },
+          {
+            "confidence_threshold": 0.8,
+            "accepted_decisions": 3274,
+            "total_decisions": 3745,
+            "coverage": 0.8742,
+            "accepted_accuracy": 0.901,
+            "accepted_errors": 324
+          },
+          {
+            "confidence_threshold": 0.85,
+            "accepted_decisions": 3179,
+            "total_decisions": 3745,
+            "coverage": 0.8489,
+            "accepted_accuracy": 0.9056,
+            "accepted_errors": 300
+          },
+          {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3028,
+            "total_decisions": 3745,
+            "coverage": 0.8085,
+            "accepted_accuracy": 0.9135,
+            "accepted_errors": 262
+          },
+          {
+            "confidence_threshold": 0.95,
+            "accepted_decisions": 2778,
+            "total_decisions": 3745,
+            "coverage": 0.7418,
+            "accepted_accuracy": 0.9298,
+            "accepted_errors": 195
+          }
+        ]
+      },
+      "operating_points": {
+        "default_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.9,
+          "validation": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3040,
+            "total_decisions": 3740,
+            "coverage": 0.8128,
+            "accepted_accuracy": 0.9095,
+            "accepted_errors": 275
+          },
+          "holdout": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3028,
+            "total_decisions": 3745,
+            "coverage": 0.8085,
+            "accepted_accuracy": 0.9135,
+            "accepted_errors": 262
+          },
+          "reason": null
+        },
+        "tuned_thresholds": {
+          "min_validation_coverage": 0.8,
+          "selected_confidence_threshold": 0.9,
+          "validation": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3040,
+            "total_decisions": 3740,
+            "coverage": 0.8128,
+            "accepted_accuracy": 0.9095,
+            "accepted_errors": 275
+          },
+          "holdout": {
+            "confidence_threshold": 0.9,
+            "accepted_decisions": 3028,
+            "total_decisions": 3745,
+            "coverage": 0.8085,
+            "accepted_accuracy": 0.9135,
+            "accepted_errors": 262
+          },
+          "reason": null
+        }
+      }
+    }
+  ]
+}

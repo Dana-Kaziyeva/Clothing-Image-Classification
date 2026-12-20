@@ -1,0 +1,69 @@
+{
+  "primary_model": "resnet18",
+  "primary_seed": 123,
+  "split": "holdout",
+  "thresholds": 0.5,
+  "source_sheet": "gallery/candidates/errors_gallery.jpg",
+  "total_errors": 24,
+  "causes": [
+    {
+      "cause": "separates read as dress",
+      "count": 12,
+      "image_ids": [
+        "train/098108.jpg",
+        "train/127555.jpg",
+        "train/070468.jpg",
+        "train/151725.jpg",
+        "train/160173.jpg",
+        "train/058837.jpg",
+        "train/123133.jpg",
+        "train/020773.jpg",
+        "train/131510.jpg",
+        "train/170629.jpg",
+        "train/178443.jpg",
+        "train/101596.jpg"
+      ],
+      "sheet": "gallery/grouped/errors_separates_read_as_dress.jpg"
+    },
+    {
+      "cause": "dress read as separates",
+      "count": 5,
+      "image_ids": [
+        "train/050686.jpg",
+        "train/132307.jpg",
+        "train/092706.jpg",
+        "train/154757.jpg",
+        "train/045437.jpg"
+      ],
+      "sheet": "gallery/grouped/errors_dress_read_as_separates.jpg"
+    },
+    {
+      "cause": "skirt vs trousers silhouette",
+      "count": 2,
+      "image_ids": [
+        "train/147841.jpg",
+        "train/163024.jpg"
+      ],
+      "sheet": "gallery/grouped/errors_skirt_vs_trousers_silhouette.jpg"
+    },
+    {
+      "cause": "garment out of frame or close crop",
+      "count": 3,
+      "image_ids": [
+        "train/035033.jpg",
+        "train/096913.jpg",
+        "train/088669.jpg"
+      ],
+      "sheet": "gallery/grouped/errors_garment_out_of_frame_or_close_crop.jpg"
+    },
+    {
+      "cause": "low-contrast white layers",
+      "count": 2,
+      "image_ids": [
+        "train/019213.jpg",
+        "train/058464.jpg"
+      ],
+      "sheet": "gallery/grouped/errors_low-contrast_white_layers.jpg"
+    }
+  ]
+}

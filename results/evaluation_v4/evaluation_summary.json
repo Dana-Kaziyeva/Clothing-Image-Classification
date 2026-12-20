@@ -1,0 +1,26 @@
+{
+  "primary_model": "resnet18",
+  "primary_seed": 123,
+  "primary_selection_rule": "highest validation macro-F1 @0.5 among V4 models and seeds",
+  "models": [
+    "scratch_cnn",
+    "resnet18"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "min_validation_coverage": 0.8,
+  "calibration_json": "calibration.json",
+  "selective_prediction_json": "selective_prediction.json",
+  "error_summary_json": "error_summary.json",
+  "reliability_figures": {
+    "validation": "figures/reliability_resnet18_seed123_validation.png",
+    "holdout": "figures/reliability_resnet18_seed123_holdout.png"
+  },
+  "coverage_accuracy_figures": {
+    "validation": "figures/coverage_accuracy_resnet18_seed123_validation.png",
+    "holdout": "figures/coverage_accuracy_resnet18_seed123_holdout.png"
+  }
+}

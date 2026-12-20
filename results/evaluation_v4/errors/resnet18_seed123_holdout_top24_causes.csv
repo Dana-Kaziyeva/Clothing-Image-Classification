@@ -1,0 +1,25 @@
+image_id,split,true_labels,predicted_labels,false_positives,false_negatives,error_count,max_error_confidence,cause
+train/035033.jpg,holdout,trousers;outerwear,upper_clothing,upper_clothing,trousers;outerwear,3,1.0,garment out of frame or close crop
+train/098108.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,1.0,separates read as dress
+train/127555.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9999,separates read as dress
+train/050686.jpg,holdout,dress,trousers;upper_clothing,trousers;upper_clothing,dress,3,0.9998,dress read as separates
+train/147841.jpg,holdout,skirt;upper_clothing,trousers,trousers,skirt;upper_clothing,3,0.9998,skirt vs trousers silhouette
+train/070468.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9996,separates read as dress
+train/132307.jpg,holdout,dress,skirt;upper_clothing,skirt;upper_clothing,dress,3,0.9996,dress read as separates
+train/092706.jpg,holdout,dress,skirt;upper_clothing,skirt;upper_clothing,dress,3,0.9992,dress read as separates
+train/096913.jpg,holdout,skirt;upper_clothing,outerwear,outerwear,skirt;upper_clothing,3,0.9992,garment out of frame or close crop
+train/163024.jpg,holdout,skirt,trousers;upper_clothing,trousers;upper_clothing,skirt,3,0.9992,skirt vs trousers silhouette
+train/151725.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.998,separates read as dress
+train/160173.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9976,separates read as dress
+train/154757.jpg,holdout,dress,trousers;upper_clothing,trousers;upper_clothing,dress,3,0.997,dress read as separates
+train/088669.jpg,holdout,skirt;upper_clothing,trousers;outerwear;upper_clothing,trousers;outerwear,skirt,3,0.9961,garment out of frame or close crop
+train/045437.jpg,holdout,dress;upper_clothing,skirt,skirt,dress;upper_clothing,3,0.9953,dress read as separates
+train/058837.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9936,separates read as dress
+train/123133.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9922,separates read as dress
+train/020773.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9889,separates read as dress
+train/019213.jpg,holdout,skirt;outerwear,upper_clothing,upper_clothing,skirt;outerwear,3,0.9882,low-contrast white layers
+train/131510.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9867,separates read as dress
+train/170629.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9845,separates read as dress
+train/178443.jpg,holdout,skirt;upper_clothing,dress,dress,skirt;upper_clothing,3,0.9809,separates read as dress
+train/101596.jpg,holdout,trousers;upper_clothing,dress,dress,trousers;upper_clothing,3,0.9797,separates read as dress
+train/058464.jpg,holdout,trousers;outerwear,upper_clothing,upper_clothing,trousers;outerwear,3,0.9753,low-contrast white layers

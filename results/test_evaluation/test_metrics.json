@@ -1,0 +1,1476 @@
+{
+  "protocol": {
+    "config": "configs/training_v4.yaml",
+    "manifest": "data/test/manifests/test_manifest.csv",
+    "models": [
+      "scratch_cnn",
+      "resnet18"
+    ],
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "primary_model": "resnet18",
+    "primary_seed": 123,
+    "temperature_source": "results/evaluation_v4/calibration.json (validation-fitted per checkpoint)",
+    "threshold_source": "per-class thresholds: 0.5 and validation-tuned from each V4 metrics.json",
+    "selective_threshold_source": "results/evaluation_v4/selective_prediction.json (validation rule at default 0.5 thresholds)",
+    "n_resamples": 2000,
+    "bootstrap_seed": 42,
+    "num_test_images": 229
+  },
+  "summary": {
+    "scratch_cnn": {
+      "runs": 3,
+      "metrics": {
+        "test_macro_f1_at_0_5": {
+          "mean": 0.1852,
+          "std": 0.0338
+        },
+        "test_macro_f1_at_tuned": {
+          "mean": 0.3742,
+          "std": 0.0157
+        },
+        "test_micro_f1_at_0_5": {
+          "mean": 0.421,
+          "std": 0.0433
+        },
+        "test_subset_accuracy_at_0_5": {
+          "mean": 0.1761,
+          "std": 0.0307
+        },
+        "test_hamming_loss_at_0_5": {
+          "mean": 0.3144,
+          "std": 0.0063
+        }
+      }
+    },
+    "resnet18": {
+      "runs": 3,
+      "metrics": {
+        "test_macro_f1_at_0_5": {
+          "mean": 0.269,
+          "std": 0.0058
+        },
+        "test_macro_f1_at_tuned": {
+          "mean": 0.3157,
+          "std": 0.016
+        },
+        "test_micro_f1_at_0_5": {
+          "mean": 0.4018,
+          "std": 0.0233
+        },
+        "test_subset_accuracy_at_0_5": {
+          "mean": 0.1718,
+          "std": 0.009
+        },
+        "test_hamming_loss_at_0_5": {
+          "mean": 0.3106,
+          "std": 0.009
+        }
+      }
+    }
+  },
+  "paired_bootstrap_resnet18_minus_scratch_cnn": {
+    "per_seed": {
+      "42": {
+        "at_0_5": {
+          "comparison": "A_minus_B",
+          "n_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "macro_f1_a": 0.27204,
+          "macro_f1_b": 0.149212,
+          "observed_difference": 0.122829,
+          "ci_lower": 0.06613,
+          "ci_upper": 0.176277,
+          "bootstrap_mean": 0.121493,
+          "bootstrap_std": 0.027344
+        },
+        "at_tuned": {
+          "comparison": "A_minus_B",
+          "n_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "macro_f1_a": 0.294371,
+          "macro_f1_b": 0.359604,
+          "observed_difference": -0.065233,
+          "ci_lower": -0.11034,
+          "ci_upper": -0.016322,
+          "bootstrap_mean": -0.065947,
+          "bootstrap_std": 0.023763
+        }
+      },
+      "123": {
+        "at_0_5": {
+          "comparison": "A_minus_B",
+          "n_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "macro_f1_a": 0.274012,
+          "macro_f1_b": 0.17578,
+          "observed_difference": 0.098232,
+          "ci_lower": 0.047958,
+          "ci_upper": 0.148511,
+          "bootstrap_mean": 0.097474,
+          "bootstrap_std": 0.025787
+        },
+        "at_tuned": {
+          "comparison": "A_minus_B",
+          "n_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "macro_f1_a": 0.333041,
+          "macro_f1_b": 0.39599,
+          "observed_difference": -0.062949,
+          "ci_lower": -0.115109,
+          "ci_upper": -0.008484,
+          "bootstrap_mean": -0.062808,
+          "bootstrap_std": 0.027806
+        }
+      },
+      "2026": {
+        "at_0_5": {
+          "comparison": "A_minus_B",
+          "n_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "macro_f1_a": 0.260933,
+          "macro_f1_b": 0.230462,
+          "observed_difference": 0.030472,
+          "ci_lower": -0.006526,
+          "ci_upper": 0.069046,
+          "bootstrap_mean": 0.030051,
+          "bootstrap_std": 0.01927
+        },
+        "at_tuned": {
+          "comparison": "A_minus_B",
+          "n_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "macro_f1_a": 0.319627,
+          "macro_f1_b": 0.36694,
+          "observed_difference": -0.047313,
+          "ci_lower": -0.102132,
+          "ci_upper": 0.008064,
+          "bootstrap_mean": -0.047675,
+          "bootstrap_std": 0.027614
+        }
+      }
+    },
+    "seed_mean_at_0_5": {
+      "comparison": "A_minus_B_seed_mean",
+      "n_samples": 229,
+      "num_seeds": 3,
+      "n_resamples": 2000,
+      "seed": 42,
+      "confidence_level": 0.95,
+      "macro_f1_a": 0.268995,
+      "macro_f1_b": 0.185151,
+      "observed_difference": 0.083844,
+      "ci_lower": 0.04786,
+      "ci_upper": 0.117906,
+      "bootstrap_mean": 0.083006,
+      "bootstrap_std": 0.017521
+    }
+  },
+  "runs": [
+    {
+      "model": "scratch_cnn",
+      "seed": 42,
+      "tuned_thresholds": {
+        "dress": 0.2,
+        "trousers": 0.15,
+        "skirt": 0.1,
+        "outerwear": 0.5,
+        "upper_clothing": 0.35
+      },
+      "test_metrics_at_0_5": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.5,
+          "trousers": 0.5,
+          "skirt": 0.5,
+          "outerwear": 0.5,
+          "upper_clothing": 0.5
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1034,
+            "recall": 0.0857,
+            "f1": 0.0938,
+            "support": 35,
+            "tp": 3,
+            "fp": 26,
+            "fn": 32,
+            "tn": 168
+          },
+          "trousers": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 101,
+            "tp": 0,
+            "fp": 0,
+            "fn": 101,
+            "tn": 128
+          },
+          "skirt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 29,
+            "tp": 0,
+            "fp": 0,
+            "fn": 29,
+            "tn": 200
+          },
+          "outerwear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 66,
+            "tn": 163
+          },
+          "upper_clothing": {
+            "precision": 0.5222,
+            "recall": 0.8689,
+            "f1": 0.6523,
+            "support": 122,
+            "tp": 106,
+            "fp": 97,
+            "fn": 16,
+            "tn": 10
+          }
+        },
+        "macro_precision": 0.1251,
+        "macro_recall": 0.1909,
+        "macro_f1": 0.1492,
+        "micro_precision": 0.4698,
+        "micro_recall": 0.3088,
+        "micro_f1": 0.3726,
+        "subset_accuracy": 0.1834,
+        "hamming_loss": 0.3205,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.0131
+      },
+      "test_metrics_at_tuned": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.2,
+          "trousers": 0.15,
+          "skirt": 0.1,
+          "outerwear": 0.5,
+          "upper_clothing": 0.35
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1528,
+            "recall": 1.0,
+            "f1": 0.2652,
+            "support": 35,
+            "tp": 35,
+            "fp": 194,
+            "fn": 0,
+            "tn": 0
+          },
+          "trousers": {
+            "precision": 0.4545,
+            "recall": 0.9406,
+            "f1": 0.6129,
+            "support": 101,
+            "tp": 95,
+            "fp": 114,
+            "fn": 6,
+            "tn": 14
+          },
+          "skirt": {
+            "precision": 0.1266,
+            "recall": 1.0,
+            "f1": 0.2248,
+            "support": 29,
+            "tp": 29,
+            "fp": 200,
+            "fn": 0,
+            "tn": 0
+          },
+          "outerwear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 66,
+            "tn": 163
+          },
+          "upper_clothing": {
+            "precision": 0.5328,
+            "recall": 1.0,
+            "f1": 0.6952,
+            "support": 122,
+            "tp": 122,
+            "fp": 107,
+            "fn": 0,
+            "tn": 0
+          }
+        },
+        "macro_precision": 0.2534,
+        "macro_recall": 0.7881,
+        "macro_f1": 0.3596,
+        "micro_precision": 0.3136,
+        "micro_recall": 0.796,
+        "micro_f1": 0.45,
+        "subset_accuracy": 0.0,
+        "hamming_loss": 0.6,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 3.9127
+      },
+      "test_calibration": {
+        "temperature": 1.253364,
+        "before": {
+          "nll": 0.709043,
+          "brier": 0.229798,
+          "ece": 0.148995,
+          "n_bins": 10,
+          "num_values": 1145
+        },
+        "after": {
+          "nll": 0.667828,
+          "brier": 0.22453,
+          "ece": 0.137304,
+          "n_bins": 10,
+          "num_values": 1145
+        }
+      },
+      "test_selective_validation_rule": {
+        "confidence_threshold": 0.55,
+        "accepted_decisions": 975,
+        "total_decisions": 1145,
+        "coverage": 0.8515,
+        "accepted_accuracy": 0.7046,
+        "accepted_errors": 288
+      },
+      "validation_macro_f1_at_0_5": 0.206112,
+      "validation_macro_f1_at_tuned": 0.38954,
+      "domain_drop": {
+        "at_0_5": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.206112,
+          "phone_macro_f1": 0.149212,
+          "observed_drop": 0.0569,
+          "ci_lower": 0.028886,
+          "ci_upper": 0.083634,
+          "bootstrap_mean": 0.057755,
+          "bootstrap_std": 0.013913
+        },
+        "at_tuned": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.38954,
+          "phone_macro_f1": 0.359604,
+          "observed_drop": 0.029937,
+          "ci_lower": 0.005336,
+          "ci_upper": 0.054373,
+          "bootstrap_mean": 0.030249,
+          "bootstrap_std": 0.012554
+        }
+      },
+      "predictions_csv": "predictions/scratch_cnn_seed42_test_predictions.csv"
+    },
+    {
+      "model": "scratch_cnn",
+      "seed": 123,
+      "tuned_thresholds": {
+        "dress": 0.25,
+        "trousers": 0.25,
+        "skirt": 0.1,
+        "outerwear": 0.1,
+        "upper_clothing": 0.05
+      },
+      "test_metrics_at_0_5": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.5,
+          "trousers": 0.5,
+          "skirt": 0.5,
+          "outerwear": 0.5,
+          "upper_clothing": 0.5
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 35,
+            "tp": 0,
+            "fp": 1,
+            "fn": 35,
+            "tn": 193
+          },
+          "trousers": {
+            "precision": 0.3846,
+            "recall": 0.1485,
+            "f1": 0.2143,
+            "support": 101,
+            "tp": 15,
+            "fp": 24,
+            "fn": 86,
+            "tn": 104
+          },
+          "skirt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 29,
+            "tp": 0,
+            "fp": 0,
+            "fn": 29,
+            "tn": 200
+          },
+          "outerwear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 66,
+            "tn": 163
+          },
+          "upper_clothing": {
+            "precision": 0.532,
+            "recall": 0.8852,
+            "f1": 0.6646,
+            "support": 122,
+            "tp": 108,
+            "fp": 95,
+            "fn": 14,
+            "tn": 12
+          }
+        },
+        "macro_precision": 0.1833,
+        "macro_recall": 0.2068,
+        "macro_f1": 0.1758,
+        "micro_precision": 0.5062,
+        "micro_recall": 0.3484,
+        "micro_f1": 0.4128,
+        "subset_accuracy": 0.2096,
+        "hamming_loss": 0.3057,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.0611
+      },
+      "test_metrics_at_tuned": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.25,
+          "trousers": 0.25,
+          "skirt": 0.1,
+          "outerwear": 0.1,
+          "upper_clothing": 0.05
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1667,
+            "recall": 0.5714,
+            "f1": 0.2581,
+            "support": 35,
+            "tp": 20,
+            "fp": 100,
+            "fn": 15,
+            "tn": 94
+          },
+          "trousers": {
+            "precision": 0.4658,
+            "recall": 0.7426,
+            "f1": 0.5725,
+            "support": 101,
+            "tp": 75,
+            "fp": 86,
+            "fn": 26,
+            "tn": 42
+          },
+          "skirt": {
+            "precision": 0.1324,
+            "recall": 1.0,
+            "f1": 0.2339,
+            "support": 29,
+            "tp": 29,
+            "fp": 190,
+            "fn": 0,
+            "tn": 10
+          },
+          "outerwear": {
+            "precision": 0.25,
+            "recall": 0.197,
+            "f1": 0.2203,
+            "support": 66,
+            "tp": 13,
+            "fp": 39,
+            "fn": 53,
+            "tn": 124
+          },
+          "upper_clothing": {
+            "precision": 0.5328,
+            "recall": 1.0,
+            "f1": 0.6952,
+            "support": 122,
+            "tp": 122,
+            "fp": 107,
+            "fn": 0,
+            "tn": 0
+          }
+        },
+        "macro_precision": 0.3095,
+        "macro_recall": 0.7022,
+        "macro_f1": 0.396,
+        "micro_precision": 0.3316,
+        "micro_recall": 0.7337,
+        "micro_f1": 0.4568,
+        "subset_accuracy": 0.0,
+        "hamming_loss": 0.538,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 3.4105
+      },
+      "test_calibration": {
+        "temperature": 1.046108,
+        "before": {
+          "nll": 0.628564,
+          "brier": 0.208201,
+          "ece": 0.071184,
+          "n_bins": 10,
+          "num_values": 1145
+        },
+        "after": {
+          "nll": 0.623413,
+          "brier": 0.207444,
+          "ece": 0.07391,
+          "n_bins": 10,
+          "num_values": 1145
+        }
+      },
+      "test_selective_validation_rule": {
+        "confidence_threshold": 0.6,
+        "accepted_decisions": 991,
+        "total_decisions": 1145,
+        "coverage": 0.8655,
+        "accepted_accuracy": 0.7245,
+        "accepted_errors": 273
+      },
+      "validation_macro_f1_at_0_5": 0.260058,
+      "validation_macro_f1_at_tuned": 0.449699,
+      "domain_drop": {
+        "at_0_5": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.260058,
+          "phone_macro_f1": 0.17578,
+          "observed_drop": 0.084277,
+          "ci_lower": 0.05459,
+          "ci_upper": 0.112128,
+          "bootstrap_mean": 0.083872,
+          "bootstrap_std": 0.014512
+        },
+        "at_tuned": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.449699,
+          "phone_macro_f1": 0.39599,
+          "observed_drop": 0.053709,
+          "ci_lower": 0.016264,
+          "ci_upper": 0.091592,
+          "bootstrap_mean": 0.054019,
+          "bootstrap_std": 0.018471
+        }
+      },
+      "predictions_csv": "predictions/scratch_cnn_seed123_test_predictions.csv"
+    },
+    {
+      "model": "scratch_cnn",
+      "seed": 2026,
+      "tuned_thresholds": {
+        "dress": 0.15,
+        "trousers": 0.65,
+        "skirt": 0.1,
+        "outerwear": 0.1,
+        "upper_clothing": 0.4
+      },
+      "test_metrics_at_0_5": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.5,
+          "trousers": 0.5,
+          "skirt": 0.5,
+          "outerwear": 0.5,
+          "upper_clothing": 0.5
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 35,
+            "tp": 0,
+            "fp": 0,
+            "fn": 35,
+            "tn": 194
+          },
+          "trousers": {
+            "precision": 0.4317,
+            "recall": 0.5941,
+            "f1": 0.5,
+            "support": 101,
+            "tp": 60,
+            "fp": 79,
+            "fn": 41,
+            "tn": 49
+          },
+          "skirt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 29,
+            "tp": 0,
+            "fp": 0,
+            "fn": 29,
+            "tn": 200
+          },
+          "outerwear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 66,
+            "tp": 0,
+            "fp": 0,
+            "fn": 66,
+            "tn": 163
+          },
+          "upper_clothing": {
+            "precision": 0.5222,
+            "recall": 0.8689,
+            "f1": 0.6523,
+            "support": 122,
+            "tp": 106,
+            "fp": 97,
+            "fn": 16,
+            "tn": 10
+          }
+        },
+        "macro_precision": 0.1908,
+        "macro_recall": 0.2926,
+        "macro_f1": 0.2305,
+        "micro_precision": 0.4854,
+        "micro_recall": 0.4703,
+        "micro_f1": 0.4777,
+        "subset_accuracy": 0.1354,
+        "hamming_loss": 0.317,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.4934
+      },
+      "test_metrics_at_tuned": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.15,
+          "trousers": 0.65,
+          "skirt": 0.1,
+          "outerwear": 0.1,
+          "upper_clothing": 0.4
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1467,
+            "recall": 0.7714,
+            "f1": 0.2466,
+            "support": 35,
+            "tp": 27,
+            "fp": 157,
+            "fn": 8,
+            "tn": 37
+          },
+          "trousers": {
+            "precision": 0.4697,
+            "recall": 0.3069,
+            "f1": 0.3713,
+            "support": 101,
+            "tp": 31,
+            "fp": 35,
+            "fn": 70,
+            "tn": 93
+          },
+          "skirt": {
+            "precision": 0.133,
+            "recall": 0.8621,
+            "f1": 0.2304,
+            "support": 29,
+            "tp": 25,
+            "fp": 163,
+            "fn": 4,
+            "tn": 37
+          },
+          "outerwear": {
+            "precision": 0.2473,
+            "recall": 0.3485,
+            "f1": 0.2893,
+            "support": 66,
+            "tp": 23,
+            "fp": 70,
+            "fn": 43,
+            "tn": 93
+          },
+          "upper_clothing": {
+            "precision": 0.5351,
+            "recall": 1.0,
+            "f1": 0.6971,
+            "support": 122,
+            "tp": 122,
+            "fp": 106,
+            "fn": 0,
+            "tn": 1
+          }
+        },
+        "macro_precision": 0.3064,
+        "macro_recall": 0.6578,
+        "macro_f1": 0.3669,
+        "micro_precision": 0.3004,
+        "micro_recall": 0.6459,
+        "micro_f1": 0.4101,
+        "subset_accuracy": 0.0,
+        "hamming_loss": 0.5729,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 3.3144
+      },
+      "test_calibration": {
+        "temperature": 1.63876,
+        "before": {
+          "nll": 0.634112,
+          "brier": 0.210509,
+          "ece": 0.099332,
+          "n_bins": 10,
+          "num_values": 1145
+        },
+        "after": {
+          "nll": 0.603245,
+          "brier": 0.205639,
+          "ece": 0.090588,
+          "n_bins": 10,
+          "num_values": 1145
+        }
+      },
+      "test_selective_validation_rule": {
+        "confidence_threshold": 0.6,
+        "accepted_decisions": 903,
+        "total_decisions": 1145,
+        "coverage": 0.7886,
+        "accepted_accuracy": 0.7309,
+        "accepted_errors": 243
+      },
+      "validation_macro_f1_at_0_5": 0.244087,
+      "validation_macro_f1_at_tuned": 0.434346,
+      "domain_drop": {
+        "at_0_5": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.244087,
+          "phone_macro_f1": 0.230462,
+          "observed_drop": 0.013625,
+          "ci_lower": -0.009856,
+          "ci_upper": 0.037443,
+          "bootstrap_mean": 0.013506,
+          "bootstrap_std": 0.011921
+        },
+        "at_tuned": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.434346,
+          "phone_macro_f1": 0.36694,
+          "observed_drop": 0.067406,
+          "ci_lower": 0.027692,
+          "ci_upper": 0.105354,
+          "bootstrap_mean": 0.06748,
+          "bootstrap_std": 0.019725
+        }
+      },
+      "predictions_csv": "predictions/scratch_cnn_seed2026_test_predictions.csv"
+    },
+    {
+      "model": "resnet18",
+      "seed": 42,
+      "tuned_thresholds": {
+        "dress": 0.3,
+        "trousers": 0.5,
+        "skirt": 0.25,
+        "outerwear": 0.55,
+        "upper_clothing": 0.2
+      },
+      "test_metrics_at_0_5": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.5,
+          "trousers": 0.5,
+          "skirt": 0.5,
+          "outerwear": 0.5,
+          "upper_clothing": 0.5
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1429,
+            "recall": 0.0286,
+            "f1": 0.0476,
+            "support": 35,
+            "tp": 1,
+            "fp": 6,
+            "fn": 34,
+            "tn": 188
+          },
+          "trousers": {
+            "precision": 0.4783,
+            "recall": 0.4356,
+            "f1": 0.456,
+            "support": 101,
+            "tp": 44,
+            "fp": 48,
+            "fn": 57,
+            "tn": 80
+          },
+          "skirt": {
+            "precision": 0.2727,
+            "recall": 0.1034,
+            "f1": 0.15,
+            "support": 29,
+            "tp": 3,
+            "fp": 8,
+            "fn": 26,
+            "tn": 192
+          },
+          "outerwear": {
+            "precision": 0.3333,
+            "recall": 0.1212,
+            "f1": 0.1778,
+            "support": 66,
+            "tp": 8,
+            "fp": 16,
+            "fn": 58,
+            "tn": 147
+          },
+          "upper_clothing": {
+            "precision": 0.6395,
+            "recall": 0.4508,
+            "f1": 0.5288,
+            "support": 122,
+            "tp": 55,
+            "fp": 31,
+            "fn": 67,
+            "tn": 76
+          }
+        },
+        "macro_precision": 0.3733,
+        "macro_recall": 0.2279,
+        "macro_f1": 0.272,
+        "micro_precision": 0.5045,
+        "micro_recall": 0.3144,
+        "micro_f1": 0.3874,
+        "subset_accuracy": 0.1834,
+        "hamming_loss": 0.3066,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 0.9607
+      },
+      "test_metrics_at_tuned": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.3,
+          "trousers": 0.5,
+          "skirt": 0.25,
+          "outerwear": 0.55,
+          "upper_clothing": 0.2
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.2308,
+            "recall": 0.0857,
+            "f1": 0.125,
+            "support": 35,
+            "tp": 3,
+            "fp": 10,
+            "fn": 32,
+            "tn": 184
+          },
+          "trousers": {
+            "precision": 0.4783,
+            "recall": 0.4356,
+            "f1": 0.456,
+            "support": 101,
+            "tp": 44,
+            "fp": 48,
+            "fn": 57,
+            "tn": 80
+          },
+          "skirt": {
+            "precision": 0.1379,
+            "recall": 0.1379,
+            "f1": 0.1379,
+            "support": 29,
+            "tp": 4,
+            "fp": 25,
+            "fn": 25,
+            "tn": 175
+          },
+          "outerwear": {
+            "precision": 0.2727,
+            "recall": 0.0909,
+            "f1": 0.1364,
+            "support": 66,
+            "tp": 6,
+            "fp": 16,
+            "fn": 60,
+            "tn": 147
+          },
+          "upper_clothing": {
+            "precision": 0.5954,
+            "recall": 0.6393,
+            "f1": 0.6166,
+            "support": 122,
+            "tp": 78,
+            "fp": 53,
+            "fn": 44,
+            "tn": 54
+          }
+        },
+        "macro_precision": 0.343,
+        "macro_recall": 0.2779,
+        "macro_f1": 0.2944,
+        "micro_precision": 0.4704,
+        "micro_recall": 0.3824,
+        "micro_f1": 0.4219,
+        "subset_accuracy": 0.1616,
+        "hamming_loss": 0.3231,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.2533
+      },
+      "test_calibration": {
+        "temperature": 2.263298,
+        "before": {
+          "nll": 0.962865,
+          "brier": 0.25162,
+          "ece": 0.209306,
+          "n_bins": 10,
+          "num_values": 1145
+        },
+        "after": {
+          "nll": 0.637127,
+          "brier": 0.215016,
+          "ece": 0.095166,
+          "n_bins": 10,
+          "num_values": 1145
+        }
+      },
+      "test_selective_validation_rule": {
+        "confidence_threshold": 0.85,
+        "accepted_decisions": 823,
+        "total_decisions": 1145,
+        "coverage": 0.7188,
+        "accepted_accuracy": 0.7363,
+        "accepted_errors": 217
+      },
+      "validation_macro_f1_at_0_5": 0.660852,
+      "validation_macro_f1_at_tuned": 0.678639,
+      "domain_drop": {
+        "at_0_5": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.660852,
+          "phone_macro_f1": 0.27204,
+          "observed_drop": 0.388811,
+          "ci_lower": 0.333023,
+          "ci_upper": 0.446093,
+          "bootstrap_mean": 0.390665,
+          "bootstrap_std": 0.029127
+        },
+        "at_tuned": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.678639,
+          "phone_macro_f1": 0.294371,
+          "observed_drop": 0.384268,
+          "ci_lower": 0.327921,
+          "ci_upper": 0.438316,
+          "bootstrap_mean": 0.385278,
+          "bootstrap_std": 0.028062
+        }
+      },
+      "predictions_csv": "predictions/resnet18_seed42_test_predictions.csv"
+    },
+    {
+      "model": "resnet18",
+      "seed": 123,
+      "tuned_thresholds": {
+        "dress": 0.35,
+        "trousers": 0.25,
+        "skirt": 0.25,
+        "outerwear": 0.25,
+        "upper_clothing": 0.4
+      },
+      "test_metrics_at_0_5": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.5,
+          "trousers": 0.5,
+          "skirt": 0.5,
+          "outerwear": 0.5,
+          "upper_clothing": 0.5
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1935,
+            "recall": 0.1714,
+            "f1": 0.1818,
+            "support": 35,
+            "tp": 6,
+            "fp": 25,
+            "fn": 29,
+            "tn": 169
+          },
+          "trousers": {
+            "precision": 0.5301,
+            "recall": 0.4356,
+            "f1": 0.4783,
+            "support": 101,
+            "tp": 44,
+            "fp": 39,
+            "fn": 57,
+            "tn": 89
+          },
+          "skirt": {
+            "precision": 0.1875,
+            "recall": 0.1034,
+            "f1": 0.1333,
+            "support": 29,
+            "tp": 3,
+            "fp": 13,
+            "fn": 26,
+            "tn": 187
+          },
+          "outerwear": {
+            "precision": 0.2,
+            "recall": 0.0303,
+            "f1": 0.0526,
+            "support": 66,
+            "tp": 2,
+            "fp": 8,
+            "fn": 64,
+            "tn": 155
+          },
+          "upper_clothing": {
+            "precision": 0.5607,
+            "recall": 0.4918,
+            "f1": 0.524,
+            "support": 122,
+            "tp": 60,
+            "fp": 47,
+            "fn": 62,
+            "tn": 60
+          }
+        },
+        "macro_precision": 0.3344,
+        "macro_recall": 0.2465,
+        "macro_f1": 0.274,
+        "micro_precision": 0.4656,
+        "micro_recall": 0.3258,
+        "micro_f1": 0.3833,
+        "subset_accuracy": 0.1703,
+        "hamming_loss": 0.3231,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.0786
+      },
+      "test_metrics_at_tuned": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.35,
+          "trousers": 0.25,
+          "skirt": 0.25,
+          "outerwear": 0.25,
+          "upper_clothing": 0.4
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1707,
+            "recall": 0.2,
+            "f1": 0.1842,
+            "support": 35,
+            "tp": 7,
+            "fp": 34,
+            "fn": 28,
+            "tn": 160
+          },
+          "trousers": {
+            "precision": 0.5,
+            "recall": 0.5644,
+            "f1": 0.5302,
+            "support": 101,
+            "tp": 57,
+            "fp": 57,
+            "fn": 44,
+            "tn": 71
+          },
+          "skirt": {
+            "precision": 0.1613,
+            "recall": 0.1724,
+            "f1": 0.1667,
+            "support": 29,
+            "tp": 5,
+            "fp": 26,
+            "fn": 24,
+            "tn": 174
+          },
+          "outerwear": {
+            "precision": 0.4,
+            "recall": 0.1515,
+            "f1": 0.2198,
+            "support": 66,
+            "tp": 10,
+            "fp": 15,
+            "fn": 56,
+            "tn": 148
+          },
+          "upper_clothing": {
+            "precision": 0.5714,
+            "recall": 0.5574,
+            "f1": 0.5643,
+            "support": 122,
+            "tp": 68,
+            "fp": 51,
+            "fn": 54,
+            "tn": 56
+          }
+        },
+        "macro_precision": 0.3607,
+        "macro_recall": 0.3291,
+        "macro_f1": 0.333,
+        "micro_precision": 0.4455,
+        "micro_recall": 0.4164,
+        "micro_f1": 0.4305,
+        "subset_accuracy": 0.1528,
+        "hamming_loss": 0.3397,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.441
+      },
+      "test_calibration": {
+        "temperature": 2.372255,
+        "before": {
+          "nll": 1.004618,
+          "brier": 0.260555,
+          "ece": 0.223147,
+          "n_bins": 10,
+          "num_values": 1145
+        },
+        "after": {
+          "nll": 0.644308,
+          "brier": 0.218938,
+          "ece": 0.110253,
+          "n_bins": 10,
+          "num_values": 1145
+        }
+      },
+      "test_selective_validation_rule": {
+        "confidence_threshold": 0.9,
+        "accepted_decisions": 745,
+        "total_decisions": 1145,
+        "coverage": 0.6507,
+        "accepted_accuracy": 0.7315,
+        "accepted_errors": 200
+      },
+      "validation_macro_f1_at_0_5": 0.68093,
+      "validation_macro_f1_at_tuned": 0.699402,
+      "domain_drop": {
+        "at_0_5": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.68093,
+          "phone_macro_f1": 0.274012,
+          "observed_drop": 0.406918,
+          "ci_lower": 0.344292,
+          "ci_upper": 0.462591,
+          "bootstrap_mean": 0.40634,
+          "bootstrap_std": 0.030479
+        },
+        "at_tuned": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.699402,
+          "phone_macro_f1": 0.333041,
+          "observed_drop": 0.366361,
+          "ci_lower": 0.306168,
+          "ci_upper": 0.428845,
+          "bootstrap_mean": 0.366001,
+          "bootstrap_std": 0.030726
+        }
+      },
+      "predictions_csv": "predictions/resnet18_seed123_test_predictions.csv"
+    },
+    {
+      "model": "resnet18",
+      "seed": 2026,
+      "tuned_thresholds": {
+        "dress": 0.2,
+        "trousers": 0.5,
+        "skirt": 0.1,
+        "outerwear": 0.45,
+        "upper_clothing": 0.45
+      },
+      "test_metrics_at_0_5": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.5,
+          "trousers": 0.5,
+          "skirt": 0.5,
+          "outerwear": 0.5,
+          "upper_clothing": 0.5
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1667,
+            "recall": 0.0286,
+            "f1": 0.0488,
+            "support": 35,
+            "tp": 1,
+            "fp": 5,
+            "fn": 34,
+            "tn": 189
+          },
+          "trousers": {
+            "precision": 0.5126,
+            "recall": 0.604,
+            "f1": 0.5545,
+            "support": 101,
+            "tp": 61,
+            "fp": 58,
+            "fn": 40,
+            "tn": 70
+          },
+          "skirt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 29,
+            "tp": 0,
+            "fp": 6,
+            "fn": 29,
+            "tn": 194
+          },
+          "outerwear": {
+            "precision": 0.4,
+            "recall": 0.0909,
+            "f1": 0.1481,
+            "support": 66,
+            "tp": 6,
+            "fp": 9,
+            "fn": 60,
+            "tn": 154
+          },
+          "upper_clothing": {
+            "precision": 0.5752,
+            "recall": 0.5328,
+            "f1": 0.5532,
+            "support": 122,
+            "tp": 65,
+            "fp": 48,
+            "fn": 57,
+            "tn": 59
+          }
+        },
+        "macro_precision": 0.3309,
+        "macro_recall": 0.2512,
+        "macro_f1": 0.2609,
+        "micro_precision": 0.5135,
+        "micro_recall": 0.3768,
+        "micro_f1": 0.4346,
+        "subset_accuracy": 0.1616,
+        "hamming_loss": 0.3022,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.131
+      },
+      "test_metrics_at_tuned": {
+        "num_samples": 229,
+        "thresholds": {
+          "dress": 0.2,
+          "trousers": 0.5,
+          "skirt": 0.1,
+          "outerwear": 0.45,
+          "upper_clothing": 0.45
+        },
+        "per_class": {
+          "dress": {
+            "precision": 0.1875,
+            "recall": 0.0857,
+            "f1": 0.1176,
+            "support": 35,
+            "tp": 3,
+            "fp": 13,
+            "fn": 32,
+            "tn": 181
+          },
+          "trousers": {
+            "precision": 0.5126,
+            "recall": 0.604,
+            "f1": 0.5545,
+            "support": 101,
+            "tp": 61,
+            "fp": 58,
+            "fn": 40,
+            "tn": 70
+          },
+          "skirt": {
+            "precision": 0.186,
+            "recall": 0.2759,
+            "f1": 0.2222,
+            "support": 29,
+            "tp": 8,
+            "fp": 35,
+            "fn": 21,
+            "tn": 165
+          },
+          "outerwear": {
+            "precision": 0.375,
+            "recall": 0.0909,
+            "f1": 0.1463,
+            "support": 66,
+            "tp": 6,
+            "fp": 10,
+            "fn": 60,
+            "tn": 153
+          },
+          "upper_clothing": {
+            "precision": 0.5574,
+            "recall": 0.5574,
+            "f1": 0.5574,
+            "support": 122,
+            "tp": 68,
+            "fp": 54,
+            "fn": 54,
+            "tn": 53
+          }
+        },
+        "macro_precision": 0.3637,
+        "macro_recall": 0.3228,
+        "macro_f1": 0.3196,
+        "micro_precision": 0.462,
+        "micro_recall": 0.4136,
+        "micro_f1": 0.4365,
+        "subset_accuracy": 0.1266,
+        "hamming_loss": 0.3293,
+        "mean_true_labels": 1.5415,
+        "mean_predicted_labels": 1.3799
+      },
+      "test_calibration": {
+        "temperature": 2.268839,
+        "before": {
+          "nll": 0.984193,
+          "brier": 0.248464,
+          "ece": 0.202863,
+          "n_bins": 10,
+          "num_values": 1145
+        },
+        "after": {
+          "nll": 0.637414,
+          "brier": 0.213447,
+          "ece": 0.101713,
+          "n_bins": 10,
+          "num_values": 1145
+        }
+      },
+      "test_selective_validation_rule": {
+        "confidence_threshold": 0.9,
+        "accepted_decisions": 750,
+        "total_decisions": 1145,
+        "coverage": 0.655,
+        "accepted_accuracy": 0.7533,
+        "accepted_errors": 185
+      },
+      "validation_macro_f1_at_0_5": 0.661188,
+      "validation_macro_f1_at_tuned": 0.684946,
+      "domain_drop": {
+        "at_0_5": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.661188,
+          "phone_macro_f1": 0.260933,
+          "observed_drop": 0.400255,
+          "ci_lower": 0.349591,
+          "ci_upper": 0.447022,
+          "bootstrap_mean": 0.399229,
+          "bootstrap_std": 0.024741
+        },
+        "at_tuned": {
+          "comparison": "validation_minus_phone",
+          "validation_samples": 748,
+          "phone_samples": 229,
+          "n_resamples": 2000,
+          "seed": 42,
+          "confidence_level": 0.95,
+          "validation_macro_f1": 0.684946,
+          "phone_macro_f1": 0.319627,
+          "observed_drop": 0.365319,
+          "ci_lower": 0.312952,
+          "ci_upper": 0.418053,
+          "bootstrap_mean": 0.365108,
+          "bootstrap_std": 0.027171
+        }
+      },
+      "predictions_csv": "predictions/resnet18_seed2026_test_predictions.csv"
+    }
+  ]
+}

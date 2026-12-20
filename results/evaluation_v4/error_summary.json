@@ -1,0 +1,51 @@
+{
+  "primary_model": "resnet18",
+  "primary_seed": 123,
+  "split": "holdout",
+  "thresholds": {
+    "dress": 0.5,
+    "trousers": 0.5,
+    "skirt": 0.5,
+    "outerwear": 0.5,
+    "upper_clothing": 0.5
+  },
+  "num_images": 749,
+  "num_images_with_errors": 331,
+  "num_images_without_errors": 418,
+  "per_label_counts": {
+    "dress": {
+      "tp": 127,
+      "fp": 56,
+      "fn": 64
+    },
+    "trousers": {
+      "tp": 190,
+      "fp": 19,
+      "fn": 40
+    },
+    "skirt": {
+      "tp": 84,
+      "fp": 27,
+      "fn": 84
+    },
+    "outerwear": {
+      "tp": 16,
+      "fp": 6,
+      "fn": 33
+    },
+    "upper_clothing": {
+      "tp": 375,
+      "fp": 110,
+      "fn": 82
+    }
+  },
+  "all_errors_csv": "errors/resnet18_seed123_holdout_errors.csv",
+  "top24_errors_csv": "errors/resnet18_seed123_holdout_top24.csv",
+  "candidate_gallery_sheets": [
+    {
+      "path": "gallery/candidates/errors_gallery.jpg",
+      "rows": 24,
+      "missing": []
+    }
+  ]
+}
