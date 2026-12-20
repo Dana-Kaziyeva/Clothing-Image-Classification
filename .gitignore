@@ -25,6 +25,11 @@ build/
 dist/
 *.egg-info/
 
+# Local/Kaggle training outputs (checkpoints and predictions)
+outputs/
+*.pt
+*.pth
+
 # OS and editor files
 .DS_Store
 Thumbs.db

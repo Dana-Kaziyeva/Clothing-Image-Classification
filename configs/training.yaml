@@ -1,0 +1,35 @@
+manifest: data/public/manifests/deepfashion2_pilot_manifest.csv
+images_root: /kaggle/input/datasets/thusharanair/deepfashion2-original-with-dataframes/DeepFashion2
+
+data:
+  image_size: 224
+  resize_size: 256
+  batch_size: 32
+  num_workers: 2
+
+model:
+  num_labels: 5
+  dropout: 0.1
+  resnet18_pretrained: true
+
+training:
+  epochs: 20
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  scheduler: cosine
+  pos_weight: false
+  max_pos_weight: 10.0
+  grad_clip: 1.0
+  early_stopping_patience: 5
+
+models:
+  - scratch_cnn
+  - resnet18
+
+seeds:
+  - 42
+  - 123
+  - 2026
+
+output_root: outputs/baselines

@@ -166,3 +166,46 @@ We use a deterministic 5,000-image pilot from DeepFashion2 for training and vali
 - [x] **13. Grouped split and leakage checks — done.** We grouped by raw JSON `pair_id`/`source` and split 70/15/15 with 0 group overlap and 0 duplicate ids.
 - [x] **14. Manifest and statistics — done.** `data/public/manifests/deepfashion2_pilot_manifest.csv` (5,000 rows, 20 columns), `deepfashion2_split_stats.json` and `deepfashion2_category_stats.csv`.
 - [x] **15. Documentation and reproduction — done.** Pipeline in `src/data/deepfashion2_prepare.py` with tests in `tests/test_deepfashion2_pipeline.py`; Kaggle command `python -m src.data.deepfashion2_prepare`. Report in `results/public_data_checks/report.md`. Executed notebook with saved outputs: `notebooks/02_deepfashion2_prepare.ipynb`.
+
+## 4. Baseline models and training pipeline (Phase 4)
+
+We compare two backbones on the same pilot manifest, seeds `42`, `123` and `2026`:
+
+| Model | Key | What it is |
+|---|---|---|
+| Scratch CNN | `scratch_cnn` | Four-block convolutional network trained from random initialization; 5 sigmoid logits. |
+| Fine-tuned ResNet-18 | `resnet18` | torchvision ResNet-18 initialized with ImageNet weights; final layer replaced by a 5-logit head. |
+
+**Setup.** Multi-label targets use `BCEWithLogitsLoss` and sigmoid probabilities. Inputs are RGB images resized to 224 × 224 with ImageNet normalization; training uses random crop and horizontal flip, validation and holdout use resize-short-side/center crop. Model selection picks the best epoch by validation macro-F1 at threshold 0.5; per-class thresholds are tuned on validation only, then applied unchanged to holdout. Optional class weighting via `pos_weight` is available in `configs/training.yaml` (off by default; clipped at 10.0). The frozen own test set is never loaded by this pipeline.
+
+**Code.**
+
+```text
+configs/training.yaml
+src/data/public_dataset.py
+src/models/cnn.py
+src/training/metrics.py
+src/training/train_baseline.py
+src/training/run_baselines.py
+tests/test_training_pipeline.py
+```
+
+**Outputs (not committed; under `outputs/baselines/`).** Each run writes `metrics.json`, `history.csv`, `best_model.pt`, `validation_predictions.csv` and `holdout_predictions.csv`. The aggregate run writes `summary.csv` and `summary.json` with mean/std across seeds per model. No timestamps or private paths are written.
+
+### Phase 4 sequence
+
+- [x] **16. Public manifest loader and image transforms — done.** `DeepFashion2Dataset` splits only into train/validation/holdout, resolves `image_rel_path` under the configured DeepFashion2 root, and returns image tensors, five-label targets and ids.
+- [x] **17. Baseline models — done.** Scratch CNN and ResNet-18 with a five-logit multi-label head; parameter counts are stored in each `metrics.json`.
+- [x] **18. Training and evaluation pipeline — done.** Deterministic seeds, checkpointing, early stopping, validation-only threshold tuning, validation/holdout metrics and per-run/aggregate summaries.
+- [ ] **19. Kaggle baseline runs — pending.** Run scratch CNN and ResNet-18 for seeds 42, 123 and 2026 on the public pilot.
+- [ ] **20. Results review — pending.** Compare macro-F1, per-class F1 (especially `outerwear`), subset accuracy and hamming loss; decide on class weighting and next experiments.
+
+**Run on Kaggle (GPU, Internet on, DeepFashion2 attached):**
+
+```bash
+%cd /kaggle/working/Clothing-Image-Classification
+!python -m src.training.train_baseline --model scratch_cnn --seed 42
+!python -m src.training.run_baselines
+```
+
+`run_baselines` runs both models for all three seeds from `configs/training.yaml` and writes `outputs/baselines/summary.csv` / `summary.json`. Override with `--models scratch_cnn` or `--seeds 42 123` for a shorter run. ResNet-18 downloads ImageNet weights on first use, so Internet must stay on.
