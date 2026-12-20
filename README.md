@@ -344,9 +344,24 @@ Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
 
 **Decision after V4.** V4 (full-image letterbox at 320×320) is the final preprocessing configuration, with ResNet-18 as the primary model; the scratch CNN remains the second model in the comparison. No further training version is planned. The remaining required work uses V4 checkpoints and validation-only thresholds and temperature: validation-fitted temperature scaling (H3), threshold selection and selective prediction (H4), error analysis on V4 holdout predictions (objective 6), and one evaluation on frozen `test-set-v1.0` for both V4 models × 3 seeds with paired bootstrap and domain-drop CIs (H1, H2). The updated diagnosis and remaining candidate levers are in `results/analysis/optimization_review.md`.
 
-**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`, V2 as `notebooks/03_baseline_training_v2.ipynb`, V3 as `notebooks/03_baseline_training_v3.ipynb` and V4 as `notebooks/03_baseline_training_v4.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed. `results/experiment_log.csv` contains one row per model and seed for V1–V4 (24 rows) and is rebuilt from the downloaded summaries by `tools/build_experiment_log.py`.
+### Evaluation on V4 outputs and frozen test results
 
-**Environment and reproducibility.** Kaggle training runs V1–V3 ran with Python 3.13.18, torch 2.11.0+cu130, torchvision 0.26.0+cu130 and NVIDIA Tesla T4; V4 ran on Kaggle with torch 2.11.0+cu130, torchvision 0.26.0+cu130 and a Tesla T4. Versions and commit hashes are printed in the executed notebooks. The local test environment uses Python 3.13.1, torch 2.6.0+cpu, torchvision 0.21.0+cpu, numpy 2.2.4, pandas 2.2.3, Pillow 12.0.0, PyYAML 6.0.2, matplotlib 3.10.7 and pytest 9.2.0. `requirements.txt` pins dependencies.
+The official evaluation ran on Kaggle GPU in `notebooks/05_evaluation_v4.ipynb` (code commit `ccc3af5`, torch 2.11.0+cu130, torchvision 0.26.0+cu130, NVIDIA Tesla T4, 43 tests passed). Holdout calibration, selective prediction and the failure gallery are in `results/evaluation_v4/report.md`; the single frozen test evaluation is in `results/test_evaluation/report.md`. The frozen test set was evaluated once with validation-fitted temperature and validation-only thresholds; nothing was tuned on it.
+
+**Holdout evaluation (primary model ResNet-18 seed 123, selected by validation macro-F1 @0.5 `0.6809`).** Validation-fitted temperature scaling gives `T = 2.372255` and reduces holdout ECE `0.0886 → 0.0196` (NLL `0.4725 → 0.3307`; all ResNet-18 seeds reduce holdout ECE from `0.076–0.089` to `0.020–0.034`; scratch CNN changes are mixed). The validation-only confidence rule (keep at least 80 % validation coverage, highest confidence threshold meeting it) selects threshold `0.90`: holdout coverage `0.8390` with accepted accuracy `0.9102` vs `0.8609` at full coverage (`+0.0493`). At threshold 0.5, 331 of 749 holdout images (44.2 %) have at least one wrong label; the top 24 candidates are grouped into five causes in `results/evaluation_v4/gallery/grouped/` (12 separates read as dress, 5 dress read as separates, 3 garment out of frame/close crop, 2 skirt vs trousers silhouette, 2 low-contrast white layers). Plots and curves are in `results/evaluation_v4/figures/`.
+
+**Frozen test `test-set-v1.0` (229 own phone photos, single evaluation).**
+
+| Model | Test macro-F1 @0.5 | Test macro-F1 tuned | Test micro-F1 @0.5 | Test subset accuracy @0.5 | Test hamming loss @0.5 |
+|---|---:|---:|---:|---:|---:|
+| `scratch_cnn` | 0.1852 ± 0.0338 | 0.3742 ± 0.0157 | 0.4210 ± 0.0433 | 0.1761 ± 0.0307 | 0.3144 ± 0.0063 |
+| `resnet18` | 0.2690 ± 0.0058 | 0.3157 ± 0.0160 | 0.4018 ± 0.0233 | 0.1718 ± 0.0090 | 0.3106 ± 0.0090 |
+
+**What the test showed.** *H1 (domain drop):* primary ResNet-18 seed 123 validation minus phone macro-F1 @0.5 is `0.6809 - 0.2740 = +0.4069`, 95 % CI `[0.3443, 0.4626]` (independent validation/phone bootstrap resamples); all ResNet-18 seeds drop `0.389–0.407` with CIs excluding zero; scratch CNN drops `0.0569`, `0.0843` and `0.0136` (seed 2026 CI includes zero). *H2 (fine-tuned beats scratch):* at 0.5, ResNet-18 mean macro-F1 `0.2690` vs scratch `0.1852`; paired seed-mean difference over the same 229 photos `+0.0838 [0.0479, 0.1179]` (seeds 42/123 CIs exclude zero, seed 2026 includes zero). With validation-tuned thresholds, scratch CNN has higher mean macro-F1 (`0.3742` vs `0.3157`) but severe over-prediction (subset accuracy `0.0000`, hamming loss `~0.57`). *H3 (calibration):* ResNet-18 test ECE improves from `0.203–0.223` to `0.095–0.110` (NLL `0.963–1.005` to `0.637–0.644`) but stays worse than holdout; scratch changes are small/mixed. *H4 (selective prediction):* accepted accuracy improves on test for every run while coverage drops more than on holdout; primary ResNet-18 coverage `0.6507` with accepted accuracy `0.7315` vs full-coverage `0.6769`. Predicted probabilities, targets and predictions for all six runs are saved in `results/test_evaluation/predictions/`.
+
+**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`, V2 as `notebooks/03_baseline_training_v2.ipynb`, V3 as `notebooks/03_baseline_training_v3.ipynb` and V4 as `notebooks/03_baseline_training_v4.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed. `results/experiment_log.csv` contains one row per model and seed for V1–V4 (24 rows) and is rebuilt from the downloaded summaries by `tools/build_experiment_log.py`. The executed evaluation notebook is `notebooks/05_evaluation_v4.ipynb`; evaluation outputs are committed under `results/evaluation_v4/` and `results/test_evaluation/`.
+
+**Environment and reproducibility.** Kaggle training runs V1–V3 ran with Python 3.13.18, torch 2.11.0+cu130, torchvision 0.26.0+cu130 and NVIDIA Tesla T4; V4 ran on Kaggle with torch 2.11.0+cu130, torchvision 0.26.0+cu130 and a Tesla T4. Versions and commit hashes are printed in the executed notebooks. The evaluation notebook (`notebooks/05_evaluation_v4.ipynb`) also ran on Kaggle with torch 2.11.0+cu130, torchvision 0.26.0+cu130 and NVIDIA Tesla T4 (code commit `ccc3af5`; 43 tests passed). The local test environment uses Python 3.13.1, torch 2.6.0+cpu, torchvision 0.21.0+cpu, numpy 2.2.4, pandas 2.2.3, Pillow 12.0.0, PyYAML 6.0.2, matplotlib 3.10.7 and pytest 9.2.0. `requirements.txt` pins dependencies.
 
 **Code.**
 
@@ -367,6 +382,8 @@ src/evaluation/frozen_test.py
 src/evaluation/bootstrap.py
 src/evaluation/plots.py
 src/evaluation/inference.py
+src/evaluation/frozen_suite.py
+src/evaluation/kaggle_evaluation.py
 src/training/metrics.py
 src/training/train_baseline.py
 src/training/run_baselines.py
@@ -379,11 +396,14 @@ results/phase4_baselines/v1_report.md
 results/phase4_baselines/v2_report.md
 results/phase4_baselines/v3_report.md
 results/phase4_baselines/v4_report.md
+results/evaluation_v4/report.md
+results/test_evaluation/report.md
 results/public_data_audit_v2/
 notebooks/04_image_review_organizer.ipynb
 notebooks/04_public_pilot_audit_v2.ipynb
 notebooks/03_baseline_training_v3.ipynb
 notebooks/03_baseline_training_v4.ipynb
+notebooks/05_evaluation_v4.ipynb
 tools/make_near_duplicate_sheet.py
 tools/build_experiment_log.py
 ```
@@ -406,6 +426,9 @@ tools/build_experiment_log.py
 - [x] **27. V4 input-context preprocessing — done.** Added `preprocess: letterbox` mode in `src/data/public_dataset.py` and `configs/training_v4.yaml` (full-image letterbox at 320×320, aspect-ratio padding with ImageNet mean fill, horizontal flip for training only); checkpoint and metrics record the preprocess mode; tests 30 passed.
 - [x] **28. V4 Kaggle baseline run — done.** Both models × 3 seeds completed with full-image letterbox 320×320 on manifest v2; results in `results/phase4_baselines/v4_report.md` and `notebooks/03_baseline_training_v4.ipynb`. Holdout macro-F1 @0.5: `scratch_cnn` `0.2336 ± 0.0331`; `resnet18` `0.6732 ± 0.0042`; V4 selected as final preprocessing configuration.
 - [x] **29. Evaluation utilities — done.** Added validation-fitted temperature scaling and calibration metrics (`src/evaluation/calibration.py`), selective prediction curves (`src/evaluation/selective.py`), error-candidate export (`src/evaluation/error_analysis.py`) and frozen-test evaluation (`src/evaluation/frozen_test.py`), with tests in `tests/test_evaluation_pipeline.py`; tests 37 passed.
-- [ ] **30. Calibration, selective prediction and error-analysis runs — pending.** V4 letterbox 320×320 selected as final configuration; runs will use V4 checkpoints and validation-fitted thresholds and temperature.
-- [x] **31. Bootstrap CI, plotting, error gallery and inference utilities — done (code only).** Added paired and domain-drop bootstrap intervals (`src/evaluation/bootstrap.py`), reliability and coverage–accuracy plots (`src/evaluation/plots.py`), grouped error contact sheets (`src/evaluation/error_gallery.py`), one-image inference (`src/evaluation/inference.py`), validation-based confidence threshold selection, pinned `requirements.txt` and 24-row `results/experiment_log.csv`; tests 41 passed. V4 baseline results are now available; no calibration, selective prediction, error-analysis or frozen-test results have been generated yet.
+- [x] **30. Calibration, selective prediction and error-analysis runs — done.** Ran on Kaggle GPU in `notebooks/05_evaluation_v4.ipynb` (commit `ccc3af5`); results in `results/evaluation_v4/report.md`: primary ResNet-18 seed 123 holdout ECE `0.0886 → 0.0196` (`T = 2.372255`), selective threshold `0.90` gives coverage `0.8390` / accepted accuracy `0.9102`, 331 of 749 holdout images have at least one error at 0.5.
+- [x] **31. Bootstrap CI, plotting, error gallery and inference utilities — done (code only).** Added paired and domain-drop bootstrap intervals (`src/evaluation/bootstrap.py`), reliability and coverage–accuracy plots (`src/evaluation/plots.py`), grouped error contact sheets (`src/evaluation/error_gallery.py`), one-image inference (`src/evaluation/inference.py`), validation-based confidence threshold selection, pinned `requirements.txt` and 24-row `results/experiment_log.csv`; tests 41 passed. V4 baseline and post-training evaluation results are now available; see `results/evaluation_v4/report.md` and `results/test_evaluation/report.md`.
 - [x] **32. V4 results review and final configuration decision — done.** V4 improves ResNet-18 holdout macro-F1 @0.5 by +0.0564 over V3 on every seed (paired bootstrap 95 % CIs exclude zero); scratch CNN is lower (-0.0161). V4 letterbox 320×320 selected as final configuration; analysis updated in `results/analysis/optimization_review.md` and experiment log extended to 24 rows.
+- [x] **33. Failure gallery and cause grouping — done.** 331 holdout error images extracted for primary ResNet-18 seed 123; top 24 candidates grouped into five causes (12 separates read as dress, 5 dress read as separates, 3 garment out of frame/close crop, 2 skirt vs trousers silhouette, 2 low-contrast white layers) in `results/evaluation_v4/gallery/grouped/`.
+- [x] **34. Single frozen test evaluation and hypothesis checks — done.** Both V4 models × 3 seeds evaluated once on `test-set-v1.0` on Kaggle GPU (commit `ccc3af5`); results, paired bootstrap CIs, domain-drop CIs and saved test predictions in `results/test_evaluation/`; see `results/test_evaluation/report.md`.
+- [ ] **35. Final deliverables — pending.** Trained weights link, one-command inference demo with final checkpoint, 1–2 page PDF report, ≤5 slides and AI-use statement.

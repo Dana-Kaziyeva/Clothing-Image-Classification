@@ -93,9 +93,9 @@ Only the first lever was measured (in V4). All other effects are estimates from 
 | Flip TTA / seed ensemble at inference | Variance reduction | Estimated +0.01–0.02 typical | Changes the reported "one model" definition and test protocol | Not required; keep single models as specified |
 | Tuning thresholds or temperature on holdout or frozen test | Leakage | Illegal under project rules | Forbidden | Never; validation only |
 
-## 3. Decision and constraints for the remaining work
+## 3. Decision and evaluation status
 
-- V4 (letterbox 320x320) is the final configuration: ResNet-18 is the primary model, the scratch CNN is the second model in the comparison; V1–V3 remain documented history. No further training run is planned.
-- The remaining required steps use V4 checkpoints and validation-only thresholds and temperature: calibration with temperature scaling and reliability diagram/ECE (H3), selective prediction and coverage-accuracy analysis (H4), error analysis with at least 12 errors grouped by cause from V4 holdout predictions (objective 6), and a single evaluation on frozen `test-set-v1.0` for both V4 models x 3 seeds with paired bootstrap CI and validation-minus-phone domain-drop CI (H1, H2).
-- `test-set-v1.0` remains unevaluated; no candidate lever may be checked against it.
-- Single-seed ResNet-18 holdout differences below about 0.03–0.04 fall inside the sample CI; only changes larger than that (or supported by paired CIs over the same rows, as in V4) are treated as real.
+- V4 (letterbox 320x320) is the final configuration: ResNet-18 is the primary model, the scratch CNN is the second model in the comparison; V1-V3 remain documented history. No further training run is planned.
+- The post-V4 evaluation was completed on Kaggle GPU (`notebooks/05_evaluation_v4.ipynb`, commit `ccc3af5`): holdout calibration, selective prediction and the failure gallery are in `results/evaluation_v4/report.md`; the single frozen test evaluation is in `results/test_evaluation/report.md`.
+- `test-set-v1.0` was evaluated once with V4 checkpoints and validation-only thresholds and temperature for both V4 models x 3 seeds; no candidate lever was evaluated or tuned against it.
+- Single-seed ResNet-18 holdout differences below about 0.03-0.04 fall inside the sample CI; only changes larger than that (or supported by paired CIs over the same rows, as in V4) are treated as real.
