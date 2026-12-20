@@ -1,0 +1,89 @@
+image_id,action,split_before,split_after,labels_before,labels_after,label_count_before,label_count_after,instance_count_before,instance_count_after,related_image_id,reason
+train/101104.jpg,drop_duplicate,train,,upper_clothing,,1,,2,,train/103833.jpg,cross-split near-duplicate (pHash 0); kept validation copy
+validation/016122.jpg,drop_duplicate,train,,skirt;upper_clothing,,2,,2,,train/047603.jpg,cross-split near-duplicate (pHash 0); kept validation copy
+train/013530.jpg,drop_duplicate,train,,trousers;upper_clothing,,2,,2,,train/013534.jpg,cross-split near-duplicate (pHash 0); kept holdout copy
+train/091937.jpg,drop_duplicate,train,,skirt;upper_clothing,,2,,2,,train/091934.jpg,same-split near-duplicate (pHash 0); kept one copy
+train/180300.jpg,drop_duplicate,train,,upper_clothing,,1,,2,,train/180299.jpg,same-split near-duplicate (pHash 0); kept one copy
+train/168652.jpg,drop_duplicate,train,,upper_clothing,,1,,2,,train/053747.jpg,same-split near-duplicate (pHash 2); kept one copy
+train/173462.jpg,drop_duplicate,train,,dress;trousers,,2,,2,,train/060803.jpg,same-split near-duplicate (pHash 4); kept one copy
+train/090640.jpg,drop_duplicate,train,,upper_clothing,,1,,2,,train/051951.jpg,same-split near-duplicate (pHash 8); kept one copy
+train/047618.jpg,drop_duplicate,train,,trousers;upper_clothing,,2,,2,,train/047617.jpg,same-split near-duplicate (pHash 8); kept one copy
+train/135848.jpg,drop_duplicate,holdout,,dress;upper_clothing,,2,,2,,train/135847.jpg,same-split near-duplicate (pHash 14); kept one copy
+train/070167.jpg,drop_duplicate,train,,upper_clothing,,1,,1,,train/070166.jpg,"same-split near-duplicate (manual review, red shirt pair); kept one copy"
+train/143567.jpg,drop_duplicate,train,,outerwear,,1,,2,,train/033857.jpg,"cross-split duplicate (manual review, deep similarity 0.943); kept validation copy"
+validation/028497.jpg,drop_duplicate,train,,outerwear,,1,,2,,train/073315.jpg,"cross-split duplicate (manual review, deep similarity 0.916); kept validation copy"
+train/047916.jpg,drop_duplicate,validation,,trousers,,1,,1,,,removed during manual review: identical image found in train/validation; removed from review folder and review_index_v2
+train/094248.jpg,drop_duplicate,validation,,trousers;upper_clothing,,2,,2,,,removed during manual review: identical image found in train/validation; removed from review folder and review_index_v2
+train/000338.jpg,relabel,train,train,outerwear,dress;outerwear,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/000640.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/000644.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/003492.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/003947.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/008845.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/010914.jpg,relabel,train,train,trousers;upper_clothing,trousers;outerwear,2,2,2,2,,manual visual review (review_index_v2 correction)
+train/014833.jpg,relabel,train,train,outerwear,upper_clothing,1,1,2,2,,manual visual review (review_index_v2 correction)
+train/019438.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/028647.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/028650.jpg,relabel,train,train,dress,skirt,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/030721.jpg,relabel,train,train,dress,upper_clothing,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/035908.jpg,relabel,train,train,outerwear,skirt;outerwear;upper_clothing,1,3,2,3,,manual visual review (review_index_v2 correction)
+train/044835.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/044844.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/047720.jpg,relabel,train,train,outerwear,upper_clothing,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/048829.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/052413.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/052419.jpg,relabel,train,train,trousers;upper_clothing,trousers;outerwear,2,2,2,2,,manual visual review (review_index_v2 correction)
+train/052458.jpg,relabel,train,train,outerwear,upper_clothing,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/055528.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/060178.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/061503.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/069323.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/074451.jpg,relabel,train,train,trousers,skirt,1,1,2,2,,manual visual review (review_index_v2 correction)
+train/074523.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/078584.jpg,relabel,train,train,outerwear,upper_clothing,1,1,2,2,,manual visual review (review_index_v2 correction)
+train/080898.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/082482.jpg,relabel,train,train,trousers,trousers;upper_clothing,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/092818.jpg,relabel,train,train,trousers;upper_clothing,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/098780.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/098782.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/099060.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/105891.jpg,relabel,train,train,outerwear,upper_clothing,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/117254.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/124533.jpg,relabel,train,train,trousers;upper_clothing,trousers;outerwear,2,2,2,2,,manual visual review (review_index_v2 correction)
+train/132244.jpg,relabel,train,train,upper_clothing,trousers;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/135775.jpg,relabel,train,train,skirt;outerwear,skirt;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/138344.jpg,relabel,train,train,dress,upper_clothing,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/144230.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/145528.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/145531.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/146684.jpg,relabel,train,train,upper_clothing,outerwear,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/147515.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/150837.jpg,relabel,train,train,upper_clothing,trousers;upper_clothing,1,2,4,4,,manual visual review (review_index_v2 correction)
+train/157434.jpg,relabel,train,train,upper_clothing,outerwear;upper_clothing,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/161708.jpg,relabel,train,train,dress,dress;outerwear,1,2,1,2,,manual visual review (review_index_v2 correction)
+train/170084.jpg,relabel,train,train,skirt;outerwear,skirt;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/191689.jpg,relabel,train,train,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+validation/004311.jpg,relabel,train,train,dress;upper_clothing,skirt;upper_clothing,2,2,2,2,,manual visual review (review_index_v2 correction)
+validation/007490.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+validation/011700.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+validation/013509.jpg,relabel,train,train,trousers;upper_clothing,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+validation/019233.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+validation/020477.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+validation/021830.jpg,relabel,train,train,trousers;outerwear,trousers;upper_clothing,2,2,2,2,,manual visual review (review_index_v2 correction)
+validation/023349.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+validation/031009.jpg,relabel,train,train,trousers;outerwear,trousers;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/047603.jpg,relabel,validation,validation,skirt;outerwear,skirt;outerwear;upper_clothing,2,3,2,3,,manual visual review: duplicate label conflict; skirt + outerwear + upper_clothing
+train/047752.jpg,relabel,validation,validation,upper_clothing,outerwear,1,1,2,2,,manual visual review (review_index_v2 correction)
+train/047761.jpg,relabel,validation,validation,upper_clothing,outerwear,1,1,2,2,,manual visual review (review_index_v2 correction)
+train/071990.jpg,relabel,validation,validation,upper_clothing,skirt;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/088253.jpg,relabel,validation,validation,outerwear,outerwear;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/113389.jpg,relabel,validation,validation,upper_clothing,outerwear,1,1,2,2,,manual visual review (review_index_v2 correction)
+train/118385.jpg,relabel,validation,validation,dress;trousers,trousers;upper_clothing,2,2,2,2,,manual visual review (review_index_v2 correction)
+train/164670.jpg,relabel,validation,validation,skirt;outerwear,skirt;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/070468.jpg,relabel,holdout,holdout,skirt,skirt;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/071302.jpg,relabel,holdout,holdout,skirt;outerwear,skirt;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/129465.jpg,relabel,holdout,holdout,skirt;outerwear,skirt;outerwear;upper_clothing,2,3,2,3,,manual visual review (review_index_v2 correction)
+train/147176.jpg,relabel,holdout,holdout,skirt,skirt;upper_clothing,1,2,2,2,,manual visual review (review_index_v2 correction)
+train/164837.jpg,relabel,holdout,holdout,dress,upper_clothing,1,1,1,1,,manual visual review (review_index_v2 correction)
+train/172131.jpg,relabel,holdout,holdout,trousers;upper_clothing,trousers;outerwear,2,2,2,2,,manual visual review (review_index_v2 correction)
+validation/007841.jpg,relabel,holdout,holdout,outerwear,dress;outerwear,1,2,1,2,,manual visual review (review_index_v2 correction)

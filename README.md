@@ -270,6 +270,12 @@ The remaining four cross-split candidates at pHash 8 were visually different gar
 
 **Decision.** The current pilot manifest (V1/V2) contains three cross-split near-duplicate pairs and one label inconsistency between duplicate copies. We decided to clean the pilot manifest before the final model comparison: remove or regroup duplicate copies and correct labels using manual visual review, record a new manifest version, and rerun the baseline models on it. V1 and V2 remain recorded as runs on the uncleaned manifest and are interpreted with this caveat.
 
+**Manual cleanup (done).** We manually reviewed the pilot images and created `data/public/manifests/deepfashion2_pilot_manifest_v2.csv`; every change is recorded in `data/public/manifests/deepfashion2_pilot_cleanup_log.csv`. Cleaning removed 15 duplicate rows (including the three cross-split pairs) and corrected 73 labels relative to the original manifest. The cleaned pilot has 4,985 images: 3,488 train, 748 validation and 749 holdout, with 0 manifest consistency issues, 0 duplicate ids and 0 groups across splits. Label positives after cleaning: `dress` 1,399, `trousers` 1,474, `skirt` 917, `outerwear` 346 and `upper_clothing` 2,968. The cleaned manifest is ready for re-audit before V3.
+
+The review folders were built on Kaggle with `python -m src.data.organize_review_images`; the executed notebook is `notebooks/05_image_review_organizer.ipynb`. It organized the 5,000 original pilot images into split folders with label-based filenames, wrote `review_index.csv` and `review_summary.json`, and produced `pilot_review.zip` (263 MB) for local manual review. Executed outputs are saved; the notebook is sanitized and execution timestamps are not committed.
+
+During manual review, local helper `tools/make_near_duplicate_sheet.py` built a plain two-column image table for the audit near-duplicate candidates (`duplicate_pairs_table.jpg`) from `results/public_data_audit/near_duplicate_candidates.csv`, the extracted review folders and `review_index_v2.csv`. This was a local review helper only, not part of the Kaggle training pipeline.
+
 **Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb` and V2 as `notebooks/03_baseline_training_v2.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed.
 
 **Code.**
@@ -278,13 +284,17 @@ The remaining four cross-split candidates at pHash 8 were visually different gar
 configs/training.yaml
 src/data/public_dataset.py
 src/data/audit_public_pilot.py
+src/data/organize_review_images.py
 src/models/cnn.py
 src/training/metrics.py
 src/training/train_baseline.py
 src/training/run_baselines.py
 tests/test_training_pipeline.py
+tests/test_organize_review_images.py
 results/phase4_baselines/v1_report.md
 results/phase4_baselines/v2_report.md
+notebooks/05_image_review_organizer.ipynb
+tools/make_near_duplicate_sheet.py
 ```
 
 **Outputs (not committed; under `outputs/baselines/`).** Each run writes `metrics.json`, `history.csv`, `best_model.pt`, `validation_predictions.csv` and `holdout_predictions.csv`. The aggregate run writes `summary.csv` and `summary.json` with mean/std across seeds per model. No timestamps or private paths are written.
@@ -299,6 +309,5 @@ results/phase4_baselines/v2_report.md
 - [x] **21. V2 Kaggle baseline run — done.** Both models × 3 seeds completed on the original manifest; results in `results/phase4_baselines/v2_report.md` and `notebooks/03_baseline_training_v2.ipynb`.
 - [x] **22. V2 results review — done.** ResNet-18 holdout macro-F1 @0.5 `0.6326 ± 0.0063`; scratch CNN `0.2541 ± 0.0066`.
 - [x] **23. Audit public train dataset: file validation and duplicate check — done.** Audit found 3 cross-split near-duplicate pairs and one label inconsistency in the manifest used for V2. Results are in `results/public_data_audit/audit_report.md`.
-- [ ] **24. Cleaned pilot manifest — pending.** Cross-split duplicates and labels have not been manually cleaned yet. After cleaning, rerun the audit on the cleaned version.
-- [ ] **25. V3 baseline run on cleaned manifest — pending.** Not run yet.
-Add public pilot audit results and cleanup decisions
+- [x] **24. Manual pilot manifest cleanup — done.** Removed 15 duplicate/manual-review rows and corrected 73 labels; outputs are `data/public/manifests/deepfashion2_pilot_manifest_v2.csv` and `data/public/manifests/deepfashion2_pilot_cleanup_log.csv`.
+- [ ] **25. Re-audit cleaned manifest and V3 baseline run — pending.** Not run yet.
