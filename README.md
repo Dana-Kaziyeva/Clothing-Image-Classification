@@ -244,13 +244,40 @@ Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
 
 **What we saw.** ResNet-18 improved strongly over V1 (holdout macro-F1 @0.5 `0.2216 → 0.6326`) and trained all 20 epochs for every seed, with best epochs 18–19. Scratch CNN also improved over V1 (`0.1639 → 0.2541`) but remained much weaker; at threshold 0.5 it still missed `skirt` and `outerwear` (F1 `0.0`). Scratch CNN tuned thresholds reached macro-F1 `0.4461`, but hamming loss worsened to `0.4829` and subset accuracy was `0.2427`; seed 2026 selected epoch 1 and stopped after 9 epochs. For ResNet-18, tuned thresholds changed macro-F1 only slightly (`0.6326 → 0.6381`) while hamming loss worsened (`0.1620 → 0.1742`) and subset accuracy dropped (`0.4951 → 0.4640`). `outerwear` remained the weakest ResNet-18 class (F1 `0.4270`, 48 holdout positives). Because V2 changed the crop and the patience/learning-rate settings together, it does not isolate the crop fix alone. V2 trained on the original pilot manifest.
 
-**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb` and V2 as `notebooks/03_baseline_training_v2.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version/status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, notebooks and reports are committed.
+### Public pilot audit (during V2)
+
+We audited the pilot manifest and all 5,000 images directly from Kaggle storage. The executed notebook is `notebooks/04_public_pilot_audit.ipynb`; reports, CSVs and contact sheets are in `results/public_data_audit/`.
+
+| Check | Result |
+|---|---:|
+| Manifest rows | 5,000 |
+| Manifest consistency issues / duplicate ids / cross-split groups | 0 / 0 / 0 |
+| Images readable RGB JPEG | 5,000 / 5,000 (0 errors, 0 warnings) |
+| Exact SHA-256 duplicates | 0 groups |
+| Near-duplicate candidates (pHash ≤ 8, or aHash ≤ 6 and dHash ≤ 6) | 17 pairs |
+| Cross-split near-duplicate candidates | 7 pairs |
+| Cross-split pairs with pHash distance 0 | 3 pairs |
+
+The three pHash-0 cross-split pairs contain the same or almost the same photo:
+
+| Pair | Splits | Labels | Finding |
+|---|---|---|---|
+| `train/101104.jpg` ↔ `train/103833.jpg` | train ↔ validation | both `upper_clothing` | same photo across train/validation |
+| `validation/016122.jpg` ↔ `train/047603.jpg` | train ↔ validation | `skirt;upper_clothing` ↔ `skirt;outerwear` | same photo across train/validation with **different labels** |
+| `train/013530.jpg` ↔ `train/013534.jpg` | train ↔ holdout | both `trousers;upper_clothing` | same photo/outfit across train/holdout |
+
+The remaining four cross-split candidates at pHash 8 were visually different garments (false candidates). The contact sheets also show the label examples used for visual checking; the pair sheet is `results/public_data_audit/contact_sheets/near_duplicate_pairs.jpg`.
+
+**Decision.** The current pilot manifest (V1/V2) contains three cross-split near-duplicate pairs and one label inconsistency between duplicate copies. We decided to clean the pilot manifest before the final model comparison: remove or regroup duplicate copies and correct labels using manual visual review, record a new manifest version, and rerun the baseline models on it. V1 and V2 remain recorded as runs on the uncleaned manifest and are interpreted with this caveat.
+
+**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb` and V2 as `notebooks/03_baseline_training_v2.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed.
 
 **Code.**
 
 ```text
 configs/training.yaml
 src/data/public_dataset.py
+src/data/audit_public_pilot.py
 src/models/cnn.py
 src/training/metrics.py
 src/training/train_baseline.py
@@ -271,3 +298,7 @@ results/phase4_baselines/v2_report.md
 - [x] **20. V1 diagnosis and fixes — done.** Resize-before-crop augmentation fix, regression test, patience 8 and ResNet-18 lr `0.0003`; tests 20 passed.
 - [x] **21. V2 Kaggle baseline run — done.** Both models × 3 seeds completed on the original manifest; results in `results/phase4_baselines/v2_report.md` and `notebooks/03_baseline_training_v2.ipynb`.
 - [x] **22. V2 results review — done.** ResNet-18 holdout macro-F1 @0.5 `0.6326 ± 0.0063`; scratch CNN `0.2541 ± 0.0066`.
+- [x] **23. Audit public train dataset: file validation and duplicate check — done.** Audit found 3 cross-split near-duplicate pairs and one label inconsistency in the manifest used for V2. Results are in `results/public_data_audit/audit_report.md`.
+- [ ] **24. Cleaned pilot manifest — pending.** Cross-split duplicates and labels have not been manually cleaned yet. After cleaning, rerun the audit on the cleaned version.
+- [ ] **25. V3 baseline run on cleaned manifest — pending.** Not run yet.
+Add public pilot audit results and cleanup decisions
