@@ -320,11 +320,14 @@ Holdout per-class F1 at threshold 0.5 (mean over 3 seeds):
 
 **Changes planned after V3.** The next experiment (V4) changes input-context preprocessing to full-image letterbox at 320×320 (`configs/training_v4.yaml`, `data.preprocess: letterbox`). Each image is resized to fit inside 320×320 with aspect ratio preserved and padded to 320×320 with the ImageNet mean fill; training adds horizontal flip only, while validation and holdout use no crop or flip. This was decided because V3 isolated the manifest cleanup, the 224/256 center crop keeps about 70% of the median image area, and `outerwear` and `skirt` have the lowest ResNet-18 class F1 scores. Full-image letterbox keeps 100% of each image with aspect-ratio padding and raises input resolution to 320×320. The letterbox mode is implemented in `src/data/public_dataset.py`; the V4 Kaggle run is pending. After V4, the planned steps are validation-fitted temperature scaling (H3), threshold selection and selective prediction (H4), error analysis on V3 holdout predictions (objective 6), and one evaluation on frozen `test-set-v1.0` (H1/H2). Full details are in `results/phase4_baselines/v3_report.md`.
 
-**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`, V2 as `notebooks/03_baseline_training_v2.ipynb` and V3 as `notebooks/03_baseline_training_v3.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed.
+**Experiment records.** Each training run is kept as a numbered executed notebook. V1 is saved as `notebooks/03_baseline_training_v1.ipynb`, V2 as `notebooks/03_baseline_training_v2.ipynb` and V3 as `notebooks/03_baseline_training_v3.ipynb`; old versions are not overwritten. Executed notebooks carry a top markdown cell describing version and status, and execution timestamps are not committed. Downloaded training archives (`phase4_baseline_outputs*/`) stay outside GitHub; checkpoints are not committed. Only code, configs, manifests, notebooks and reports are committed. `results/experiment_log.csv` contains one row per model and seed for V1–V3 and is rebuilt from the downloaded summaries by `tools/build_experiment_log.py`.
+
+**Environment and reproducibility.** Kaggle training runs V1–V3 ran with Python 3.13.18, torch 2.11.0+cu130, torchvision 0.26.0+cu130 and NVIDIA Tesla T4; versions and commit hashes are printed in the executed notebooks. The local test environment uses Python 3.13.1, torch 2.6.0+cpu, torchvision 0.21.0+cpu, numpy 2.2.4, pandas 2.2.3, Pillow 12.0.0, PyYAML 6.0.2, matplotlib 3.10.7 and pytest 9.2.0. `requirements.txt` pins dependencies.
 
 **Code.**
 
 ```text
+requirements.txt
 configs/training.yaml
 configs/training_v4.yaml
 src/data/public_dataset.py
@@ -335,13 +338,18 @@ src/evaluation/calibration.py
 src/evaluation/predictions.py
 src/evaluation/selective.py
 src/evaluation/error_analysis.py
+src/evaluation/error_gallery.py
 src/evaluation/frozen_test.py
+src/evaluation/bootstrap.py
+src/evaluation/plots.py
+src/evaluation/inference.py
 src/training/metrics.py
 src/training/train_baseline.py
 src/training/run_baselines.py
 tests/test_training_pipeline.py
 tests/test_organize_review_images.py
 tests/test_evaluation_pipeline.py
+results/experiment_log.csv
 results/phase4_baselines/v1_report.md
 results/phase4_baselines/v2_report.md
 results/phase4_baselines/v3_report.md
@@ -350,6 +358,7 @@ notebooks/04_image_review_organizer.ipynb
 notebooks/04_public_pilot_audit_v2.ipynb
 notebooks/03_baseline_training_v3.ipynb
 tools/make_near_duplicate_sheet.py
+tools/build_experiment_log.py
 ```
 
 **Outputs (not committed; under `outputs/baselines/`).** Each run writes `metrics.json`, `history.csv`, `best_model.pt`, `validation_predictions.csv` and `holdout_predictions.csv`. The aggregate run writes `summary.csv` and `summary.json` with mean/std across seeds per model. No timestamps or private paths are written.
@@ -371,3 +380,4 @@ tools/make_near_duplicate_sheet.py
 - [ ] **28. V4 Kaggle baseline run — pending.** Not run yet.
 - [x] **29. Evaluation utilities — done.** Added validation-fitted temperature scaling and calibration metrics (`src/evaluation/calibration.py`), selective prediction curves (`src/evaluation/selective.py`), error-candidate export (`src/evaluation/error_analysis.py`) and frozen-test evaluation (`src/evaluation/frozen_test.py`), with tests in `tests/test_evaluation_pipeline.py`; tests 37 passed.
 - [ ] **30. Calibration, selective prediction and error-analysis runs — pending.** Waiting for V4 outputs.
+- [x] **31. Bootstrap CI, plotting, error gallery and inference utilities — done (code only).** Added paired and domain-drop bootstrap intervals (`src/evaluation/bootstrap.py`), reliability and coverage–accuracy plots (`src/evaluation/plots.py`), grouped error contact sheets (`src/evaluation/error_gallery.py`), one-image inference (`src/evaluation/inference.py`), validation-based confidence threshold selection, pinned `requirements.txt` and 18-row `results/experiment_log.csv`; tests 41 passed. No V4 or frozen-test results have been generated yet.

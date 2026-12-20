@@ -86,8 +86,11 @@ def build_error_rows(
 def write_error_rows(rows: list[dict], path: Path | str) -> None:
     output_path = Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = list(ERROR_COLUMNS)
+    if any(str(row.get("cause", "")).strip() for row in rows):
+        fieldnames.append("cause")
     with output_path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=ERROR_COLUMNS, lineterminator="\n")
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

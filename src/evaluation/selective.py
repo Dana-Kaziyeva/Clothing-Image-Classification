@@ -88,6 +88,20 @@ def selective_prediction_curve(
     return rows
 
 
+def select_confidence_threshold(curve: list[dict], *, min_coverage: float) -> dict:
+    """Pick the highest confidence threshold whose validation coverage meets min_coverage."""
+    if not (0.0 < float(min_coverage) <= 1.0):
+        raise ValueError("min_coverage must be in (0, 1]")
+    eligible = [
+        row
+        for row in curve
+        if row["accepted_accuracy"] is not None and row["coverage"] >= float(min_coverage)
+    ]
+    if not eligible:
+        raise ValueError("No confidence threshold meets the requested minimum coverage")
+    return max(eligible, key=lambda row: row["confidence_threshold"])
+
+
 def evaluate_selective_prediction_csv(
     validation_predictions: Path | str,
     holdout_predictions: Path | str,
@@ -95,7 +109,7 @@ def evaluate_selective_prediction_csv(
     labels: tuple[str, ...] = LABELS,
     confidence_thresholds=None,
 ) -> dict:
-    """Tune per-class thresholds on validation CSV and compare holdout default/tuned curves."""
+    """Tune per-class thresholds on validation CSV and compare validation/holdout curves."""
     _, validation_targets, validation_probabilities = load_prediction_csv(validation_predictions, labels=labels)
     _, holdout_targets, holdout_probabilities = load_prediction_csv(holdout_predictions, labels=labels)
     tuned = tune_thresholds(validation_targets, validation_probabilities)
@@ -103,6 +117,18 @@ def evaluate_selective_prediction_csv(
     return {
         "confidence_thresholds": list(DEFAULT_CONFIDENCE_THRESHOLDS) if thresholds is None else thresholds,
         "tuned_thresholds": {label: float(value) for label, value in zip(labels, tuned)},
+        "validation_at_0.5": selective_prediction_curve(
+            validation_targets,
+            validation_probabilities,
+            thresholds=0.5,
+            confidence_thresholds=thresholds,
+        ),
+        "validation_at_tuned": selective_prediction_curve(
+            validation_targets,
+            validation_probabilities,
+            thresholds=tuned,
+            confidence_thresholds=thresholds,
+        ),
         "holdout_at_0.5": selective_prediction_curve(
             holdout_targets,
             holdout_probabilities,

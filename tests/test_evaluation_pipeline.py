@@ -10,6 +10,11 @@ import torch
 from PIL import Image
 
 from src.data.common import LABELS
+from src.evaluation.bootstrap import (
+    bootstrap_domain_drop,
+    macro_f1_score,
+    paired_bootstrap_macro_f1_difference,
+)
 from src.evaluation.calibration import (
     binary_cross_entropy_with_logits,
     calibration_metrics,
@@ -20,11 +25,15 @@ from src.evaluation.calibration import (
     temperature_scale_probabilities,
 )
 from src.evaluation.error_analysis import error_rows_from_csv, write_error_rows
+from src.evaluation.error_gallery import make_error_gallery
 from src.evaluation.frozen_test import evaluate_frozen_test
+from src.evaluation.inference import predict_image
+from src.evaluation.plots import plot_coverage_accuracy, plot_reliability_diagram, reliability_bins
 from src.evaluation.predictions import load_prediction_csv
 from src.evaluation.selective import (
     decision_confidence,
     evaluate_selective_prediction_csv,
+    select_confidence_threshold,
     selective_prediction_curve,
 )
 from src.models.cnn import build_model
@@ -325,3 +334,169 @@ def test_frozen_test_evaluation_reuses_preprocess_and_does_not_tune_thresholds(t
             images_root=images_root,
             device="cpu",
         )
+
+
+def test_bootstrap_paired_and_domain_drop_intervals():
+    labels = ("a", "b")
+    targets = np.array([[1, 0], [0, 1], [1, 1], [0, 0]])
+    good = np.array([[0.9, 0.1], [0.1, 0.9], [0.8, 0.8], [0.1, 0.1]])
+    bad = np.array([[0.4, 0.6], [0.4, 0.6], [0.4, 0.6], [0.4, 0.6]])
+    assert macro_f1_score(targets, good, labels=labels) == pytest.approx(1.0)
+    same = paired_bootstrap_macro_f1_difference(
+        targets,
+        good,
+        good,
+        n_resamples=50,
+        seed=7,
+        labels=labels,
+    )
+    assert same["observed_difference"] == 0.0
+    assert same["ci_lower"] == 0.0
+    assert same["ci_upper"] == 0.0
+    result = paired_bootstrap_macro_f1_difference(
+        targets,
+        good,
+        bad,
+        n_resamples=100,
+        seed=7,
+        labels=labels,
+    )
+    assert result["macro_f1_a"] > result["macro_f1_b"]
+    assert result["observed_difference"] > 0.0
+    assert result["ci_lower"] <= result["ci_upper"]
+    repeat = paired_bootstrap_macro_f1_difference(
+        targets,
+        good,
+        bad,
+        n_resamples=100,
+        seed=7,
+        labels=labels,
+    )
+    assert result == repeat
+    validation = np.array([[1, 0], [1, 0], [0, 1]])
+    phone = np.array([[1, 0], [0, 1], [1, 0]])
+    drop = bootstrap_domain_drop(
+        validation,
+        validation.astype(float),
+        phone,
+        np.array([[0.1, 0.9], [0.9, 0.1], [0.1, 0.9]]),
+        n_resamples=100,
+        seed=7,
+        labels=labels,
+    )
+    assert drop["observed_drop"] > 0.0
+    assert drop["ci_lower"] <= drop["ci_upper"]
+    perfect_phone = bootstrap_domain_drop(
+        validation,
+        validation.astype(float),
+        validation,
+        validation.astype(float),
+        n_resamples=50,
+        seed=7,
+        labels=labels,
+    )
+    assert perfect_phone["observed_drop"] == 0.0
+    assert perfect_phone["ci_lower"] <= perfect_phone["ci_upper"]
+    assert perfect_phone["ci_lower"] <= 0.0 <= perfect_phone["ci_upper"]
+
+
+def test_plots_and_selective_threshold_rule(tmp_path):
+    targets = np.array([[1, 0], [0, 1], [1, 1], [0, 0]])
+    before = np.array([[0.9, 0.1], [0.1, 0.9], [0.8, 0.8], [0.1, 0.1]])
+    after = np.array([[0.7, 0.2], [0.2, 0.7], [0.65, 0.65], [0.2, 0.2]])
+    bins = reliability_bins(targets, before, n_bins=5)
+    assert sum(row["count"] for row in bins) == targets.size
+    reliability_path = plot_reliability_diagram(targets, before, after, tmp_path / "reliability.png")
+    assert reliability_path.is_file() and reliability_path.stat().st_size > 0
+    curve = [
+        {"confidence_threshold": 0.5, "coverage": 1.0, "accepted_accuracy": 0.8},
+        {"confidence_threshold": 0.8, "coverage": 0.6, "accepted_accuracy": 0.9},
+        {"confidence_threshold": 0.95, "coverage": 0.3, "accepted_accuracy": 0.95},
+    ]
+    assert select_confidence_threshold(curve, min_coverage=0.5)["confidence_threshold"] == 0.8
+    with pytest.raises(ValueError):
+        select_confidence_threshold(curve, min_coverage=0.0)
+    with pytest.raises(ValueError):
+        select_confidence_threshold(curve[1:], min_coverage=0.9)
+    coverage_path = plot_coverage_accuracy(
+        {"holdout @0.5": curve, "holdout tuned": curve[:2]},
+        tmp_path / "coverage_accuracy.png",
+    )
+    assert coverage_path.is_file() and coverage_path.stat().st_size > 0
+
+
+def test_error_gallery_groups_by_cause(tmp_path):
+    rows = [
+        _prediction_row("x1", "holdout", [1, 0, 0, 0, 0], [0.95, 0.05, 0.05, 0.05, 0.05]),
+        _prediction_row("x2", "holdout", [0, 1, 1, 0, 0], [0.80, 0.40, 0.20, 0.10, 0.10]),
+        _prediction_row("x3", "holdout", [1, 0, 1, 1, 0], [0.90, 0.20, 0.60, 0.30, 0.10]),
+    ]
+    predictions_path = tmp_path / "holdout_predictions.csv"
+    _write_predictions_csv(predictions_path, rows)
+    error_rows = error_rows_from_csv(predictions_path)
+    error_rows[0]["cause"] = "look-alike class"
+    error_rows[1]["cause"] = "background"
+    errors_csv = tmp_path / "errors.csv"
+    write_error_rows(error_rows, errors_csv)
+    images_root = tmp_path / "images"
+    manifest_rows = []
+    for image_id in ("x2", "x3"):
+        relative = f"deepfashion2_original_images/holdout/image/{image_id}.jpg"
+        _make_tiny_image(images_root / relative)
+        manifest_rows.append({"deepfashion2_image_id": image_id, "image_rel_path": relative})
+    manifest_path = tmp_path / "manifest.csv"
+    with manifest_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["deepfashion2_image_id", "image_rel_path"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(manifest_rows)
+    result = make_error_gallery(
+        errors_csv,
+        manifest_path,
+        images_root,
+        tmp_path / "gallery",
+        columns=2,
+        thumb_size=64,
+    )
+    assert result["total_rows"] == 2
+    assert len(result["sheets"]) == 2
+    assert {sheet["cause"] for sheet in result["sheets"]} == {"look-alike class", "background"}
+    for sheet in result["sheets"]:
+        assert Path(sheet["path"]).is_file()
+        assert sheet["missing"] == []
+
+
+def test_predict_image_one_image_inference(tmp_path):
+    checkpoint_path = tmp_path / "best_model.pt"
+    _write_tiny_checkpoint(checkpoint_path)
+    image_path = tmp_path / "new_image.jpg"
+    _make_tiny_image(image_path)
+    config = load_training_config(REPO_ROOT / "configs" / "training_v4.yaml")
+    config["data"].update(
+        {
+            "image_size": 16,
+            "resize_size": 16,
+            "preprocess": "letterbox",
+            "batch_size": 2,
+            "num_workers": 0,
+        }
+    )
+    result = predict_image(config, checkpoint_path, image_path, thresholds=[0.5] * len(LABELS), device="cpu")
+    assert set(result["probabilities"]) == set(LABELS)
+    assert set(result["predicted"]) == set(LABELS)
+    assert all(0.0 <= value <= 1.0 for value in result["probabilities"].values())
+    assert result["image"] == "new_image.jpg"
+    assert result["preprocess"] == "letterbox"
+    scaled = predict_image(
+        config,
+        checkpoint_path,
+        image_path,
+        temperature=2.0,
+        device="cpu",
+    )
+    assert scaled["temperature"] == 2.0
+
+    bad_config = json.loads(json.dumps(config))
+    bad_config["data"]["preprocess"] = "crop"
+    bad_config["data"]["resize_size"] = 16
+    with pytest.raises(ValueError, match="preprocess"):
+        predict_image(bad_config, checkpoint_path, image_path, device="cpu")
